@@ -3,6 +3,7 @@ import { IntroCurtain } from './components/IntroCurtain';
 import { BrandCursor } from './components/BrandCursor';
 import { Navbar } from './components/Navbar';
 import { ScrollytellingStage } from './components/ScrollytellingStage';
+import { LuxuryMarquee } from './components/LuxuryMarquee';
 import { TransformationProductsSection } from './components/TransformationProductsSection';
 import { SmipProgramSection } from './components/SmipProgramSection';
 import { StoreShowcaseSection } from './components/StoreShowcaseSection';
@@ -24,6 +25,7 @@ export default function App() {
 
       <main>
         <ScrollytellingStage />
+        <LuxuryMarquee />
         <TransformationProductsSection />
         <SmipProgramSection />
         <StoreShowcaseSection />

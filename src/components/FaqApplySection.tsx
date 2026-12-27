@@ -12,6 +12,7 @@ import {
 import { BRAND_CONFIG, buildWhatsAppUrl } from '../config';
 import { DxnOfficialLogo } from './DxnOfficialLogo';
 import { MagneticButton } from './MagneticButton';
+import { triggerHaptic } from '../utils/haptics';
 
 // Exact 10 Approved Official FAQs ONLY
 const FAQ_ITEMS = [
@@ -116,23 +117,24 @@ export function FaqApplySection() {
     }
   };
 
+  const formattedPreviewMessage = [
+    `السلام عليكم أستاذ ${BRAND_CONFIG.ownerNameAr}،`,
+    'أرغب بالتقديم للانضمام إلى برنامج دعم المؤثرين من DXN (SMIP) وحجز لقاء تعريفي:',
+    '',
+    `• الاسم الكامل: ${fullName.trim() || 'اسمك الكامل'}`,
+    `• الدولة: ${country}`,
+    `• رابط الحساب الرئيسي: ${accountUrl.trim() || 'https://instagram.com/yourhandle'}`,
+    `• مجال المحتوى: ${niche}`,
+    `• عدد المتابعين التقريبي: ${followersTier}`,
+    '',
+    'أتطلع لتوجيهك الكريم لبدء الخطوات الأولى.',
+  ].join('\n');
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const message = [
-      `السلام عليكم أستاذ ${BRAND_CONFIG.ownerNameAr}،`,
-      'أرغب بالتقديم للانضمام إلى برنامج دعم المؤثرين من DXN (SMIP) وحجز لقاء تعريفي:',
-      '',
-      `• الاسم الكامل: ${fullName.trim()}`,
-      `• الدولة: ${country}`,
-      `• رابط الحساب الرئيسي: ${accountUrl.trim()}`,
-      `• مجال المحتوى: ${niche}`,
-      `• عدد المتابعين التقريبي: ${followersTier}`,
-      '',
-      'أتطلع لتوجيهك الكريم لبدء الخطوات الأولى.',
-    ].join('\n');
-
+    triggerHaptic([12, 30, 12]);
     setSubmitted(true);
-    window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
+    window.open(buildWhatsAppUrl(formattedPreviewMessage), '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -172,7 +174,10 @@ export function FaqApplySection() {
                 >
                   <button
                     type="button"
-                    onClick={() => setOpenIdx(isOpen ? null : idx)}
+                    onClick={() => {
+                      triggerHaptic(10);
+                      setOpenIdx(isOpen ? null : idx);
+                    }}
                     aria-expanded={isOpen}
                     className="flex w-full items-center justify-between gap-4 px-5 py-4 text-right cursor-pointer"
                   >
@@ -294,18 +299,33 @@ export function FaqApplySection() {
                 </div>
               </div>
 
-              <div className="glass-emerald rounded-2xl p-5">
-                <p className="font-ui text-xs font-bold text-[#F4DC96]">
-                  ملاحظة هامة قبل الإرسال:
-                </p>
-                <p className="mt-1.5 font-body text-xs leading-relaxed text-[#A4BCB2]">
-                  تقديم الطلب يفتح رسالة واتساب منسّقة مباشرة مع {BRAND_CONFIG.ownerNameAr} لترتيب لقاء تعريفي وشرح كافة التفاصيل الرسمية بكل شفافية دون أي التزام مسبق.
-                </p>
+              {/* Feature #7: Live WhatsApp Message Preview Card */}
+              <div className="glass-emerald rounded-3xl p-5">
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 font-ui text-xs font-bold text-[#28D49E]">
+                    <MessageCircle className="h-4 w-4" />
+                    <span>معاينة حيّة لرسالة الواتساب</span>
+                  </div>
+                  <span className="rounded-full bg-[#1BC48E]/15 px-2.5 py-0.5 font-ui text-[10px] font-semibold text-[#F4DC96]">
+                    تتحدّث تلقائياً
+                  </span>
+                </div>
+
+                <div className="rounded-2xl rounded-tr-sm border border-[#1BC48E]/28 bg-gradient-to-bl from-[#0B3B2B]/90 to-[#06241A]/95 p-4 shadow-inner">
+                  <pre className="whitespace-pre-wrap font-body text-[11.5px] leading-relaxed text-[#E7F0EC]">
+                    {formattedPreviewMessage}
+                  </pre>
+                  <div className="mt-2.5 flex items-center justify-end gap-1 font-ui text-[10px] text-[#28D49E]/85">
+                    <span>جاهزة للإرسال إلى {BRAND_CONFIG.ownerNameAr}</span>
+                    <Check className="h-3 w-3" />
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Smart Application Form */}
-            <div className="glass-emerald-strong rounded-3xl p-6 sm:p-8 lg:col-span-7">
+            {/* Smart Application Form with Animated Luxury Gold Border */}
+            <div className="luxury-border-glow lg:col-span-7">
+              <div className="luxury-border-inner glass-emerald-strong p-6 sm:p-8">
               <div className="mb-6">
                 <h3 className="font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl">
                   قدّم طلب اللقاء التعريفي
@@ -409,7 +429,10 @@ export function FaqApplySection() {
                           <button
                             key={tier}
                             type="button"
-                            onClick={() => setFollowersTier(tier)}
+                            onClick={() => {
+                              triggerHaptic(8);
+                              setFollowersTier(tier);
+                            }}
                             className={`rounded-xl border px-2.5 py-2.5 font-ui text-xs font-semibold transition-all cursor-pointer ${
                               active
                                 ? 'border-[#DFB963] bg-[#DFB963]/18 text-[#F4DC96]'
@@ -443,6 +466,7 @@ export function FaqApplySection() {
                   </div>
                 )}
               </form>
+              </div>
             </div>
           </div>
         </div>

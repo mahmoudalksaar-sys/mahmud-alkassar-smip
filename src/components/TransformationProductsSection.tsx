@@ -11,6 +11,7 @@ import {
   Leaf,
 } from 'lucide-react';
 import { TiltCard } from './TiltCard';
+import { triggerHaptic } from '../utils/haptics';
 
 interface ProductItem {
   id: string;
@@ -124,7 +125,26 @@ const COMPARISON_ROWS = [
 
 export function TransformationProductsSection() {
   const chartSectionRef = useRef<HTMLDivElement>(null);
+  const productsCarouselRef = useRef<HTMLDivElement>(null);
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
+  const [activeProductSlide, setActiveProductSlide] = useState(0);
+
+  const handleProductCarouselScroll = () => {
+    const el = productsCarouselRef.current;
+    if (!el) return;
+    const cardWidth = el.firstElementChild?.clientWidth || 280;
+    const idx = Math.round(Math.abs(el.scrollLeft) / (cardWidth + 16));
+    setActiveProductSlide(Math.min(PRODUCTS.length - 1, Math.max(0, idx)));
+  };
+
+  const scrollToProductSlide = (idx: number) => {
+    const el = productsCarouselRef.current;
+    if (!el) return;
+    const targetCard = el.children[idx] as HTMLElement | undefined;
+    targetCard?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    setActiveProductSlide(idx);
+    triggerHaptic(10);
+  };
 
   // Scroll-linked chart finishes drawing cleanly before mid-scroll
   const { scrollYProgress } = useScroll({
@@ -289,9 +309,10 @@ export function TransformationProductsSection() {
           </div>
         </div>
 
-        {/* Featured Spotlight: الفطر الريشي الأحمر (Ganoderma Lucidum) */}
-        <div className="mb-14 overflow-hidden rounded-3xl border border-[#DFB963]/24 bg-gradient-to-bl from-[#082B20] via-[#051F17] to-[#03130E] shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
-          <div className="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
+        {/* Featured Spotlight: الفطر الريشي الأحمر (Ganoderma Lucidum) with Animated Luxury Border Sheen */}
+        <div className="luxury-border-glow mb-14">
+          <div className="luxury-border-inner overflow-hidden bg-gradient-to-bl from-[#082B20] via-[#051F17] to-[#03130E]">
+            <div className="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
             <div className="lg:col-span-5">
               <div className="relative overflow-hidden rounded-2xl border border-[#DFB963]/30 bg-[#03130E] aspect-[4/3]">
                 <img
@@ -338,9 +359,10 @@ export function TransformationProductsSection() {
               </div>
             </div>
           </div>
+          </div>
         </div>
 
-        {/* 4 Clickable DXN Product Cards (Quick-View Modal with Reel/Story Ideas) */}
+        {/* 4 Clickable DXN Product Cards (Mobile Swipe Snap Carousel + Desktop Grid) */}
         <div className="mb-16">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -357,12 +379,19 @@ export function TransformationProductsSection() {
             </span>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            ref={productsCarouselRef}
+            onScroll={handleProductCarouselScroll}
+            className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:pb-0 lg:grid-cols-4"
+          >
             {PRODUCTS.map((product) => (
               <TiltCard
                 key={product.id}
-                onClick={() => setSelectedProduct(product)}
-                className="glass-emerald group cursor-pointer rounded-2xl transition-colors hover:border-[#DFB963]/45"
+                onClick={() => {
+                  triggerHaptic(10);
+                  setSelectedProduct(product);
+                }}
+                className="glass-emerald group w-[82vw] max-w-[310px] shrink-0 snap-center cursor-pointer rounded-2xl transition-colors hover:border-[#DFB963]/45 sm:w-auto sm:max-w-none sm:shrink"
               >
                 <div className="flex h-full flex-col p-3.5">
                   <div className="relative mb-4 aspect-square overflow-hidden rounded-xl bg-[#03130E]">
@@ -391,6 +420,23 @@ export function TransformationProductsSection() {
                   </div>
                 </div>
               </TiltCard>
+            ))}
+          </div>
+
+          {/* Mobile Carousel Pagination Indicator Dots */}
+          <div className="mt-4 flex items-center justify-center gap-2 sm:hidden">
+            {PRODUCTS.map((p, idx) => (
+              <button
+                key={p.id}
+                type="button"
+                aria-label={`الانتقال إلى ${p.name}`}
+                onClick={() => scrollToProductSlide(idx)}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  activeProductSlide === idx
+                    ? 'w-7 bg-gradient-to-l from-[#1BC48E] to-[#DFB963]'
+                    : 'w-2 bg-[#DFB963]/30'
+                }`}
+              />
             ))}
           </div>
         </div>

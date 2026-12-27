@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { TiltCard } from './TiltCard';
+import { triggerHaptic } from '../utils/haptics';
 
 const PILLARS = [
   {
@@ -78,17 +79,19 @@ export function EarningsSimulatorSection() {
           </div>
 
           <div className="lg:col-span-4">
-            <div className="relative overflow-hidden rounded-3xl border border-[#DFB963]/45 bg-gradient-to-bl from-[#0E7C5B]/35 via-[#062018] to-[#03130E] p-6 text-center shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
-              <Sparkles className="mx-auto mb-2 h-5 w-5 text-[#F4DC96]" />
-              <p className="font-ui text-xs font-semibold text-[#C8DBD2]">
-                نسبة عمولات الخطة المعتمدة
-              </p>
-              <p className="mt-1 font-ui text-4xl font-extrabold text-gold-gradient sm:text-5xl" dir="ltr">
-                37%
-              </p>
-              <p className="mt-1.5 font-ui text-sm font-bold text-[#F6F2E9]">
-                عمولة تصل إلى 37%
-              </p>
+            <div className="luxury-border-glow">
+              <div className="luxury-border-inner overflow-hidden bg-gradient-to-bl from-[#0E7C5B]/35 via-[#062018] to-[#03130E] p-6 text-center">
+                <Sparkles className="mx-auto mb-2 h-5 w-5 text-[#F4DC96]" />
+                <p className="font-ui text-xs font-semibold text-[#C8DBD2]">
+                  نسبة عمولات الخطة المعتمدة
+                </p>
+                <p className="mt-1 font-ui text-4xl font-extrabold text-gold-gradient sm:text-5xl" dir="ltr">
+                  37%
+                </p>
+                <p className="mt-1.5 font-ui text-sm font-bold text-[#F6F2E9]">
+                  عمولة تصل إلى 37%
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -153,7 +156,10 @@ export function EarningsSimulatorSection() {
                   step={5000}
                   value={followers}
                   aria-label="عدد المتابعين"
-                  onChange={(e) => setFollowers(Number(e.target.value))}
+                  onChange={(e) => {
+                    setFollowers(Number(e.target.value));
+                    triggerHaptic(6);
+                  }}
                   className="luxury-slider"
                 />
 

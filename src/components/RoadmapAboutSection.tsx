@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react';
 import {
   Rocket,
   Clapperboard,
@@ -11,6 +12,7 @@ import { BRAND_CONFIG } from '../config';
 import { AnimatedCounter } from './AnimatedCounter';
 import { DxnOfficialLogo } from './DxnOfficialLogo';
 import { TiltCard } from './TiltCard';
+import { triggerHaptic } from '../utils/haptics';
 
 const ROADMAP_PHASES = [
   {
@@ -55,6 +57,26 @@ const ISO_CERTS = [
 ];
 
 export function RoadmapAboutSection() {
+  const roadmapCarouselRef = useRef<HTMLDivElement>(null);
+  const [activePhase, setActivePhase] = useState(0);
+
+  const handleRoadmapScroll = () => {
+    const el = roadmapCarouselRef.current;
+    if (!el) return;
+    const cardWidth = el.firstElementChild?.clientWidth || 300;
+    const idx = Math.round(Math.abs(el.scrollLeft) / (cardWidth + 16));
+    setActivePhase(Math.min(ROADMAP_PHASES.length - 1, Math.max(0, idx)));
+  };
+
+  const scrollToPhase = (idx: number) => {
+    const el = roadmapCarouselRef.current;
+    if (!el) return;
+    const targetCard = el.children[idx] as HTMLElement | undefined;
+    targetCard?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    setActivePhase(idx);
+    triggerHaptic(10);
+  };
+
   return (
     <section
       id="roadmap"
@@ -83,11 +105,19 @@ export function RoadmapAboutSection() {
           </h2>
         </div>
 
-        <div className="mb-20 grid gap-5 lg:grid-cols-3">
-          {ROADMAP_PHASES.map((phase) => {
-            const Icon = phase.icon;
-            return (
-              <TiltCard key={phase.days} className="glass-emerald rounded-3xl p-6">
+        <div className="mb-20">
+          <div
+            ref={roadmapCarouselRef}
+            onScroll={handleRoadmapScroll}
+            className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:pb-0"
+          >
+            {ROADMAP_PHASES.map((phase) => {
+              const Icon = phase.icon;
+              return (
+                <TiltCard
+                  key={phase.days}
+                  className="glass-emerald w-[85vw] max-w-[340px] shrink-0 snap-center rounded-3xl p-6 lg:w-auto lg:max-w-none lg:shrink"
+                >
                 <div className="mb-5 flex items-center justify-between gap-2">
                   <span className="rounded-full border border-[#DFB963]/35 bg-[#DFB963]/14 px-3.5 py-1 font-ui text-xs font-bold text-[#F4DC96]">
                     {phase.days}
@@ -112,10 +142,28 @@ export function RoadmapAboutSection() {
                       <span>{pt}</span>
                     </li>
                   ))}
-                </ul>
-              </TiltCard>
-            );
-          })}
+                  </ul>
+                </TiltCard>
+              );
+            })}
+          </div>
+
+          {/* Mobile Roadmap Pagination Indicator Dots */}
+          <div className="mt-4 flex items-center justify-center gap-2 lg:hidden">
+            {ROADMAP_PHASES.map((phase, idx) => (
+              <button
+                key={phase.days}
+                type="button"
+                aria-label={`الانتقال إلى ${phase.days}`}
+                onClick={() => scrollToPhase(idx)}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  activePhase === idx
+                    ? 'w-7 bg-gradient-to-l from-[#1BC48E] to-[#DFB963]'
+                    : 'w-2 bg-[#DFB963]/30'
+                }`}
+              />
+            ))}
+          </div>
         </div>
 
         {/* Part 2: About DXN (Full Official Text + Logo + ISO + Counters + Official Links) */}

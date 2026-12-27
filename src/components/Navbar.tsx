@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { Type } from 'lucide-react';
 import { BRAND_CONFIG } from '../config';
+import { triggerHaptic } from '../utils/haptics';
 
 const NAV_LINKS = [
   { href: '#transformation', label: 'التحول والمنتجات' },
@@ -11,15 +13,54 @@ const NAV_LINKS = [
   { href: '#faq', label: 'الأسئلة الشائعة' },
 ];
 
+type FontPresetId = 'tech' | 'editorial' | 'royal';
+
+const FONT_PRESETS: { id: FontPresetId; label: string }[] = [
+  { id: 'tech', label: 'خط تقني فاخر' },
+  { id: 'editorial', label: 'خط تحريري راقٍ' },
+  { id: 'royal', label: 'خط كوفي ملكي' },
+];
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [fontIdx, setFontIdx] = useState(0);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    // Restore saved font preset if any
+    try {
+      const saved = window.localStorage.getItem('mahmud-font-preset') as FontPresetId | null;
+      const foundIdx = FONT_PRESETS.findIndex((p) => p.id === saved);
+      if (foundIdx >= 0) {
+        setFontIdx(foundIdx);
+        document.documentElement.setAttribute('data-font-preset', FONT_PRESETS[foundIdx].id);
+      } else {
+        document.documentElement.setAttribute('data-font-preset', 'tech');
+      }
+    } catch {
+      document.documentElement.setAttribute('data-font-preset', 'tech');
+    }
+
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  const cycleFont = () => {
+    const nextIdx = (fontIdx + 1) % FONT_PRESETS.length;
+    setFontIdx(nextIdx);
+    const nextPreset = FONT_PRESETS[nextIdx];
+    document.documentElement.setAttribute('data-font-preset', nextPreset.id);
+    try {
+      window.localStorage.setItem('mahmud-font-preset', nextPreset.id);
+    } catch {
+      // Ignore storage restrictions
+    }
+    triggerHaptic(10);
+  };
+
+  const currentPreset = FONT_PRESETS[fontIdx];
 
   return (
     <motion.header
@@ -30,15 +71,15 @@ export function Navbar() {
     >
       <nav
         aria-label="التنقل الرئيسي"
-        className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-300 sm:px-5 ${
+        className={`mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 transition-all duration-300 sm:px-5 ${
           scrolled
             ? 'glass-emerald-strong shadow-[0_14px_40px_rgba(0,0,0,0.45)]'
             : 'border border-[#DFB963]/14 bg-[#03130E]/55 backdrop-blur-md'
         }`}
       >
         {/* Brand Identity — Completely Unobstructed (NO "انضم الآن" button in navbar) */}
-        <a href="#hero-scrollytelling" className="flex min-w-0 items-center gap-3">
-          <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#DFB963]/55 bg-[#051F17] shadow-[0_0_20px_rgba(223,185,99,0.2)] sm:h-11 sm:w-11">
+        <a href="#hero-scrollytelling" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-[#DFB963]/55 bg-[#051F17] shadow-[0_0_20px_rgba(223,185,99,0.2)] sm:h-11 sm:w-11">
             <img
               src={BRAND_CONFIG.logoPath}
               alt={BRAND_CONFIG.ownerNameAr}
@@ -46,7 +87,7 @@ export function Navbar() {
             />
           </div>
           <div className="min-w-0 text-right">
-            <p className="truncate font-display text-base font-bold leading-tight text-[#F6F2E9] sm:text-lg">
+            <p className="truncate font-display text-sm font-bold leading-tight text-[#F6F2E9] sm:text-lg">
               {BRAND_CONFIG.ownerNameAr}
             </p>
             <p className="truncate font-ui text-[10px] font-medium text-[#DFB963] sm:text-[11px]">
@@ -69,13 +110,17 @@ export function Navbar() {
           ))}
         </ul>
 
-        {/* Minimal Status Pill on Desktop/Tablet (not a CTA button) */}
-        <div className="hidden items-center gap-2 rounded-full border border-[#1BC48E]/25 bg-[#0A3024]/70 px-3 py-1 sm:flex">
-          <span className="h-2 w-2 rounded-full bg-[#1BC48E] shadow-[0_0_10px_#1BC48E]" />
-          <span className="font-ui text-[11px] font-medium text-[#F6F2E9]/90">
-            مبادرة المؤثرين الرسمية
-          </span>
-        </div>
+        {/* Discreet Live Luxury Font Switcher (Cycles through all 3 curated web font styles) */}
+        <button
+          type="button"
+          onClick={cycleFont}
+          title="تبديل نمط الخط العربي الفاخر"
+          aria-label={`تغيير الخط — الحالي: ${currentPreset.label}`}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#DFB963]/28 bg-[#062018]/80 px-2.5 py-1.5 font-ui text-[10px] font-semibold text-[#F4DC96] transition-colors hover:border-[#DFB963]/65 hover:bg-[#0A3024] cursor-pointer sm:px-3 sm:text-[11px]"
+        >
+          <Type className="h-3.5 w-3.5 text-[#28D49E]" />
+          <span>{currentPreset.label}</span>
+        </button>
       </nav>
     </motion.header>
   );

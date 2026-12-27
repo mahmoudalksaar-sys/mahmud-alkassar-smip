@@ -1,11 +1,19 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mahmud-alkassar-smip",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-27",
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
   },
   "assets": {
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "RECIPIENT_EMAIL": "mk@mkdxn1.com"
   }
 }

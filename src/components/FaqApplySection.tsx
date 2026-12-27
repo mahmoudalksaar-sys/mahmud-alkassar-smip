@@ -7,6 +7,8 @@ import {
   Mail,
   Phone,
   CheckCircle2,
+  AlertCircle,
+  Loader2,
   Share2,
   Check,
   Sparkles,
@@ -25,11 +27,13 @@ import { triggerHaptic } from '../utils/haptics';
 const ADMISSION_ICONS = [Video, ClipboardCheck, BadgeCheck];
 
 export function FaqApplySection() {
-  const { t, isRtl } = useLanguage();
+  const { t, lang, isRtl } = useLanguage();
   const f = t.faqApply;
 
   const [openIdx, setOpenIdx] = useState<number | null>(0);
   const [fullName, setFullName] = useState('');
+  const [applicantEmail, setApplicantEmail] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [countryIdx, setCountryIdx] = useState(0);
   const [accountUrl, setAccountUrl] = useState('');
   const [nicheIdx, setNicheIdx] = useState(0);
@@ -38,6 +42,8 @@ export function FaqApplySection() {
   const [meetTimeIdx, setMeetTimeIdx] = useState(2);
   const [contactChannel, setContactChannel] = useState<'whatsapp' | 'email'>('whatsapp');
   const [showPreview, setShowPreview] = useState(false);
+  const [isSendingEmail, setIsSendingEmail] = useState(false);
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [submittedChannel, setSubmittedChannel] = useState<'whatsapp' | 'email' | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -77,6 +83,9 @@ export function FaqApplySection() {
     f.whatsappBodyIntro,
     '',
     `• ${f.whatsappFieldName}: ${fullName.trim() || f.whatsappDefaultName}`,
+    ...(contactChannel === 'email' && applicantEmail.trim()
+      ? [`• ${isRtl ? 'البريد الإلكتروني' : 'Email'}: ${applicantEmail.trim()}`]
+      : []),
     `• ${f.whatsappFieldCountry}: ${selectedCountry}`,
     `• ${f.whatsappFieldAccount}: ${accountUrl.trim() || 'https://instagram.com/yourhandle'}`,
     `• ${f.whatsappFieldNiche}: ${selectedNiche}`,
@@ -86,14 +95,51 @@ export function FaqApplySection() {
     f.whatsappClosing,
   ].join('\n');
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     triggerHaptic([12, 30, 12]);
-    setSubmittedChannel(contactChannel);
-    if (contactChannel === 'email') {
-      window.location.href = buildMailtoUrl(f.emailSubjectBooking, formattedPreviewMessage);
-    } else {
+    setEmailError(null);
+
+    if (contactChannel === 'whatsapp') {
+      setSubmittedChannel('whatsapp');
       window.open(buildWhatsAppUrl(formattedPreviewMessage), '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    // Direct server-side email submission via Cloudflare Worker (/api/contact) — NEVER opens Gmail/Mail app!
+    setIsSendingEmail(true);
+    setSubmittedChannel(null);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: fullName.trim(),
+          applicantEmail: applicantEmail.trim(),
+          country: selectedCountry,
+          accountUrl: accountUrl.trim(),
+          niche: selectedNiche,
+          followers: selectedFollowers,
+          meetDay: selectedMeetDay,
+          meetTime: selectedMeetTime,
+          lang,
+          formattedMessage: formattedPreviewMessage,
+          website_hp: honeypot,
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; code?: string };
+      if (res.ok && data.ok) {
+        setSubmittedChannel('email');
+      } else if (data.code === 'NOT_CONFIGURED') {
+        setEmailError(f.emailNotConfiguredNotice);
+      } else {
+        setEmailError(f.emailErrorNotice);
+      }
+    } catch {
+      setEmailError(f.emailErrorNotice);
+    } finally {
+      setIsSendingEmail(false);
     }
   };
 
@@ -360,6 +406,18 @@ export function FaqApplySection() {
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Silent anti-spam honeypot field */}
+                  <input
+                    type="text"
+                    name="website_hp"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    aria-hidden="true"
+                    className="hidden"
+                  />
+
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label
@@ -605,6 +663,38 @@ export function FaqApplySection() {
                     </div>
                   </div>
 
+                  {/* Conditional Creator Email Field when Email channel is selected */}
+                  <AnimatePresence initial={false}>
+                    {contactChannel === 'email' && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.22 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pt-0.5">
+                          <label
+                            htmlFor="applicantEmail"
+                            className="mb-1.5 block font-ui text-xs font-semibold text-[#F4DC96]"
+                          >
+                            {f.applicantEmailLabel}
+                          </label>
+                          <input
+                            id="applicantEmail"
+                            type="email"
+                            required={contactChannel === 'email'}
+                            dir="ltr"
+                            value={applicantEmail}
+                            onChange={(e) => setApplicantEmail(e.target.value)}
+                            placeholder={f.applicantEmailPlaceholder}
+                            className="w-full rounded-xl border border-[#DFB963]/38 bg-[#03130E]/90 px-4 py-3 text-left font-ui text-sm text-[#F6F2E9] placeholder-[#A4BCB2]/50 outline-none transition-colors focus:border-[#F4DC96]"
+                          />
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
                   {/* Collapsible Live Message Preview */}
                   <div className="overflow-hidden rounded-2xl border border-[#1BC48E]/22 bg-[#03130E]/60">
                     <button
@@ -672,16 +762,33 @@ export function FaqApplySection() {
                   <div className="pt-1">
                     <MagneticButton
                       type="submit"
-                      className="gold-shimmer-sweep flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-4 font-ui text-sm font-extrabold text-[#03130E] shadow-[0_14px_34px_rgba(223,185,99,0.3)] transition-all hover:brightness-105 cursor-pointer sm:text-base"
+                      className={`gold-shimmer-sweep flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-4 font-ui text-sm font-extrabold text-[#03130E] shadow-[0_14px_34px_rgba(223,185,99,0.3)] transition-all hover:brightness-105 cursor-pointer sm:text-base ${
+                        isSendingEmail ? 'pointer-events-none opacity-80' : ''
+                      }`}
                     >
-                      {contactChannel === 'email' ? (
+                      {isSendingEmail ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : contactChannel === 'email' ? (
                         <Mail className="h-4 w-4" />
                       ) : (
                         <Send className="h-4 w-4" />
                       )}
-                      <span>{contactChannel === 'email' ? f.submitEmailBtn : f.submitBtn}</span>
+                      <span>
+                        {isSendingEmail
+                          ? f.submittingEmailBtn
+                          : contactChannel === 'email'
+                            ? f.submitEmailBtn
+                            : f.submitBtn}
+                      </span>
                     </MagneticButton>
                   </div>
+
+                  {emailError && (
+                    <div className="flex items-start gap-2 rounded-xl border border-amber-400/40 bg-amber-500/12 px-4 py-3 font-body text-xs text-amber-100">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                      <span>{emailError}</span>
+                    </div>
+                  )}
 
                   {submittedChannel && (
                     <div className="flex items-center gap-2 rounded-xl border border-[#1BC48E]/40 bg-[#0E7C5B]/20 px-4 py-3 font-body text-xs text-[#E3ECE8]">

@@ -233,6 +233,8 @@ export interface SiteTranslations {
     formSubtitle: string;
     fullNameLabel: string;
     fullNamePlaceholder: string;
+    applicantEmailLabel: string;
+    applicantEmailPlaceholder: string;
     countryLabel: string;
     countries: string[];
     accountUrlLabel: string;
@@ -247,9 +249,12 @@ export interface SiteTranslations {
     meetTimes: string[];
     submitBtn: string;
     submitEmailBtn: string;
+    submittingEmailBtn: string;
     emailSubjectBooking: string;
     submittedNotice: string;
     submittedEmailNotice: string;
+    emailErrorNotice: string;
+    emailNotConfiguredNotice: string;
     whatsappGreetingPrefix: string;
     whatsappBodyIntro: string;
     whatsappFieldName: string;
@@ -833,6 +838,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'أكمل بياناتك واختر الوقت المناسب للقاء Google Meet؛ وبعد الشرح الكامل يتم رفع طلبك إلى الإدارة العليا لمراجعة الحساب والقبول في حال كان مناسباً.',
       fullNameLabel: 'الاسم الكامل *',
       fullNamePlaceholder: 'مثال: أحمد العلي',
+      applicantEmailLabel: 'بريدك الإلكتروني (للرد عليك وإرسال رابط Google Meet) *',
+      applicantEmailPlaceholder: 'name@example.com',
       countryLabel: 'الدولة *',
       countries: [
         'الإمارات العربية المتحدة',
@@ -864,12 +871,17 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       meetTimeLabel: 'الفترة الزمنية المناسبة',
       meetTimes: ['صباحاً (10ص - 1ظ)', 'عصراً (2م - 6م)', 'مساءً (7م - 10م)'],
       submitBtn: 'تأكيد حجز موعد Google Meet عبر واتساب',
-      submitEmailBtn: 'تأكيد حجز موعد Google Meet عبر البريد الإلكتروني',
+      submitEmailBtn: 'إرسال طلب حجز Google Meet مباشرة للبريد',
+      submittingEmailBtn: 'جاري إرسال طلبك مباشرة...',
       emailSubjectBooking: 'طلب حجز لقاء تعريفي Google Meet — برنامج المؤثرين DXN (SMIP)',
       submittedNotice:
         'تم تجهيز رسالتك وفتح واتساب بنجاح! في حال لم تفتح النافذة تلقائياً، يمكنك استخدام زر «واتساب / هاتف».',
       submittedEmailNotice:
-        'تم تجهيز رسالة البريد الإلكتروني وفتح تطبيق البريد نحو mk@mkdxn1.com بنجاح!',
+        'تم استلام طلبك وإرساله بنجاح مباشرة إلى بريد الأستاذ محمود الكسار (mk@mkdxn1.com)! سيتم الرد على بريدك الإلكتروني لتأكيد موعد Google Meet.',
+      emailErrorNotice:
+        'حدث خطأ مؤقت أثناء الإرسال المباشر. يرجى المحاولة مرة أخرى أو اختيار التواصل عبر واتساب.',
+      emailNotConfiguredNotice:
+        'جاري استكمال ربط مفتاح الإرسال المباشر على السيرفر — يمكنك مؤقتاً الإرسال عبر واتساب أو النقر على mk@mkdxn1.com.',
       whatsappGreetingPrefix: 'السلام عليكم أستاذ محمود الكسار،',
       whatsappBodyIntro:
         'أرغب بحجز موعد عبر Google Meet للقاء تعريفي كامل وشرح تفصيلي لبرنامج دعم المؤثرين من DXN (SMIP)، تمهيداً لرفع الطلب إلى الإدارة العليا لمراجعة الحساب:',
@@ -1454,6 +1466,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'Fill in your details and choose a convenient Google Meet slot. After our full walkthrough, your application is submitted to senior management for official account review.',
       fullNameLabel: 'Full Name *',
       fullNamePlaceholder: 'e.g., Alex Morgan',
+      applicantEmailLabel: 'Your Email Address (so we can send your Google Meet link) *',
+      applicantEmailPlaceholder: 'you@example.com',
       countryLabel: 'Country *',
       countries: [
         'United Arab Emirates',
@@ -1485,12 +1499,17 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       meetTimeLabel: 'Preferred Time Slot',
       meetTimes: ['Morning (10AM - 1PM)', 'Afternoon (2PM - 6PM)', 'Evening (7PM - 10PM)'],
       submitBtn: 'Confirm Google Meet Booking via WhatsApp',
-      submitEmailBtn: 'Confirm Google Meet Booking via Email',
+      submitEmailBtn: 'Send Google Meet Request Directly by Email',
+      submittingEmailBtn: 'Sending your request directly...',
       emailSubjectBooking: 'Google Meet Briefing Request — DXN SMIP Influencer Program',
       submittedNotice:
         'Your message is ready and WhatsApp has opened! If the window did not open automatically, click "WhatsApp / Phone".',
       submittedEmailNotice:
-        'Your email has been formatted and your mail app opened to mk@mkdxn1.com!',
+        'Your request has been sent directly to Mahmud Alkassar (mk@mkdxn1.com)! We will reply to your email with your Google Meet link.',
+      emailErrorNotice:
+        'A temporary delivery issue occurred. Please try again or use WhatsApp for instant contact.',
+      emailNotConfiguredNotice:
+        'Direct email key activation is in progress — you can reach us immediately via WhatsApp or mk@mkdxn1.com.',
       whatsappGreetingPrefix: 'Hello Mahmud Alkassar,',
       whatsappBodyIntro:
         'I would like to book a Google Meet session for a complete briefing on the DXN Social Media Influencer Program (SMIP), ahead of submitting my account for senior management review:',

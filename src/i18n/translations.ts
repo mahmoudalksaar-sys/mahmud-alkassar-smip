@@ -292,7 +292,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
     },
     hero: {
       canvasAria: 'عرض سينمائي تفاعلي لمنتجات DXN',
-      badge: 'برنامج دعم المؤثرين من DXN (SMIP)',
+      badge: 'برنامج دعم المؤثرين • DXN SMIP',
       headlinePrefix: 'حوّل تأثيرك الرقمي إلى',
       headlineHighlight: 'أصلٍ تجاري عالمي',
       subheadlineBeforeOwner: 'بإشراف',

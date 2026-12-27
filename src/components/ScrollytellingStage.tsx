@@ -271,30 +271,40 @@ export function ScrollytellingStage() {
           aria-hidden={isStageVisible}
           className="absolute inset-0 z-20 flex flex-col justify-between px-4 pb-6 pt-22 sm:px-6 sm:pb-10 sm:pt-28"
         >
-          <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center text-center">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/35 bg-[#062018]/75 px-4 py-1.5 backdrop-blur-md">
+          <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center text-center">
+            {/* Soft invisible radial cushion scoped strictly behind text so bright video details never compete with reading */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[340px] w-[112%] max-w-3xl -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(3,19,14,0.68)_0%,rgba(3,19,14,0.34)_52%,transparent_78%)] sm:h-[400px]"
+            />
+
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/38 bg-[#062018]/82 px-4 py-1.5 backdrop-blur-md">
               <Sparkles className="h-3.5 w-3.5 text-[#DFB963]" />
               <span className="font-ui text-[11px] font-semibold text-[#F4DC96] sm:text-xs">
                 {t.hero.badge}
               </span>
             </div>
 
-            <h1 className="max-w-4xl font-display text-3xl font-bold leading-[1.2] text-[#F6F2E9] drop-shadow-[0_6px_28px_rgba(3,19,14,0.88)] sm:text-5xl md:text-6xl lg:text-[64px]">
+            <h1
+              className={`max-w-4xl font-display text-[30px] font-bold text-[#F6F2E9] drop-shadow-[0_6px_28px_rgba(3,19,14,0.92)] sm:text-5xl md:text-6xl lg:text-[64px] ${
+                isRtl ? 'leading-[1.38] sm:leading-[1.28]' : 'leading-[1.16]'
+              }`}
+            >
               {t.hero.headlinePrefix}{' '}
               <span className="text-gold-gradient">{t.hero.headlineHighlight}</span>
             </h1>
 
-            <p className="mt-4 max-w-2xl font-body text-[15.5px] leading-[1.85] text-[#F0F5F2] drop-shadow-[0_4px_18px_rgba(3,19,14,0.9)] sm:mt-5 sm:text-[18px]">
+            <p className="mt-4 max-w-2xl font-body text-[15.5px] leading-[1.85] text-[#F4F8F6] [text-shadow:0_2px_18px_rgba(3,19,14,0.96),0_1px_4px_rgba(3,19,14,0.9)] sm:mt-5 sm:text-[18px]">
               {t.hero.subheadlineBeforeOwner}{' '}
               <strong className="font-bold text-[#F4DC96]">{t.meta.ownerName}</strong>{' '}
               {t.hero.subheadlineAfterOwner}
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-8">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:gap-3">
               <MagneticButton
                 href="#apply-gateway"
-                className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-3 font-ui text-sm font-bold text-[#03130E] shadow-[0_12px_32px_rgba(223,185,99,0.35)] transition-transform hover:brightness-105 sm:px-8 sm:py-3.5"
+                className="inline-flex min-w-[215px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-3 font-ui text-sm font-bold text-[#03130E] shadow-[0_12px_32px_rgba(223,185,99,0.35)] transition-transform hover:brightness-105 sm:min-w-0 sm:px-8 sm:py-3.5"
               >
                 <span>{t.hero.ctaPrimary}</span>
                 <CtaArrow className="h-4 w-4" />
@@ -302,7 +312,7 @@ export function ScrollytellingStage() {
 
               <MagneticButton
                 href="#earnings"
-                className="inline-flex items-center gap-2 rounded-full border border-[#F6F2E9]/25 bg-[#062018]/70 px-5 py-3 font-ui text-sm font-semibold text-[#F6F2E9] backdrop-blur-md transition-colors hover:border-[#1BC48E]/60 hover:bg-[#0A3024]/85 sm:px-7 sm:py-3.5"
+                className="inline-flex min-w-[215px] items-center justify-center gap-2 rounded-full border border-[#F6F2E9]/28 bg-[#062018]/78 px-5 py-2.5 font-ui text-sm font-semibold text-[#F6F2E9] backdrop-blur-md transition-colors hover:border-[#1BC48E]/60 hover:bg-[#0A3024]/90 sm:min-w-0 sm:px-7 sm:py-3.5"
               >
                 <span>{t.hero.ctaSecondary}</span>
               </MagneticButton>

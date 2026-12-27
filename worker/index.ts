@@ -57,58 +57,175 @@ function buildLuxuryHtmlEmail(data: {
   const isAr = data.lang === 'ar';
   const dir = isAr ? 'rtl' : 'ltr';
   const align = isAr ? 'right' : 'left';
-  const rows: [string, string][] = isAr
+  const fontStack = isAr
+    ? "'Segoe UI', Tahoma, 'Helvetica Neue', Arial, sans-serif"
+    : "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif";
+
+  const safeAccountHref = /^https?:\/\//i.test(data.accountUrl)
+    ? data.accountUrl
+    : `https://${data.accountUrl}`;
+
+  const fields: { label: string; value: string; isLtr?: boolean; href?: string }[] = isAr
     ? [
-        ['الاسم الكامل', data.fullName],
-        ['البريد الإلكتروني للمؤثر', data.applicantEmail],
-        ['الدولة', data.country],
-        ['رابط الحساب الرئيسي', data.accountUrl],
-        ['مجال المحتوى', data.niche],
-        ['عدد المتابعين التقريبي', data.followers],
-        ['موعد Google Meet المفضّل', `${data.meetDay} — ${data.meetTime}`],
+        { label: 'الاسم الكامل', value: data.fullName },
+        {
+          label: 'البريد الإلكتروني للمؤثر',
+          value: data.applicantEmail,
+          isLtr: true,
+          href: `mailto:${data.applicantEmail}`,
+        },
+        { label: 'الدولة', value: data.country },
+        {
+          label: 'رابط الحساب الرئيسي',
+          value: data.accountUrl,
+          isLtr: true,
+          href: safeAccountHref,
+        },
+        { label: 'مجال المحتوى', value: data.niche },
+        { label: 'عدد المتابعين التقريبي', value: data.followers, isLtr: true },
       ]
     : [
-        ['Full Name', data.fullName],
-        ['Creator Email', data.applicantEmail],
-        ['Country', data.country],
-        ['Main Account URL', data.accountUrl],
-        ['Content Niche', data.niche],
-        ['Approximate Followers', data.followers],
-        ['Preferred Google Meet Slot', `${data.meetDay} — ${data.meetTime}`],
+        { label: 'Full Name', value: data.fullName },
+        {
+          label: 'Creator Email',
+          value: data.applicantEmail,
+          isLtr: true,
+          href: `mailto:${data.applicantEmail}`,
+        },
+        { label: 'Country', value: data.country },
+        {
+          label: 'Main Social Account',
+          value: data.accountUrl,
+          isLtr: true,
+          href: safeAccountHref,
+        },
+        { label: 'Content Niche', value: data.niche },
+        { label: 'Approximate Followers', value: data.followers, isLtr: true },
       ];
 
-  const rowsHtml = rows
-    .map(
-      ([label, value]) => `
+  const fieldCardsHtml = fields
+    .map((f) => {
+      const valueInner = f.href
+        ? `<a href="${escapeHtml(f.href)}" style="color:#28d49e;text-decoration:none;font-weight:700;word-break:break-all;">${escapeHtml(f.value)}</a>`
+        : escapeHtml(f.value);
+
+      const valueBlock = f.isLtr
+        ? `<span dir="ltr" style="display:inline-block;direction:ltr;unicode-bidi:embed;">${valueInner}</span>`
+        : valueInner;
+
+      return `
         <tr>
-          <td style="padding:12px 14px;border-bottom:1px solid #163d2f;color:#dfb963;font-weight:700;font-size:13px;width:38%;vertical-align:top;">${escapeHtml(label)}</td>
-          <td style="padding:12px 14px;border-bottom:1px solid #163d2f;color:#f6f2e9;font-size:14px;word-break:break-word;">${escapeHtml(value)}</td>
-        </tr>`,
-    )
+          <td dir="${dir}" align="${align}" style="padding:0 0 12px 0;direction:${dir};text-align:${align};">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="${dir}" style="width:100%;border-collapse:separate;background-color:#08271d;border:1px solid #184938;border-radius:14px;direction:${dir};">
+              <tr>
+                <td dir="${dir}" align="${align}" style="padding:14px 18px;direction:${dir};text-align:${align};font-family:${fontStack};">
+                  <div dir="${dir}" style="font-size:12px;line-height:1.5;color:#dfb963;font-weight:700;margin:0 0 6px 0;direction:${dir};text-align:${align};">
+                    ${escapeHtml(f.label)}
+                  </div>
+                  <div dir="${dir}" style="font-size:16px;line-height:1.7;color:#f6f2e9;font-weight:600;margin:0;direction:${dir};text-align:${align};">
+                    ${valueBlock}
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>`;
+    })
     .join('');
+
+  const replySubject = encodeURIComponent(
+    isAr
+      ? `تأكيد موعد لقاء Google Meet — برنامج المؤثرين DXN (SMIP)`
+      : `Google Meet Briefing Confirmation — DXN SMIP`,
+  );
+  const replyBody = encodeURIComponent(
+    isAr
+      ? `السلام عليكم ${data.fullName}،\n\nشكراً لتواصلك وطلبك حجز لقاء تعريفي لبرنامج دعم المؤثرين من DXN (SMIP).\nيسعدني تأكيد موعدنا عبر Google Meet (${data.meetDay} — ${data.meetTime}).\n\nرابط اللقاء:\n\nتحياتي،\nمحمود الكسار`
+      : `Hello ${data.fullName},\n\nThank you for requesting a Google Meet briefing for the DXN Social Media Influencer Program (SMIP).\nI am pleased to confirm our session (${data.meetDay} — ${data.meetTime}).\n\nGoogle Meet Link:\n\nBest regards,\nMahmud Alkassar`,
+  );
 
   return `<!doctype html>
 <html dir="${dir}" lang="${data.lang}">
-  <body style="margin:0;padding:24px;background:#03130e;font-family:Arial,Helvetica,sans-serif;color:#f6f2e9;">
-    <div style="max-width:600px;margin:0 auto;background:#062018;border:1px solid rgba(223,185,99,0.35);border-radius:18px;overflow:hidden;">
-      <div style="padding:22px 24px;background:linear-gradient(135deg,#093326,#03130e);border-bottom:1px solid rgba(223,185,99,0.25);text-align:${align};">
-        <div style="color:#28d49e;font-size:12px;font-weight:700;margin-bottom:6px;">DXN SMIP • MAHMUD ALKASSAR</div>
-        <h1 style="margin:0;font-size:20px;color:#f4dc96;">
-          ${isAr ? 'طلب حجز لقاء تعريفي جديد عبر Google Meet' : 'New Google Meet Briefing Request (DXN SMIP)'}
-        </h1>
-      </div>
-      <div style="padding:20px 24px;text-align:${align};">
-        <table style="width:100%;border-collapse:collapse;">
-          ${rowsHtml}
-        </table>
-        <p style="margin:20px 0 0;font-size:12px;color:#a4bcb2;line-height:1.7;">
-          ${
-            isAr
-              ? 'يمكنك الرد مباشرة (Reply) على هذا البريد للتواصل مع المؤثر وإرسال رابط Google Meet.'
-              : 'You can click Reply directly on this email to contact the creator and send the Google Meet link.'
-          }
-        </p>
-      </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body dir="${dir}" style="margin:0;padding:0;background-color:#03130e;font-family:${fontStack};direction:${dir};text-align:${align};">
+    <div dir="${dir}" style="width:100%;background-color:#03130e;padding:28px 14px;box-sizing:border-box;direction:${dir};text-align:${align};">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="${dir}" align="center" style="max-width:600px;width:100%;margin:0 auto;border-collapse:separate;background-color:#051d15;border:1px solid #3c3a23;border-radius:22px;overflow:hidden;direction:${dir};">
+        <!-- Luxury Top Gold Hairline -->
+        <tr>
+          <td style="height:4px;background:linear-gradient(90deg,#0e7c5b,#dfb963,#f4dc96,#dfb963,#0e7c5b);font-size:0;line-height:0;">&nbsp;</td>
+        </tr>
+
+        <!-- Header -->
+        <tr>
+          <td dir="${dir}" align="${align}" style="padding:28px 26px 22px 26px;background-color:#07261c;border-bottom:1px solid #174434;direction:${dir};text-align:${align};font-family:${fontStack};">
+            <div dir="${dir}" style="display:inline-block;padding:5px 14px;border-radius:999px;background-color:#0d3a2b;border:1px solid #2b6852;color:#f4dc96;font-size:12px;font-weight:700;margin:0 0 14px 0;">
+              ${isAr ? 'محمود الكسار • برنامج دعم المؤثرين DXN SMIP' : 'MAHMUD ALKASSAR • DXN SMIP'}
+            </div>
+            <h1 dir="${dir}" style="margin:0 0 10px 0;font-size:23px;line-height:1.5;color:#f6f2e9;font-weight:700;direction:${dir};text-align:${align};">
+              ${isAr ? 'طلب حجز لقاء تعريفي جديد عبر Google Meet' : 'New Google Meet Briefing Request'}
+            </h1>
+            <p dir="${dir}" style="margin:0;font-size:14px;line-height:1.8;color:#b8cfc5;direction:${dir};text-align:${align};">
+              ${
+                isAr
+                  ? 'وصلتك بيانات مؤثر جديد يرغب بحجز لقاء تعريفي كامل للبرنامج، تمهيداً لمراجعة الحساب ورفعه للإدارة العليا.'
+                  : 'A new content creator has submitted their details to schedule a full SMIP briefing ahead of senior management account review.'
+              }
+            </p>
+          </td>
+        </tr>
+
+        <!-- Highlighted Google Meet Slot Banner -->
+        <tr>
+          <td dir="${dir}" align="${align}" style="padding:22px 26px 10px 26px;direction:${dir};text-align:${align};">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="${dir}" style="width:100%;border-collapse:separate;background-color:#0b3527;border:1px solid #dfb963;border-radius:16px;direction:${dir};">
+              <tr>
+                <td dir="${dir}" align="${align}" style="padding:16px 20px;direction:${dir};text-align:${align};font-family:${fontStack};">
+                  <div dir="${dir}" style="font-size:12px;line-height:1.5;color:#28d49e;font-weight:700;margin:0 0 6px 0;direction:${dir};text-align:${align};">
+                    ${isAr ? 'الموعد المفضّل للقاء Google Meet' : 'Preferred Google Meet Schedule'}
+                  </div>
+                  <div dir="${dir}" style="font-size:18px;line-height:1.6;color:#f4dc96;font-weight:700;margin:0;direction:${dir};text-align:${align};">
+                    ${escapeHtml(data.meetDay)} &nbsp;•&nbsp; ${escapeHtml(data.meetTime)}
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Spacious Single-Column Dossier Cards -->
+        <tr>
+          <td dir="${dir}" align="${align}" style="padding:12px 26px 14px 26px;direction:${dir};text-align:${align};">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="${dir}" style="width:100%;border-collapse:collapse;direction:${dir};">
+              ${fieldCardsHtml}
+            </table>
+          </td>
+        </tr>
+
+        <!-- One-Tap Brushed Gold Reply CTA -->
+        <tr>
+          <td dir="${dir}" align="center" style="padding:8px 26px 26px 26px;text-align:center;font-family:${fontStack};">
+            <a href="mailto:${escapeHtml(data.applicantEmail)}?subject=${replySubject}&body=${replyBody}" style="display:inline-block;padding:14px 28px;border-radius:999px;background-color:#dfb963;color:#03130e;font-size:15px;font-weight:700;text-decoration:none;line-height:1.4;">
+              ${isAr ? 'الرد على المؤثر وإرسال رابط Google Meet' : 'Reply & Send Google Meet Link'}
+            </a>
+          </td>
+        </tr>
+
+        <!-- Clean Footer -->
+        <tr>
+          <td dir="${dir}" align="${align}" style="padding:16px 26px;background-color:#03130e;border-top:1px solid #163b2d;direction:${dir};text-align:${align};font-family:${fontStack};">
+            <p dir="${dir}" style="margin:0;font-size:12px;line-height:1.8;color:#8faea1;direction:${dir};text-align:${align};">
+              ${
+                isAr
+                  ? 'أُرسلت هذه الرسالة تلقائياً من بوابة محمود الكسار الرسمية لبرنامج دعم المؤثرين (DXN SMIP). يمكنك الضغط مباشرة على «رد» للتواصل مع المؤثر.'
+                  : 'Sent automatically from Mahmud Alkassar’s official DXN SMIP portal. Click Reply directly to reach the creator.'
+              }
+            </p>
+          </td>
+        </tr>
+      </table>
     </div>
   </body>
 </html>`;

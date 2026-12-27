@@ -45,6 +45,8 @@ export function EarningsSimulatorSection() {
   const estimatedBuyers = Math.round(followers * 0.005);
   const monthlyUsd = Math.round(estimatedBuyers * 3);
   const annualUsd = monthlyUsd * 12;
+  const sliderPct = ((followers - 10000) / (500000 - 10000)) * 100;
+  const PRESET_FOLLOWERS = [10000, 100000, 250000, 500000];
 
   return (
     <section
@@ -137,40 +139,66 @@ export function EarningsSimulatorSection() {
               </p>
 
               <div className="mt-7 rounded-2xl border border-[#DFB963]/18 bg-[#03130E]/75 p-5">
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="font-ui text-xs font-semibold text-[#C8DBD2]">
+                <div className="mb-3 flex items-center justify-between gap-3">
+                  <span className="font-ui text-sm font-semibold text-[#D7E5DE]">
                     حجم الجمهور المتابع
                   </span>
-                  <span
-                    className="font-ui text-2xl font-extrabold text-gold-gradient tabular-nums sm:text-3xl"
-                    dir="ltr"
-                  >
-                    {followers.toLocaleString('en-US')}
-                  </span>
+                  <div className="flex items-baseline gap-1.5">
+                    <span
+                      className="font-ui text-2xl font-extrabold text-gold-gradient tabular-nums sm:text-3xl"
+                      dir="ltr"
+                    >
+                      {followers.toLocaleString('en-US')}
+                    </span>
+                    <span className="font-ui text-xs font-medium text-[#A4BCB2]">متابع</span>
+                  </div>
                 </div>
 
+                {/* Strictly aligned RTL slider (Right = 10,000 -> Left = 500,000) matching Arabic direction & labels */}
                 <input
                   type="range"
+                  dir="rtl"
                   min={10000}
                   max={500000}
                   step={5000}
                   value={followers}
-                  aria-label="عدد المتابعين"
+                  aria-label="حجم الجمهور المتابع"
                   onChange={(e) => {
                     setFollowers(Number(e.target.value));
                     triggerHaptic(6);
                   }}
+                  style={{
+                    background: `linear-gradient(to left, #1BC48E 0%, #DFB963 ${sliderPct}%, rgba(246, 242, 233, 0.14) ${sliderPct}%, rgba(246, 242, 233, 0.14) 100%)`,
+                  }}
                   className="luxury-slider"
                 />
 
+                {/* Clickable RTL-aligned scale markers matching the slider exactly */}
                 <div
-                  className="mt-2.5 flex items-center justify-between font-ui text-[11px] text-[#A4BCB2]"
-                  dir="ltr"
+                  dir="rtl"
+                  className="mt-3 flex items-center justify-between font-ui text-xs text-[#A4BCB2]"
                 >
-                  <span>10,000</span>
-                  <span>100,000</span>
-                  <span>250,000</span>
-                  <span>500,000</span>
+                  {PRESET_FOLLOWERS.map((val) => {
+                    const isSelected = followers === val;
+                    return (
+                      <button
+                        key={val}
+                        type="button"
+                        onClick={() => {
+                          setFollowers(val);
+                          triggerHaptic(8);
+                        }}
+                        className={`rounded-md px-1.5 py-0.5 tabular-nums transition-colors cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#DFB963]/20 font-bold text-[#F4DC96]'
+                            : 'hover:text-[#F6F2E9]'
+                        }`}
+                        dir="ltr"
+                      >
+                        {val.toLocaleString('en-US')}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>

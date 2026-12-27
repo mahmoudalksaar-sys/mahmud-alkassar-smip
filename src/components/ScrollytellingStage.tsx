@@ -244,14 +244,18 @@ export function ScrollytellingStage() {
           className="h-full w-full object-cover"
         />
 
-        {/* Editorial Emerald-Obsidian Scrim for Crisp Legibility */}
+        {/* Lighter Editorial Scrim so Drone Luxury Video Details Shine Clearly */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#03130E]/82 via-[#03130E]/42 to-[#03130E]/92"
+          className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+            activeStageIdx === -1
+              ? 'bg-gradient-to-b from-[#03130E]/54 via-[#03130E]/12 to-[#03130E]/64'
+              : 'bg-gradient-to-b from-[#03130E]/32 via-transparent to-[#03130E]/42'
+          }`}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(3,19,14,0.68)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(3,19,14,0.28)_100%)]"
         />
 
         {/* OPENING HERO OVERLAY (0% - 16%) — strictly hidden once Stage 1 begins */}
@@ -274,12 +278,12 @@ export function ScrollytellingStage() {
               </span>
             </div>
 
-            <h1 className="max-w-4xl font-display text-3xl font-bold leading-[1.22] text-[#F6F2E9] sm:text-5xl md:text-6xl lg:text-[64px]">
+            <h1 className="max-w-4xl font-display text-3xl font-bold leading-[1.22] text-[#F6F2E9] drop-shadow-[0_6px_28px_rgba(3,19,14,0.88)] sm:text-5xl md:text-6xl lg:text-[64px]">
               حوّل تأثيرك الرقمي إلى{' '}
               <span className="text-gold-gradient">أصلٍ تجاري عالمي</span>
             </h1>
 
-            <p className="mt-4 max-w-2xl font-body text-[15.5px] leading-[1.85] text-[#E1EAE5]/95 sm:mt-5 sm:text-[18px]">
+            <p className="mt-4 max-w-2xl font-body text-[15.5px] leading-[1.85] text-[#F0F5F2] drop-shadow-[0_4px_18px_rgba(3,19,14,0.9)] sm:mt-5 sm:text-[18px]">
               بإشراف <strong className="font-bold text-[#F4DC96]">{BRAND_CONFIG.ownerNameAr}</strong> —
               امتلك متجرك الشخصي الجاهز المرتبط بشركة DXN في أكثر من 180 دولة، دون رأس مال أو مخزون أو شحن.
             </p>
@@ -352,7 +356,7 @@ export function ScrollytellingStage() {
               className="flex w-full max-w-3xl flex-col items-center text-center"
             >
               {/* Pure Translucent Frosted-Blur Arabic Display Word (ZERO -webkit-text-stroke) */}
-              <div className="rounded-3xl border border-[#F6F2E9]/14 bg-[#062018]/32 px-7 py-3 shadow-[0_24px_60px_rgba(3,19,14,0.55)] backdrop-blur-md sm:px-12 sm:py-4">
+              <div className="rounded-3xl border border-[#F6F2E9]/16 bg-[#062018]/22 px-7 py-3 shadow-[0_20px_50px_rgba(3,19,14,0.42)] backdrop-blur-sm sm:px-12 sm:py-4">
                 <h2 className="scrolly-frosted-word font-display text-5xl font-bold leading-tight sm:text-7xl md:text-8xl">
                   {activeStage.word}
                 </h2>
@@ -365,7 +369,7 @@ export function ScrollytellingStage() {
               </div>
 
               {/* Concise Explanation Card with Thin Live Stage Progress Bar */}
-              <div className="glass-emerald-strong w-full max-w-xl rounded-2xl p-5 text-right shadow-[0_24px_64px_rgba(0,0,0,0.55)] sm:p-6">
+              <div className="w-full max-w-xl rounded-2xl border border-[#DFB963]/26 bg-[#041812]/72 p-5 text-right shadow-[0_24px_64px_rgba(0,0,0,0.48)] backdrop-blur-xl sm:p-6">
                 <div className="mb-2.5 flex items-center justify-between gap-3">
                   <span className="font-ui text-xs font-bold text-[#F4DC96] sm:text-sm">
                     {activeStage.subtitle}

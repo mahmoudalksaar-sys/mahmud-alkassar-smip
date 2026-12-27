@@ -73,7 +73,7 @@ export function EarningsSimulatorSection() {
               مسارات متعددة.{' '}
               <span className="text-gold-gradient">قيمة تتجاوز الإعلان.</span>
             </h2>
-            <p className="mt-3 max-w-2xl font-body text-sm leading-relaxed text-[#A4BCB2] sm:text-base">
+            <p className="mt-3 max-w-2xl font-body text-[15.5px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
               <strong className="text-[#F6F2E9]">مصدران للأرباح بشروط مختلفة</strong> — نظام شفاف يفصل بين الربح المباشر من التجزئة وبين عمولات ومكافآت بناء الشبكة وفق الخطة المعتمدة.
             </p>
           </div>
@@ -111,7 +111,7 @@ export function EarningsSimulatorSection() {
                   </span>
                 </div>
                 <h3 className="font-ui text-base font-bold text-[#F6F2E9]">{pillar.title}</h3>
-                <p className="mt-2 font-body text-xs leading-relaxed text-[#C8DBD2] sm:text-sm">
+                <p className="mt-2 font-body text-[14.5px] leading-[1.8] text-[#D7E5DE] sm:text-[15.5px]">
                   {pillar.desc}
                 </p>
               </TiltCard>
@@ -132,7 +132,7 @@ export function EarningsSimulatorSection() {
               <h3 className="font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl">
                 حرّك المؤشر لتقدير أثر جمهورك
               </h3>
-              <p className="mt-2 font-body text-xs leading-relaxed text-[#A4BCB2] sm:text-sm">
+              <p className="mt-2 font-body text-[14.5px] leading-[1.8] text-[#C8DBD2] sm:text-[15.5px]">
                 مثال توضيحي مبني على معدل شراء شهري محافظ بنسبة <strong className="text-[#F6F2E9]" dir="ltr">0.5%</strong> من المتابعين بمتوسط ربح تجزئة <strong className="text-[#F4DC96]" dir="ltr">$3</strong> للطلب الواحد.
               </p>
 

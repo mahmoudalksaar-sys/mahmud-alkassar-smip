@@ -238,7 +238,7 @@ export function FaqApplySection() {
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.25 }}
                       >
-                        <div className="border-t border-[#DFB963]/12 px-5 pb-5 pt-3.5 font-body text-sm leading-relaxed text-[#D7E5DE]">
+                        <div className="border-t border-[#DFB963]/12 px-5 pb-5 pt-3.5 font-body text-[15px] leading-[1.88] text-[#DCE7E1] sm:text-[16px]">
                           {item.a}
                         </div>
                       </motion.div>
@@ -297,7 +297,7 @@ export function FaqApplySection() {
                       </span>
                     </div>
                     <h3 className="font-ui text-base font-bold text-[#F6F2E9]">{step.title}</h3>
-                    <p className="mt-1.5 font-body text-xs leading-relaxed text-[#C8DBD2] sm:text-sm">
+                    <p className="mt-1.5 font-body text-[14.5px] leading-[1.8] text-[#D7E5DE] sm:text-[15.5px]">
                       {step.desc}
                     </p>
                   </div>
@@ -337,7 +337,7 @@ export function FaqApplySection() {
                   </div>
                 </div>
 
-                <p className="mt-5 font-body text-sm leading-relaxed text-[#D7E5DE]">
+                <p className="mt-5 font-body text-[15px] leading-[1.85] text-[#DCE7E1] sm:text-[16px]">
                   أرافقك شخصياً منذ لحظة تقديم الطلب وحتى إطلاق متجرك الإلكتروني واختيار منتجاتك وتصميم خطة المحتوى الأنسب لهويتك وجمهورك.
                 </p>
 
@@ -409,7 +409,7 @@ export function FaqApplySection() {
                 <h3 className="font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl">
                   احجز موعد لقائك التعريفي الكامل
                 </h3>
-                <p className="mt-1.5 font-body text-sm text-[#A4BCB2]">
+                <p className="mt-1.5 font-body text-[15px] leading-[1.85] text-[#C8DBD2] sm:text-[16px]">
                   أكمل بياناتك واختر الوقت المناسب للقاء Google Meet؛ وبعد الشرح الكامل يتم رفع طلبك إلى الإدارة العليا لمراجعة الحساب والقبول في حال كان مناسباً.
                 </p>
               </div>

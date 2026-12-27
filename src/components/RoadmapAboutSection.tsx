@@ -136,7 +136,7 @@ export function RoadmapAboutSection() {
                   {phase.points.map((pt) => (
                     <li
                       key={pt}
-                      className="flex items-start gap-2.5 font-body text-xs leading-relaxed text-[#D7E5DE] sm:text-sm"
+                      className="flex items-start gap-2.5 font-body text-[14.5px] leading-[1.8] text-[#DCE7E1] sm:text-[15.5px]"
                     >
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#DFB963]" />
                       <span>{pt}</span>
@@ -184,7 +184,7 @@ export function RoadmapAboutSection() {
 
           <div className="grid gap-8 lg:grid-cols-12">
             {/* Official Text */}
-            <div className="space-y-4 font-body text-sm leading-relaxed text-[#DCE7E1] sm:text-base lg:col-span-7">
+            <div className="space-y-4 font-body text-[15.5px] leading-[1.9] text-[#E1EAE5] sm:text-[17px] lg:col-span-7">
               <p>
                 تأسست شركة <strong className="text-[#F4DC96]">DXN</strong> عام{' '}
                 <strong className="text-[#F6F2E9]">1993</strong> لتصبح واحدة من أبرز الشركات العالمية المتكاملة في زراعة وتصنيع وتسويق منتجات{' '}

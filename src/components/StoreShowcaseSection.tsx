@@ -68,7 +68,7 @@ export function StoreShowcaseSection() {
               واجهة تجارية باسمك مدعومة بـ{' '}
               <span className="text-gold-gradient">منظومة عالمية</span>
             </h2>
-            <p className="mt-3 font-body text-sm leading-relaxed text-[#A4BCB2] sm:text-base">
+            <p className="mt-3 font-body text-[15.5px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
               لا حاجة لبرمجة متجر أو التعاقد مع شركات شحن — تحصل على متجر إلكتروني جاهز ومربوط مباشرة ببنية DXN العالمية.
             </p>
           </div>
@@ -175,7 +175,7 @@ export function StoreShowcaseSection() {
                   </span>
                 </div>
                 <h3 className="font-ui text-base font-bold text-[#F6F2E9]">{step.title}</h3>
-                <p className="mt-2 font-body text-xs leading-relaxed text-[#A4BCB2] sm:text-sm">
+                <p className="mt-2 font-body text-[14.5px] leading-[1.8] text-[#C8DBD2] sm:text-[15px]">
                   {step.desc}
                 </p>
               </div>

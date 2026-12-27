@@ -185,7 +185,7 @@ export function TransformationProductsSection() {
               <span className="text-gold-gradient">نموٍ مستدام ومتراكم</span>
             </h2>
           </div>
-          <p className="max-w-md font-body text-sm leading-relaxed text-[#A4BCB2] sm:text-base">
+          <p className="max-w-md font-body text-[15px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
             الفارق الجوهري لا يكمن في عدد المشاهدات فقط، بل في بناء نموذج استهلاكي طبيعي يعيد جمهورك إليه شهراً بعد شهر.
           </p>
         </div>
@@ -338,7 +338,7 @@ export function TransformationProductsSection() {
                 الفطر الريشي الأحمر —{' '}
                 <span className="text-gold-gradient">أساس الهوية الصحية</span>
               </h3>
-              <p className="mt-4 font-body text-sm leading-relaxed text-[#D7E5DE] sm:text-base">
+              <p className="mt-4 font-body text-[15.5px] leading-[1.85] text-[#DCE7E1] sm:text-[17px]">
                 تتميّز DXN بكونها منظومة متكاملة لإنتاج وتصنيع الفطر الريشي الأحمر (الجانوديرما) من المزرعة إلى المستهلك، مع دمجه في منتجات استهلاكية يومية يسهل على المؤثر الحديث عنها بصدق وعفوية.
               </p>
 
@@ -410,7 +410,7 @@ export function TransformationProductsSection() {
                   <p className="mt-0.5 font-ui text-[11px] text-[#28D49E]" dir="ltr">
                     {product.subtitle}
                   </p>
-                  <p className="mt-2 line-clamp-2 flex-1 font-body text-xs leading-relaxed text-[#A4BCB2]">
+                  <p className="mt-2 line-clamp-2 flex-1 font-body text-[14px] leading-[1.8] text-[#C8DBD2]">
                     {product.summary}
                   </p>
 
@@ -486,7 +486,7 @@ export function TransformationProductsSection() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DFB963]/12 font-body text-sm">
+              <tbody className="divide-y divide-[#DFB963]/12 font-body text-[15px]">
                 {COMPARISON_ROWS.map((row) => (
                   <tr key={row.axis} className="transition-colors hover:bg-[#0A3024]/35">
                     <td className="px-6 py-4 font-ui font-bold text-[#F6F2E9]">{row.axis}</td>

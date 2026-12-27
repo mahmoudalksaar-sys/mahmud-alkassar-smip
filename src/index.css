@@ -40,6 +40,7 @@
 @layer base {
   html {
     font-family: var(--active-font-body);
+    font-size: 16px;
     background-color: #03130E;
     color: #F6F2E9;
     direction: rtl;
@@ -50,7 +51,14 @@
   body {
     background-color: #03130E;
     color: #F6F2E9;
+    line-height: 1.75;
     overflow-x: clip;
+  }
+
+  /* Harmonious Arabic optical sizing for body & explanation copy */
+  .font-body {
+    font-size: max(0.95rem, 1em);
+    line-height: 1.85;
   }
 
   /* Strict Arabic typography rule: never apply letter-spacing to Arabic text */

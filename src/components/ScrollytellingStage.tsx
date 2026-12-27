@@ -279,7 +279,7 @@ export function ScrollytellingStage() {
               <span className="text-gold-gradient">أصلٍ تجاري عالمي</span>
             </h1>
 
-            <p className="mt-4 max-w-2xl font-body text-sm leading-relaxed text-[#E1EAE5]/90 sm:mt-5 sm:text-lg">
+            <p className="mt-4 max-w-2xl font-body text-[15.5px] leading-[1.85] text-[#E1EAE5]/95 sm:mt-5 sm:text-[18px]">
               بإشراف <strong className="font-bold text-[#F4DC96]">{BRAND_CONFIG.ownerNameAr}</strong> —
               امتلك متجرك الشخصي الجاهز المرتبط بشركة DXN في أكثر من 180 دولة، دون رأس مال أو مخزون أو شحن.
             </p>
@@ -375,7 +375,7 @@ export function ScrollytellingStage() {
                   </span>
                 </div>
 
-                <p className="font-body text-sm leading-relaxed text-[#E3ECE8] sm:text-base">
+                <p className="font-body text-[15.5px] leading-[1.85] text-[#E3ECE8] sm:text-[17px]">
                   {activeStage.description}
                 </p>
 

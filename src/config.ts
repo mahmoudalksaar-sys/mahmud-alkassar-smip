@@ -1,0 +1,18 @@
+export const BRAND_CONFIG = {
+  ownerNameAr: 'محمود الكسار',
+  ownerNameEn: 'Mahmud Alkassar',
+  taglineEn: 'ENTREPRENEURSHIP',
+  programNameAr: 'برنامج دعم المؤثرين من DXN (SMIP)',
+  // رقم واتساب محمود الكسار (مع رمز الدولة بدون 00 أو + لرابط wa.me)
+  whatsappNumber: '905350167355',
+  whatsappDisplay: '+90 535 016 7355',
+  logoPath: '/logo.jpg',
+  certificatesUrl:
+    'https://drive.google.com/file/d/1IJ8L-B526pQCqtFPyKXLpLbl_JultfAU/view?usp=drivesdk',
+  awardsUrl: 'https://www.dxn2u.com/award/index.php',
+} as const;
+
+export function buildWhatsAppUrl(message: string): string {
+  const cleanNumber = BRAND_CONFIG.whatsappNumber.replace(/[^\d]/g, '').replace(/^00/, '');
+  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+}

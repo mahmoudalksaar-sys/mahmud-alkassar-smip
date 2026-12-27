@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "El Messiri", "Alexandria", sans-serif;
+  --font-ui: "Alexandria", "Tajawal", sans-serif;
+  --font-body: "Tajawal", sans-serif;
+
+  --color-obsidian: #03130E;
+  --color-velvet: #062018;
+  --color-velvet-light: #0A3024;
+  --color-emerald-core: #0E7C5B;
+  --color-emerald-glow: #1BC48E;
+  --color-gold-champagne: #F4DC96;
+  --color-gold-royal: #DFB963;
+  --color-gold-bronze: #A87C2B;
+  --color-ivory: #F6F2E9;
+  --color-sage-muted: #A4BCB2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: #03130E;
+    color: #F6F2E9;
+    direction: rtl;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #03130E;
+    color: #F6F2E9;
+    overflow-x: clip;
+  }
+
+  /* Strict Arabic typography rule: never apply letter-spacing to Arabic text */
+  h1, h2, h3, h4, h5, h6, p, span, a, button, li, label, input, select, textarea {
+    letter-spacing: 0 !important;
+  }
+
+  .latin-tracking {
+    letter-spacing: 0.16em !important;
+  }
+}
+
+/* Luxury Metallic Gold Gradient Text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F7E5AE 0%, #DFB963 45%, #B88B35 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-emerald-gold {
+  background: linear-gradient(125deg, #F6F2E9 0%, #F4DC96 52%, #28D49E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Frosted Editorial Glass Surfaces */
+.glass-emerald {
+  background: linear-gradient(155deg, rgba(10, 44, 33, 0.72) 0%, rgba(4, 22, 16, 0.86) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(223, 185, 99, 0.16);
+}
+
+.glass-emerald-strong {
+  background: linear-gradient(155deg, rgba(9, 41, 30, 0.86) 0%, rgba(3, 19, 14, 0.94) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(223, 185, 99, 0.24);
+}
+
+/* Frosted Translucent Arabic Display Headline for Scrollytelling (ZERO text-stroke) */
+.scrolly-frosted-word {
+  color: rgba(246, 242, 233, 0.92);
+  text-shadow:
+    0 12px 44px rgba(3, 19, 14, 0.78),
+    0 2px 18px rgba(223, 185, 99, 0.28);
+}
+
+/* Architectural Grid Background Pattern */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to left, rgba(223, 185, 99, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(223, 185, 99, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle Ambient Grain Overlay */
+.ambient-grain {
+  background-image: radial-gradient(rgba(246, 242, 233, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom Luxury Range Slider */
+input[type="range"].luxury-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(27, 196, 142, 0.28), rgba(223, 185, 99, 0.32));
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].luxury-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F7E5AE 0%, #DFB963 60%, #A87C2B 100%);
+  border: 2px solid #03130E;
+  box-shadow: 0 0 0 4px rgba(223, 185, 99, 0.25), 0 6px 18px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="range"].luxury-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px rgba(223, 185, 99, 0.35), 0 8px 22px rgba(0, 0, 0, 0.6);
+}
+
+input[type="range"].luxury-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F7E5AE 0%, #DFB963 60%, #A87C2B 100%);
+  border: 2px solid #03130E;
+  box-shadow: 0 0 0 4px rgba(223, 185, 99, 0.25), 0 6px 18px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #03130E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0E7C5B, #DFB963);
+  border-radius: 999px;
+}

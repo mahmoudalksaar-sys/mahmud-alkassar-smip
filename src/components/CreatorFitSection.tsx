@@ -8,44 +8,18 @@ import {
   Briefcase,
   CheckCircle2,
   ArrowDownLeft,
+  ArrowDownRight,
 } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 import { Reveal } from './Reveal';
 import { TiltCard } from './TiltCard';
 
-const CREATOR_PROFILES = [
-  {
-    icon: Sun,
-    title: 'لايف ستايل ويوميات',
-    desc: 'مشاركة روتين الصباح والقهوة واللحظات اليومية بعفوية حقيقية.',
-  },
-  {
-    icon: HeartPulse,
-    title: 'صحة وتغذية ورياضة',
-    desc: 'محتوى اللياقة، التغذية الواعية، والطاقة اليومية المتوازنة.',
-  },
-  {
-    icon: Wand2,
-    title: 'عناية بالبشرة والجمال',
-    desc: 'روتين العناية اليومية والمستحضرات اللطيفة ذات المكونات الطبيعية.',
-  },
-  {
-    icon: BookOpen,
-    title: 'محتوى تعليمي (حتى بدون ظهور وجه)',
-    desc: 'صوت، تصوير منتجات، إنفوجرافيك، أو شرح معرفي قيّم دون اشتراط الظهور الشخصي.',
-  },
-  {
-    icon: Flame,
-    title: 'حسابات صاعدة بتفاعل حقيقي',
-    desc: 'التركيز على جودة الثقة والتفاعل الفعلي مع الجمهور، وليس فقط الأرقام الضخمة.',
-  },
-  {
-    icon: Briefcase,
-    title: 'ريادة أعمال وتطوير ذاتي',
-    desc: 'صناع المحتوى المهني الباحثون عن نموذج دخل مستدام وموثوق بجانب عملهم.',
-  },
-];
+const PROFILE_ICONS = [Sun, HeartPulse, Wand2, BookOpen, Flame, Briefcase];
 
 export function CreatorFitSection() {
+  const { t, isRtl } = useLanguage();
+  const CtaArrow = isRtl ? ArrowDownLeft : ArrowDownRight;
+
   return (
     <section
       id="creator-fit"
@@ -62,23 +36,24 @@ export function CreatorFitSection() {
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#1BC48E]/32 bg-[#062018]/85 px-3.5 py-1">
               <Sparkles className="h-3.5 w-3.5 text-[#28D49E]" />
               <span className="font-ui text-xs font-semibold text-[#F4DC96]">
-                لمن صُمّم هذا البرنامج؟
+                {t.creatorFit.badge}
               </span>
             </div>
             <h2 className="font-display text-3xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl">
-              هل حسابي يناسب{' '}
-              <span className="text-gold-gradient">برنامج المؤثرين SMIP</span>؟
+              {t.creatorFit.titlePrefix}{' '}
+              <span className="text-gold-gradient">{t.creatorFit.titleHighlight}</span>
+              {t.creatorFit.titleSuffix}
             </h2>
           </div>
 
           <p className="max-w-md font-body text-[15px] leading-[1.85] text-[#C8DBD2] sm:text-[16.5px]">
-            لا يُشترط أن يكون لديك مئات الآلاف من المتابعين أو أن تظهر بوجهك — المهم هو المصداقية، جودة المحتوى، وتفاعل حقيقي مع جمهورك.
+            {t.creatorFit.lead}
           </p>
         </Reveal>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CREATOR_PROFILES.map((item, idx) => {
-            const Icon = item.icon;
+          {t.creatorFit.profiles.map((item, idx) => {
+            const Icon = PROFILE_ICONS[idx % PROFILE_ICONS.length];
             return (
               <Reveal key={item.title} delay={idx * 0.06}>
                 <TiltCard className="glass-emerald h-full rounded-2xl p-5 transition-colors hover:border-[#DFB963]/38">
@@ -103,15 +78,16 @@ export function CreatorFitSection() {
             <div className="flex items-start gap-3">
               <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[#28D49E]" />
               <p className="font-body text-[14.5px] leading-[1.8] text-[#E3ECE8] sm:text-[15.5px]">
-                <strong className="text-[#F4DC96]">تُدرَس كل حالة بمرونة:</strong> في لقاء Google Meet التعريفي نراجع معك طبيعة حسابك ونوضّح لك المسار الأنسب قبل رفع الطلب للإدارة العليا.
+                <strong className="text-[#F4DC96]">{t.creatorFit.reassuranceLead}</strong>{' '}
+                {t.creatorFit.reassuranceBody}
               </p>
             </div>
             <a
               href="#apply-gateway"
               className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#DFB963]/45 bg-[#DFB963]/14 px-5 py-2.5 font-ui text-xs font-bold text-[#F4DC96] transition-colors hover:bg-[#DFB963]/25"
             >
-              <span>احجز لقاءك التعريفي</span>
-              <ArrowDownLeft className="h-4 w-4" />
+              <span>{t.creatorFit.cta}</span>
+              <CtaArrow className="h-4 w-4" />
             </a>
           </div>
         </Reveal>

@@ -1,0 +1,1489 @@
+export type Lang = 'ar' | 'en';
+
+export interface ProductTranslation {
+  id: string;
+  name: string;
+  subtitle: string;
+  category: string;
+  image: string;
+  summary: string;
+  highlights: string[];
+  reelIdea: string;
+  storyIdea: string;
+}
+
+export interface SiteTranslations {
+  meta: {
+    pageTitle: string;
+    ownerName: string;
+    ownerSubtitle: string;
+    programName: string;
+    brandTagline: string;
+  };
+  intro: {
+    finalSubtitle: string;
+    skip: string;
+  };
+  nav: {
+    ariaLabel: string;
+    links: { href: string; label: string }[];
+    fontPresets: { id: 'tech' | 'editorial' | 'royal'; label: string }[];
+    fontButtonTitle: string;
+    langSwitchLabel: string;
+    langSwitchAria: string;
+  };
+  hero: {
+    canvasAria: string;
+    badge: string;
+    headlinePrefix: string;
+    headlineHighlight: string;
+    subheadlineBeforeOwner: string;
+    subheadlineAfterOwner: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
+    stats: {
+      zeroLabel: string;
+      commissionLabel: string;
+      minutesValue: string;
+      minutesLabel: string;
+    };
+    scrollHint: string;
+    stages: {
+      id: string;
+      indexLabel: string;
+      word: string;
+      subtitle: string;
+      description: string;
+      start: number;
+      end: number;
+    }[];
+  };
+  marquee: {
+    ariaLabel: string;
+    items: string[];
+  };
+  creatorFit: {
+    badge: string;
+    titlePrefix: string;
+    titleHighlight: string;
+    titleSuffix: string;
+    lead: string;
+    profiles: { title: string; desc: string }[];
+    reassuranceLead: string;
+    reassuranceBody: string;
+    cta: string;
+  };
+  transformation: {
+    sectionLabel: string;
+    titlePrefix: string;
+    titleHighlight: string;
+    lead: string;
+    chartTitle: string;
+    chartSubtitle: string;
+    chartAria: string;
+    topBadge: string;
+    bottomBadge: string;
+    timeline: string;
+    reishiBadge: string;
+    reishiTitlePrefix: string;
+    reishiTitleHighlight: string;
+    reishiDesc: string;
+    reishiFeatures: { title: string; sub: string }[];
+    productsTitle: string;
+    productsSubtitle: string;
+    productsBadge: string;
+    quickViewLabel: string;
+    reelIdeaLabel: string;
+    storyIdeaLabel: string;
+    closeModalAria: string;
+    products: ProductTranslation[];
+    comparisonTitlePrefix: string;
+    comparisonTitleHighlight: string;
+    comparisonTitleSuffix: string;
+    colAxis: string;
+    colTraditional: string;
+    colSmip: string;
+    colTraditionalShort: string;
+    colSmipShort: string;
+    comparisonRows: { axis: string; traditional: string; smip: string }[];
+  };
+  smip: {
+    sectionLabel: string;
+    titlePrefix: string;
+    titleHighlight: string;
+    lead: string;
+    whatYouGetLabel: string;
+    whatYouGet: { title: string; desc: string }[];
+    valuesLabel: string;
+    values: { title: string; desc: string }[];
+    marketsLabel: string;
+    comingSoonBadge: string;
+    markets: string[];
+    activeAccountsTitle: string;
+    activeAccountsDesc: string;
+  };
+  store: {
+    sectionLabel: string;
+    titlePrefix: string;
+    titleHighlight: string;
+    lead: string;
+    globalSkusLabel: string;
+    globalSkusSub: string;
+    healthSkusLabel: string;
+    healthSkusSub: string;
+    investorNote: string;
+    zoomBtn: string;
+    zoomHint: string;
+    storeImgAlt: string;
+    storeZoomAlt: string;
+    closeZoomAria: string;
+    turkeyNote: string;
+    steps: { num: string; title: string; desc: string }[];
+  };
+  earnings: {
+    sectionLabel: string;
+    titlePrefix: string;
+    titleHighlight: string;
+    leadStrong: string;
+    leadRest: string;
+    commissionSub: string;
+    commissionLabel: string;
+    pillars: { badge: string; title: string; desc: string }[];
+    calcBadge: string;
+    calcTitle: string;
+    calcDescBeforePct: string;
+    calcDescBetween: string;
+    calcDescAfterProfit: string;
+    audienceLabel: string;
+    followersUnit: string;
+    sliderAria: string;
+    monthlyEstimateLabel: string;
+    monthlyBuyersLabel: string;
+    annualEstimateLabel: string;
+    disclaimerStrong: string;
+    disclaimerBody: string;
+  };
+  roadmap: {
+    sectionLabel: string;
+    titlePrefix: string;
+    titleHighlight: string;
+    phases: {
+      days: string;
+      tag: string;
+      title: string;
+      points: string[];
+    }[];
+    aboutBadge: string;
+    aboutHeadlinePrefix: string;
+    aboutHeadlineHighlight: string;
+    aboutP1BeforeDxn: string;
+    aboutP1Between: string;
+    aboutP1AfterYear: string;
+    aboutP1Reishi: string;
+    aboutP1Rest: string;
+    aboutP2BeforePhil: string;
+    aboutP2Phil: string;
+    aboutP2Between: string;
+    aboutP2Program: string;
+    aboutP2Rest: string;
+    isoCerts: { code: string; label: string }[];
+    certificatesBtn: string;
+    awardsBtn: string;
+    counters: {
+      countriesLabel: string;
+      membersLabel: string;
+      globalSkusLabel: string;
+      healthSkusLabel: string;
+    };
+  };
+  faqApply: {
+    faqSectionLabel: string;
+    faqTitlePrefix: string;
+    faqTitleHighlight: string;
+    faqs: { q: string; a: string }[];
+    admissionBadge: string;
+    admissionTitlePrefix: string;
+    admissionTitleHighlight: string;
+    admissionSteps: { num: string; title: string; desc: string }[];
+    gatewayBadge: string;
+    ownerRole: string;
+    ownerBio: string;
+    directMessageBtn: string;
+    directMessageText: string;
+    shareBtn: string;
+    copiedBtn: string;
+    shareTitle: string;
+    shareText: string;
+    previewTitle: string;
+    previewBadge: string;
+    previewReadyPrefix: string;
+    formBadge: string;
+    formTitle: string;
+    formSubtitle: string;
+    fullNameLabel: string;
+    fullNamePlaceholder: string;
+    countryLabel: string;
+    countries: string[];
+    accountUrlLabel: string;
+    nicheLabel: string;
+    niches: string[];
+    followersLabel: string;
+    followerTiers: string[];
+    meetSectionTitle: string;
+    meetDayLabel: string;
+    meetDays: string[];
+    meetTimeLabel: string;
+    meetTimes: string[];
+    submitBtn: string;
+    submittedNotice: string;
+    whatsappGreetingPrefix: string;
+    whatsappBodyIntro: string;
+    whatsappFieldName: string;
+    whatsappDefaultName: string;
+    whatsappFieldCountry: string;
+    whatsappFieldAccount: string;
+    whatsappFieldNiche: string;
+    whatsappFieldFollowers: string;
+    whatsappFieldMeet: string;
+    whatsappClosing: string;
+    footerTagline: string;
+    footerRights: string;
+  };
+  floating: {
+    whatsappAria: string;
+    whatsappLabel: string;
+    whatsappDefaultMsg: string;
+    scrollTopAria: string;
+    dxnLogoAlt: string;
+  };
+}
+
+export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
+  ar: {
+    meta: {
+      pageTitle: 'محمود الكسار | برنامج دعم المؤثرين من DXN (SMIP)',
+      ownerName: 'محمود الكسار',
+      ownerSubtitle: 'Mahmud Alkassar • DXN SMIP',
+      programName: 'برنامج دعم المؤثرين من DXN (SMIP)',
+      brandTagline: 'ENTREPRENEURSHIP',
+    },
+    intro: {
+      finalSubtitle: 'بوابة صناع المحتوى والمؤثرين • DXN SMIP',
+      skip: 'تخطي المقدمة',
+    },
+    nav: {
+      ariaLabel: 'التنقل الرئيسي',
+      links: [
+        { href: '#transformation', label: 'التحول والمنتجات' },
+        { href: '#smip-program', label: 'المبادرة' },
+        { href: '#store-showcase', label: 'المتجر' },
+        { href: '#earnings', label: 'الأرباح' },
+        { href: '#roadmap', label: 'الخارطة و DXN' },
+        { href: '#faq', label: 'الأسئلة الشائعة' },
+      ],
+      fontPresets: [
+        { id: 'tech', label: 'خط تقني فاخر' },
+        { id: 'editorial', label: 'خط تحريري راقٍ' },
+        { id: 'royal', label: 'خط كوفي ملكي' },
+      ],
+      fontButtonTitle: 'تبديل نمط الخط العربي الفاخر',
+      langSwitchLabel: 'EN',
+      langSwitchAria: 'Switch language to English',
+    },
+    hero: {
+      canvasAria: 'عرض سينمائي تفاعلي لمنتجات DXN',
+      badge: 'برنامج دعم المؤثرين من DXN (SMIP)',
+      headlinePrefix: 'حوّل تأثيرك الرقمي إلى',
+      headlineHighlight: 'أصلٍ تجاري عالمي',
+      subheadlineBeforeOwner: 'بإشراف',
+      subheadlineAfterOwner:
+        '— امتلك متجرك الشخصي الجاهز المرتبط بشركة DXN في أكثر من 180 دولة، دون رأس مال أو مخزون أو شحن.',
+      ctaPrimary: 'قدّم طلب الانضمام',
+      ctaSecondary: 'احسب عائدك المتوقع',
+      stats: {
+        zeroLabel: 'شراء إجباري',
+        commissionLabel: 'عمولة تصل إلى 37%',
+        minutesValue: '3 دقائق',
+        minutesLabel: 'للتسجيل والتقديم',
+      },
+      scrollHint: 'مرّر لاكتشاف الرحلة',
+      stages: [
+        {
+          id: 'influence',
+          indexLabel: '01 / 04',
+          word: 'تأثيرك',
+          subtitle: 'ثقة جمهورك أصلٌ حقيقي',
+          description:
+            'بدلاً من استهلاك مصداقيتك في إعلانات عابرة تنتهي خلال ساعات، حوّل علاقتك بجمهورك إلى قيمة تجارية طويلة الأمد باسمك.',
+          start: 0.16,
+          end: 0.37,
+        },
+        {
+          id: 'routine',
+          indexLabel: '02 / 04',
+          word: 'الروتين',
+          subtitle: 'منتجات استهلاكية يومية طبيعية',
+          description:
+            'قهوة صحية، مشروبات يومية، عناية شخصية، ومكملات طبيعية تندمج بعفوية تامة في محتواك اليومي دون تصنّع أو تكلّف إعلاني.',
+          start: 0.37,
+          end: 0.58,
+        },
+        {
+          id: 'global',
+          indexLabel: '03 / 04',
+          word: 'العالمية',
+          subtitle: 'منظومة ممتدة في +180 دولة',
+          description:
+            'بنية لوجستية وشحن دولي ومتجر إلكتروني جاهز باسمك يربط محتواك بشركة عالمية راسخة منذ عام 1993 دون أي أعباء تشغيلية.',
+          start: 0.58,
+          end: 0.79,
+        },
+        {
+          id: 'sustainability',
+          indexLabel: '04 / 04',
+          word: 'استدامة',
+          subtitle: 'دخل متراكم ينمو معك',
+          description:
+            'نموذج عمولات متكرر ينمو مع إعادة الطلب وتوسّع شبكتك، ليمنحك استقراراً مهنياً يتجاوز أجر الإعلان الواحد.',
+          start: 0.79,
+          end: 1.0,
+        },
+      ],
+    },
+    marquee: {
+      ariaLabel: 'أبرز أرقام وشهادات منظومة DXN',
+      items: [
+        'تأسيس شركة DXN عام 1993',
+        'أكثر من 180 دولة حول العالم',
+        '+23 مليون عضو عالمياً',
+        '743 صنفاً عالمياً',
+        '192 صنفاً صحياً ومكملاً',
+        'شهادات ISO 9001 • 14001 • 22716',
+        '0$ رسوم تأسيس وشراء إجباري',
+        'عمولة تصل إلى 37%',
+      ],
+    },
+    creatorFit: {
+      badge: 'لمن صُمّم هذا البرنامج؟',
+      titlePrefix: 'هل حسابي يناسب',
+      titleHighlight: 'برنامج المؤثرين SMIP',
+      titleSuffix: '؟',
+      lead: 'لا يُشترط أن يكون لديك مئات الآلاف من المتابعين أو أن تظهر بوجهك — المهم هو المصداقية، جودة المحتوى، وتفاعل حقيقي مع جمهورك.',
+      profiles: [
+        {
+          title: 'لايف ستايل ويوميات',
+          desc: 'مشاركة روتين الصباح والقهوة واللحظات اليومية بعفوية حقيقية.',
+        },
+        {
+          title: 'صحة وتغذية ورياضة',
+          desc: 'محتوى اللياقة، التغذية الواعية، والطاقة اليومية المتوازنة.',
+        },
+        {
+          title: 'عناية بالبشرة والجمال',
+          desc: 'روتين العناية اليومية والمستحضرات اللطيفة ذات المكونات الطبيعية.',
+        },
+        {
+          title: 'محتوى تعليمي (حتى بدون ظهور وجه)',
+          desc: 'صوت، تصوير منتجات، إنفوجرافيك، أو شرح معرفي قيّم دون اشتراط الظهور الشخصي.',
+        },
+        {
+          title: 'حسابات صاعدة بتفاعل حقيقي',
+          desc: 'التركيز على جودة الثقة والتفاعل الفعلي مع الجمهور، وليس فقط الأرقام الضخمة.',
+        },
+        {
+          title: 'ريادة أعمال وتطوير ذاتي',
+          desc: 'صناع المحتوى المهني الباحثون عن نموذج دخل مستدام وموثوق بجانب عملهم.',
+        },
+      ],
+      reassuranceLead: 'تُدرَس كل حالة بمرونة:',
+      reassuranceBody:
+        'في لقاء Google Meet التعريفي نراجع معك طبيعة حسابك ونوضّح لك المسار الأنسب قبل رفع الطلب للإدارة العليا.',
+      cta: 'احجز لقاءك التعريفي',
+    },
+    transformation: {
+      sectionLabel: 'نقطة التحول والمنتجات اليومية',
+      titlePrefix: 'من أجر الإعلان العابر إلى',
+      titleHighlight: 'نموٍ مستدام ومتراكم',
+      lead: 'الفارق الجوهري لا يكمن في عدد المشاهدات فقط، بل في بناء نموذج استهلاكي طبيعي يعيد جمهورك إليه شهراً بعد شهر.',
+      chartTitle: 'منحنى القيمة عبر الزمن',
+      chartSubtitle: 'مقارنة بصرية بين الإعلان التقليدي ونموذج الشراكة التراكمي',
+      chartAria: 'مخطط مقارنة النمو المستدام مقابل الإعلان العابر',
+      topBadge: '«نمو مستدام ومتراكم ↑»',
+      bottomBadge: '«منشور واحد ثم يتوقف الدخل»',
+      timeline: 'الشهر الأول ← الشهر الثالث ← الشهر السادس ← السنة الأولى',
+      reishiBadge: 'قلب منظومة DXN',
+      reishiTitlePrefix: 'الفطر الريشي الأحمر —',
+      reishiTitleHighlight: 'أساس الهوية الصحية',
+      reishiDesc:
+        'تتميّز DXN بكونها منظومة متكاملة لإنتاج وتصنيع الفطر الريشي الأحمر (الجانوديرما) من المزرعة إلى المستهلك، مع دمجه في منتجات استهلاكية يومية يسهل على المؤثر الحديث عنها بصدق وعفوية.',
+      reishiFeatures: [
+        { title: 'زراعة وتصنيع متكامل', sub: 'معايير جودة دولية معتمدة' },
+        { title: 'دمج يومي ذكي', sub: 'قهوة، مشروبات، عناية، مكملات' },
+        { title: 'قصة محتوى ثرية', sub: 'مادة تعليمية تجذب الجمهور' },
+      ],
+      productsTitle: 'نماذج من المنتجات اليومية في متجرك',
+      productsSubtitle: 'اضغط على أي منتج لاستعراض أفكار ريلز وستوري جاهزة لصناع المحتوى',
+      productsBadge: 'أفكار محتوى جاهزة',
+      quickViewLabel: 'أفكار ريلز وستوري',
+      reelIdeaLabel: 'فكرة ريل (Reel) جاهزة',
+      storyIdeaLabel: 'فكرة ستوري (Story) جاهزة',
+      closeModalAria: 'إغلاق النافذة',
+      products: [
+        {
+          id: 'lingzhi-3in1',
+          name: 'قهوة لينجزي 3 في 1',
+          subtitle: 'DXN Lingzhi Coffee 3 in 1',
+          category: 'مشروبات يومية',
+          image: '/products/lingzhi-3in1.jpg',
+          summary:
+            'مزيج قهوة غني بمستخلص الفطر الريشي (الجانوديرما) يمنحك كوبك الصباحي المعتاد بطابع صحي متوازن وسريع التحضير.',
+          highlights: [
+            'منتج يومي يسهل دمجه في روتين الصباح والعمل',
+            'نكهة متوازنة تناسب شريحة واسعة من المتابعين',
+            'إعادة طلب طبيعية ومستمرة من الجمهور',
+          ],
+          reelIdea:
+            'ريل «روتين أول 5 دقائق في صباحي» مع لقطة تحضير سريعة للكوب والحديث بعفوية عن استبدال القهوة التقليدية بخيار أخف وأكثر توازناً.',
+          storyIdea:
+            'سلسلة 3 ستوريات: استطلاع رأي (قهوة سادة أم كريمية؟) + لقطة تحضير مباشرة + رابط المتجر الشخصي في الستوري الأخير.',
+        },
+        {
+          id: 'lingzhi-black',
+          name: 'قهوة لينجزي السوداء',
+          subtitle: 'DXN Lingzhi Black Coffee',
+          category: 'بدون سكر مضاف',
+          image: '/products/lingzhi-black.jpg',
+          summary:
+            'قهوة سوداء نقية مدعّمة بمستخلص الجانوديرما دون سكر مضاف، خيار مثالي لمحبي القهوة المركّزة وأنماط الحياة الرياضية.',
+          highlights: [
+            'بدون سكر مضاف — مثالية لمحتوى اللياقة والتغذية',
+            'خفيفة وسريعة التحضير في المنزل أو المكتب أو السفر',
+            'طلب مرتفع جداً بين جمهور الرياضة وريادة الأعمال',
+          ],
+          reelIdea:
+            'ريل «قهوة قبل التمرين أو جلسة العمل العميق» بلقطات سينمائية للصبّ وتوضيح الفرق بين النشاط المتوازن والتوتر الزائد.',
+          storyIdea:
+            'ستوري من المكتب أو النادي الرياضي مع صندوق أسئلة حول روتين الكافيين الصحي وربطها بمتجرك الشخصي.',
+        },
+        {
+          id: 'ganozhi-soap',
+          name: 'صابون جانوزي الطبيعي',
+          subtitle: 'DXN Ganozhi Soap',
+          category: 'العناية بالبشرة',
+          image: '/products/ganozhi-soap.jpg',
+          summary:
+            'صابون لطيف غني بمستخلص الجانوديرما وزيت النخيل لتنظيف البشرة بنعومة والحفاظ على نضارتها اليومية.',
+          highlights: [
+            'مناسب لمحتوى العناية بالبشرة والروتين المسائي',
+            'تركيبة لطيفة تناسب الاستخدام اليومي للأسرة',
+            'عنصر بصري أنيق وسهل التصوير في المنزل',
+          ],
+          reelIdea:
+            'ريل «روتيني المسائي البسيط للعناية بالبشرة في 3 خطوات» مع إبراز المكونات الطبيعية وبساطة الاستخدام.',
+          storyIdea:
+            'مراجعة سريعة بعد أسبوع من الاستخدام مع مشاركة أهم 3 ملاحظات صادقة وتوجيه المهتمين إلى رابط المتجر.',
+        },
+        {
+          id: 'spirulina',
+          name: 'سبيرولينا DXN',
+          subtitle: 'DXN Spirulina',
+          category: 'مكملات غذائية',
+          image: '/products/spirulina.jpg',
+          summary:
+            'طحالب خضراء مزرقة طبيعية تُعرف عالمياً بكونها غذاءً متكاملاً غنياً بالبروتين والفيتامينات والمعادن الأساسية.',
+          highlights: [
+            'منتج معروف عالمياً في مجتمع الصحة والتغذية',
+            'مناسب لمحتوى التوعية الغذائية والطاقة اليومية',
+            'يعزّز قيمة السلة الشرائية في متجرك الشخصي',
+          ],
+          reelIdea:
+            'ريل تعليمي سريع «لماذا تُسمّى السبيرولينا بغذاء المستقبل؟» بأسلوب معلوماتي جذاب ومبسط في 30 ثانية.',
+          storyIdea:
+            'ستوري معلومة غذائية سريعة + كيفية دمجها في الروتين اليومي + رابط مباشر لصفحة المنتج في متجرك.',
+        },
+      ],
+      comparisonTitlePrefix: 'لماذا يختار المؤثرون',
+      comparisonTitleHighlight: 'نموذج SMIP',
+      comparisonTitleSuffix: '؟',
+      colAxis: 'وجه المقارنة',
+      colTraditional: 'الإعلان التقليدي المؤقت',
+      colSmip: 'برنامج دعم المؤثرين DXN (SMIP)',
+      colTraditionalShort: 'الإعلان التقليدي',
+      colSmipShort: 'برنامج DXN SMIP',
+      comparisonRows: [
+        {
+          axis: 'طبيعة العائد المالي',
+          traditional: 'أجر مقطوع لمرة واحدة ينتهي بانتهاء الحملة الإعلانية',
+          smip: 'ربح بالتجزئة + عمولات متراكمة مع كل إعادة طلب وتوسّع',
+        },
+        {
+          axis: 'التكلفة والمخزون',
+          traditional: 'يتطلب وقتاً متكرراً للتفاوض والعقود مع كل معلن جديد',
+          smip: '0$ رسوم تأسيس، 0 مخزون، 0 شحن، ومتجر شخصي جاهز باسمك',
+        },
+        {
+          axis: 'علاقتك بجمهورك',
+          traditional: 'تغيير مستمر للعلامات التجارية قد يُضعف ثقة المتابعين',
+          smip: 'روتين يومي طبيعي ومنتجات استهلاكية تعزّز المصداقية',
+        },
+        {
+          axis: 'الاستمرارية والحرية',
+          traditional: 'مرتبط بمواعيد نشر صارمة وعقود ترويجية مؤقتة',
+          smip: 'مشروع اختياري بالكامل بحرية كاملة ودون شروط جزائية',
+        },
+      ],
+    },
+    smip: {
+      sectionLabel: 'مبادرة دعم المؤثرين من DXN (SMIP)',
+      titlePrefix: 'شراكة واضحة المعالم:',
+      titleHighlight: 'ما لك وما عليك',
+      lead: 'منظومة رسمية صُمّمت خصيصاً لصناع المحتوى والمؤثرين لتمكينهم من بناء أصل تجاري حقيقي دون أعباء تشغيلية.',
+      whatYouGetLabel: 'ما لك في المبادرة',
+      whatYouGet: [
+        {
+          title: 'انضمام مجاني بالكامل',
+          desc: '0$ رسوم تأسيس، و0 شراء شخصي إجباري للبدء في البرنامج وبناء حضورك التجاري.',
+        },
+        {
+          title: 'موقعك الشخصي الجاهز',
+          desc: 'متجر إلكتروني باسمك يتيح إبراز حتى 12 منتجاً مختاراً، مع 0 مخزون و0 شحن.',
+        },
+        {
+          title: 'لوحة تحكم فورية',
+          desc: 'متابعة شفافة ومباشرة للطلبات والمبيعات والعمولات ونمو الشبكة في أي وقت.',
+        },
+        {
+          title: 'الرحلات الدولية والرتب',
+          desc: 'فرص الترقيات القيادية والرحلات التحفيزية العالمية وصولاً إلى رتبة السفير الملكي (Royal Ambassador).',
+        },
+        {
+          title: 'توجيه مباشر مع محمود الكسار',
+          desc: 'إشراف عملي ومرافقة خطوة بخطوة لبناء خطة المحتوى وترتيب متجرك بأعلى احترافية.',
+        },
+      ],
+      valuesLabel: 'ما عليك — قيم الشراكة',
+      values: [
+        {
+          title: 'الصدق والمصداقية',
+          desc: 'مشاركة تجربة حقيقية بعيداً عن المبالغة أو الوعود الوهمية.',
+        },
+        {
+          title: 'الشفافية الكاملة',
+          desc: 'توضيح طبيعة المنتجات وآلية الشراء والفرصة بوضوح أمام جمهورك.',
+        },
+        {
+          title: 'المسؤولية المهنية',
+          desc: 'تقديم محتوى راقٍ يليق بهويتك الرقمية وبقيمة علامة DXN العالمية.',
+        },
+      ],
+      marketsLabel: 'الأسواق المتاحة حالياً',
+      comingSoonBadge: '«باقي الدول قريباً»',
+      markets: ['الإمارات', 'السعودية', 'الكويت', 'قطر', 'البحرين', 'عُمان', 'الأردن'],
+      activeAccountsTitle: 'مسار خاص لأصحاب الحسابات المتفاعلة',
+      activeAccountsDesc:
+        'حتى لو كان عدد متابعيك متوسطاً لكن تفاعلك حقيقي ومحتواك نوعي، يتم تقييم الحساب وفق جودة التفاعل والمصداقية.',
+    },
+    store: {
+      sectionLabel: 'متجرك الإلكتروني الجاهز',
+      titlePrefix: 'واجهة تجارية باسمك مدعومة بـ',
+      titleHighlight: 'منظومة عالمية',
+      lead: 'لا حاجة لبرمجة متجر أو التعاقد مع شركات شحن — تحصل على متجر إلكتروني جاهز ومربوط مباشرة ببنية DXN العالمية.',
+      globalSkusLabel: 'صنفاً عالمياً',
+      globalSkusSub: 'متنوعة بين المشروبات والعناية والغذاء',
+      healthSkusLabel: 'صنفاً صحياً ومكملاً',
+      healthSkusSub: 'منتجات صحية ومكملات غذائية معتمدة',
+      investorNote: '* الأرقام وفق عرض شركة DXN للمستثمرين للربع الثاني من السنة المالية 2027.',
+      zoomBtn: 'تكبير المعاينة',
+      zoomHint: 'اضغط لتكبير لقطة المتجر الحقيقية',
+      storeImgAlt: 'نموذج حقيقي لمتجر المؤثر الإلكتروني في DXN',
+      storeZoomAlt: 'معاينة مكبّرة لمتجر DXN',
+      closeZoomAria: 'إغلاق التكبير',
+      turkeyNote: 'لقطة من سوق تركيا؛ قد تختلف الأسعار والمنتجات المتاحة حسب الدولة والوقت.',
+      steps: [
+        {
+          num: '01',
+          title: 'مشاركة الرابط',
+          desc: 'تضع رابط متجرك الشخصي في البايو أو الستوري أو وصف الفيديو.',
+        },
+        {
+          num: '02',
+          title: 'زيارة المتجر',
+          desc: 'يتصفّح متابعك منتجاتك المختارة بواجهة رسمية موثوقة باسمك.',
+        },
+        {
+          num: '03',
+          title: 'شراء أو تسجيل',
+          desc: 'يُتم الطلب أو التسجيل مباشرة، وتتولى DXN التغليف والشحن بالكامل.',
+        },
+        {
+          num: '04',
+          title: 'استحقاق العمولات',
+          desc: 'تُحتسب أرباحك وعمولاتك تلقائياً في لوحة التحكم الفورية الخاصة بك.',
+        },
+      ],
+    },
+    earnings: {
+      sectionLabel: 'نموذج الأرباح الرسمي',
+      titlePrefix: 'مسارات متعددة.',
+      titleHighlight: 'قيمة تتجاوز الإعلان.',
+      leadStrong: 'مصدران للأرباح بشروط مختلفة',
+      leadRest:
+        '— نظام شفاف يفصل بين الربح المباشر من التجزئة وبين عمولات ومكافآت بناء الشبكة وفق الخطة المعتمدة.',
+      commissionSub: 'نسبة عمولات الخطة المعتمدة',
+      commissionLabel: 'عمولة تصل إلى 37%',
+      pillars: [
+        {
+          badge: 'دون شرط 100 PV',
+          title: 'الربح بالتجزئة',
+          desc: 'تحصل على هامش ربح مباشر من مشتريات الزوار عبر رابط متجرك الشخصي دون اشتراط تحقيق 100 PV شهرياً.',
+        },
+        {
+          badge: 'تأهيل 100 PV شهرياً',
+          title: 'عمولات شبكة العمل',
+          desc: 'عمولات الخطة التسويقية المعتمدة عند تحقيق التأهيل الشهري (100 PV)، والذي يمكن تحقيقه من مشتريات جمهورك المؤهلة عبر رابطك دون شراء شخصي.',
+        },
+        {
+          badge: 'حتى Royal Ambassador',
+          title: 'المكافآت والحوافز',
+          desc: 'ترقيات قيادية، حوافز نقدية، ورحلات دولية تحفيزية وفق شروط الخطة المعتمدة وصولاً إلى رتبة السفير الملكي.',
+        },
+        {
+          badge: 'قيمة طويلة الأمد',
+          title: 'المنفعة المتبادلة',
+          desc: 'يحصل متابعك على منتجات استهلاكية عالمية أصلية، وتبني أنت دخلاً متراكماً مبنياً على الثقة.',
+        },
+      ],
+      calcBadge: 'حاسبة العائد التقديري بالتجزئة (USD)',
+      calcTitle: 'حرّك المؤشر لتقدير أثر جمهورك',
+      calcDescBeforePct: 'مثال توضيحي مبني على معدل شراء شهري محافظ بنسبة',
+      calcDescBetween: 'من المتابعين بمتوسط ربح تجزئة',
+      calcDescAfterProfit: 'للطلب الواحد.',
+      audienceLabel: 'حجم الجمهور المتابع',
+      followersUnit: 'متابع',
+      sliderAria: 'حجم الجمهور المتابع',
+      monthlyEstimateLabel: 'تقدير الربح الشهري بالتجزئة',
+      monthlyBuyersLabel: 'المشترون شهرياً (0.5%)',
+      annualEstimateLabel: 'التقدير السنوي',
+      disclaimerStrong: 'تنويه رسمي:',
+      disclaimerBody:
+        'هذه الأرقام تقديرية وتوضيحية للربح بالتجزئة فقط ولا تُعد ضماناً لدخل ثابت. تختلف النتائج الفعلية حسب تفاعل الجمهور، جودة المحتوى، السوق المستهدف، والالتزام بشروط الخطة التسويقية المعتمدة من شركة DXN.',
+    },
+    roadmap: {
+      sectionLabel: 'خارطة أول 90 يوماً',
+      titlePrefix: 'خطة عملية واضحة لأول',
+      titleHighlight: '30 / 60 / 90 يوماً',
+      phases: [
+        {
+          days: 'اليوم 1 — 30',
+          tag: 'التأسيس والانطلاقة',
+          title: 'تجهيز المتجر والهوية',
+          points: [
+            'اللقاء التعريفي ومراجعة الحساب وتفعيل عضويتك ومتجرك المجاني.',
+            'اختيار حتى 12 منتجاً يومياً تلائم محتواك وطبيعة جمهورك.',
+            'إعداد خطة الإطلاق الأولى بإشراف وتوجيه مباشر من محمود الكسار.',
+          ],
+        },
+        {
+          days: 'اليوم 31 — 60',
+          tag: 'الدمج والمحتوى',
+          title: 'حضور عفوي ومتابعة فورية',
+          points: [
+            'دمج المنتجات بسلاسة في الريلز والستوريات اليومية دون أسلوب إعلاني جامد.',
+            'متابعة الزيارات والمبيعات والعمولات لحظياً عبر لوحة التحكم.',
+            'تحسين الرسائل والأفكار بناءً على تفاعل جمهورك الفعلي.',
+          ],
+        },
+        {
+          days: 'اليوم 61 — 90',
+          tag: 'التوسع والاستدامة',
+          title: 'بناء الأصل التراكمي',
+          points: [
+            'الاستفادة من إعادة الطلب المتكررة للمنتجات الاستهلاكية اليومية.',
+            'توسيع شبكة العمل والتأهل للرتب القيادية والرحلات الدولية المعتمدة.',
+            'تحويل نشاطك إلى مسار تجاري مستقر يتجاوز دخل الإعلانات المتقطعة.',
+          ],
+        },
+      ],
+      aboutBadge: 'عن شركة DXN العالمية',
+      aboutHeadlinePrefix: '«خبرة عالمية ورؤية تصنع',
+      aboutHeadlineHighlight: 'فرصًا للمستقبل.»',
+      aboutP1BeforeDxn: 'تأسست شركة',
+      aboutP1Between: 'عام',
+      aboutP1AfterYear: 'لتصبح واحدة من أبرز الشركات العالمية المتكاملة في زراعة وتصنيع وتسويق منتجات',
+      aboutP1Reishi: 'الفطر الريشي الأحمر (الجانوديرما)',
+      aboutP1Rest: 'والمنتجات الاستهلاكية الطبيعية اليومية وفق أعلى معايير الجودة الدولية.',
+      aboutP2BeforePhil: 'انطلاقاً من فلسفة',
+      aboutP2Phil: '«الثراء الشامل»',
+      aboutP2Between: 'التي تجمع بين جودة الحياة الصحية والاستقلال المالي والرضا الشخصي، أطلقت الشركة',
+      aboutP2Program: 'برنامج دعم المؤثرين من DXN (SMIP)',
+      aboutP2Rest: 'لتمكين صناع المحتوى من بناء مشروعهم الرقمي الخاص عبر بنية عالمية موثوقة ومتجر إلكتروني جاهز.',
+      isoCerts: [
+        { code: 'ISO 9001', label: 'إدارة الجودة' },
+        { code: 'ISO 14001', label: 'الإدارة البيئية' },
+        { code: 'ISO 22716', label: 'ممارسات التصنيع الجيد' },
+      ],
+      certificatesBtn: 'ملف الشهادات الرسمية',
+      awardsBtn: 'سجل الجوائز العالمية (DXN)',
+      counters: {
+        countriesLabel: 'دولة حول العالم',
+        membersLabel: 'أكثر من 23 مليون عضو',
+        globalSkusLabel: 'صنفاً عالمياً',
+        healthSkusLabel: 'صنفاً صحياً ومكملاً',
+      },
+    },
+    faqApply: {
+      faqSectionLabel: 'الأسئلة الشائعة الرسمية',
+      faqTitlePrefix: 'كل ما تحتاج معرفته',
+      faqTitleHighlight: 'بشفافية كاملة',
+      faqs: [
+        {
+          q: 'هل الانضمام مجاني؟',
+          a: 'نعم، العضوية والمتجر الإلكتروني مجانيان وفق آلية البرنامج. ويخضع تقديم الطلب لمراجعة الحسابات والموافقة عليها.',
+        },
+        {
+          q: 'هل تشترط الأرباح تحقيق 100 PV شهريًا؟',
+          a: 'لا يشترط الربح من البيع بالتجزئة عبر الرابط الشخصي تحقيق 100 PV شهريًا. أما عمولات ومكافآت الخطة التسويقية الاعتيادية فتشترط تحقيق التأهيل الشخصي الشهري البالغ 100 PV وفق شروط الخطة المعتمدة. وكونك مؤثرًا، يمكنك تحقيق التأهيل الشهري من مشتريات جمهورك المؤهلة عبر رابطك الشخصي، دون اشتراط شراء شخصي.',
+        },
+        {
+          q: 'هل ألتزم بالإعلان أو الاستمرار؟',
+          a: 'المشروع اختياري بالكامل؛ تبدأ بإرادتك وتستمر إذا ناسبك، ويمكنك التوقف دون إلزام بالنشر أو الاستمرار، ودون غرامات أو شروط جزائية عند التوقف عن ممارسة النشاط. تبقى عمولات ومكافآت الخطة التسويقية الاعتيادية خاضعة لشروط التأهيل المعتمدة.',
+        },
+        {
+          q: 'هل يمكنني التسويق في جميع الدول؟',
+          a: 'المتجر مرتبط حاليًا بسوق التسجيل وتوفر المنتجات وخيارات التوصيل فيه. التوسع عبر الحدود جزء من خطط التطوير.',
+        },
+        {
+          q: 'هل أستطيع اختيار المنتجات؟',
+          a: 'نعم، يمكن اختيار ما يصل إلى 12 منتجًا لإبرازها في واجهة المتجر واختيار ما يلائم محتواك وجمهورك.',
+        },
+        {
+          q: 'كيف سيتم توزيع الأعضاء باستخدام الذكاء الاصطناعي؟',
+          a: 'تعمل شركة DXN حاليًا على إطلاق نظام توزيع الأعضاء باستخدام الذكاء الاصطناعي. سيتم الإعلان عن آلية عمله وتفاصيله فور إطلاقه رسميًا. هذه الميزة قيد التطوير حاليًا ولا يوجد موعد إطلاق محدد.',
+        },
+        {
+          q: 'هل يمكن للمؤثر التأهل للرحلات الدولية والوصول إلى رتبة السفير الملكي؟',
+          a: 'نعم. يتمتع المؤثر بجميع الفرص والمزايا المتاحة لأعضاء DXN وفق شروط الخطة التسويقية المعتمدة، بما في ذلك بناء شبكة أعمال، والعمولات والمكافآت، والترقيات والرتب القيادية، والرحلات الدولية التحفيزية، وإمكانية الوصول إلى رتبة السفير الملكي Royal Ambassador عند استيفاء شروط التأهل.',
+        },
+        {
+          q: 'هل يمكن للمؤثر الحصول على عينات مجانية من المنتجات؟',
+          a: 'يمكن دراسة الطلبات لكل حالة على حدة. بالنسبة للمؤثرين ذوي الانتشار الواسع والتفاعل المرتفع الذين يخططون لزيارة مكاتب الشركة، يمكن التنسيق مسبقًا مع الإدارة للحصول على الموافقة اللازمة لتقديم عينات مناسبة.',
+        },
+        {
+          q: 'كيف أحصل على التفاصيل المالية؟',
+          a: 'بعد القبول المبدئي يتم إرسال تفاصيل الخطة، ونسب الأرباح والعمولات، وشروط الرتب والمكافآت والرحلات المعتمدة قبل بدء النشاط.',
+        },
+        {
+          q: 'هل تقديم طلب اللقاء يعني أنني انضممت إلى البرنامج؟',
+          a: 'لا. تقديم الطلب يعني رغبتك في لقاء تعريفي وشرح التفاصيل مع فريق المتابعة فقط. يمكنك اتخاذ قرار الانضمام لاحقًا بعد الاطلاع على التفاصيل.',
+        },
+      ],
+      admissionBadge: 'آلية اللقاء التعريفي والقبول الرسمي',
+      admissionTitlePrefix: 'ثلاث خطوات واضحة من',
+      admissionTitleHighlight: 'لقاء Google Meet حتى القبول الرسمي',
+      admissionSteps: [
+        {
+          num: '01',
+          title: 'حجز موعد في Google Meet',
+          desc: 'لقاء تعريفي كامل ومتكامل وشرح تفصيلي لكل ما يخص البرنامج والعمولات والمتجر.',
+        },
+        {
+          num: '02',
+          title: 'تقديم الطلب للإدارة العليا',
+          desc: 'رفع ملفك وحسابك رسمياً إلى الإدارة العليا لمراجعة الحساب والمحتوى وتقييم ملاءمته.',
+        },
+        {
+          num: '03',
+          title: 'القبول في برنامج المؤثرين',
+          desc: 'عند مناسبة الحساب لمعايير البرنامج يتم القبول الرسمي وتفعيل متجرك الشخصي للانطلاق.',
+        },
+      ],
+      gatewayBadge: 'بوابة الانضمام الذكية',
+      ownerRole: 'ريادة الأعمال وتوجيه المؤثرين • DXN SMIP',
+      ownerBio:
+        'أرافقك شخصياً منذ لحظة تقديم الطلب وحتى إطلاق متجرك الإلكتروني واختيار منتجاتك وتصميم خطة المحتوى الأنسب لهويتك وجمهورك.',
+      directMessageBtn: 'مراسلة مباشرة',
+      directMessageText: 'السلام عليكم أستاذ محمود الكسار، أود الاستفسار عن برنامج دعم المؤثرين DXN (SMIP).',
+      shareBtn: 'مشاركة الصفحة',
+      copiedBtn: 'تم نسخ الرابط',
+      shareTitle: 'محمود الكسار | برنامج دعم المؤثرين من DXN (SMIP)',
+      shareText: 'حوّل تأثيرك الرقمي إلى أصل تجاري عالمي مستدام بصفر تكلفة تأسيس مع محمود الكسار.',
+      previewTitle: 'معاينة حيّة لرسالة الواتساب',
+      previewBadge: 'تتحدّث تلقائياً',
+      previewReadyPrefix: 'جاهزة للإرسال إلى محمود الكسار',
+      formBadge: 'حجز لقاء تعريفي عبر Google Meet',
+      formTitle: 'احجز موعد لقائك التعريفي الكامل',
+      formSubtitle:
+        'أكمل بياناتك واختر الوقت المناسب للقاء Google Meet؛ وبعد الشرح الكامل يتم رفع طلبك إلى الإدارة العليا لمراجعة الحساب والقبول في حال كان مناسباً.',
+      fullNameLabel: 'الاسم الكامل *',
+      fullNamePlaceholder: 'مثال: أحمد العلي',
+      countryLabel: 'الدولة *',
+      countries: [
+        'الإمارات العربية المتحدة',
+        'المملكة العربية السعودية',
+        'الكويت',
+        'قطر',
+        'البحرين',
+        'سلطنة عُمان',
+        'الأردن',
+        'تركيا',
+        'دولة أخرى',
+      ],
+      accountUrlLabel: 'رابط الحساب الرئيسي (إنستغرام / تيك توك / يوتيوب / سناب شات) *',
+      nicheLabel: 'مجال المحتوى *',
+      niches: [
+        'لايف ستايل ويوميات',
+        'صحة وتغذية',
+        'رياضة ولياقة',
+        'عناية بالبشرة والجمال',
+        'تعليم وتوعية',
+        'ريادة أعمال ومحتوى مهني',
+        'أخرى',
+      ],
+      followersLabel: 'عدد المتابعين التقريبي *',
+      followerTiers: ['أقل من 10K', '10K - 50K', '50K - 150K', '+150K'],
+      meetSectionTitle: 'تفضيل موعد اللقاء عبر Google Meet',
+      meetDayLabel: 'اليوم المفضّل',
+      meetDays: ['غداً', 'بعد غد', 'خلال هذا الأسبوع', 'أي يوم مناسب'],
+      meetTimeLabel: 'الفترة الزمنية المناسبة',
+      meetTimes: ['صباحاً (10ص - 1ظ)', 'عصراً (2م - 6م)', 'مساءً (7م - 10م)'],
+      submitBtn: 'تأكيد حجز موعد Google Meet عبر واتساب',
+      submittedNotice:
+        'تم تجهيز رسالتك وفتح واتساب بنجاح! في حال لم تفتح النافذة تلقائياً، يمكنك استخدام زر «مراسلة مباشرة».',
+      whatsappGreetingPrefix: 'السلام عليكم أستاذ محمود الكسار،',
+      whatsappBodyIntro:
+        'أرغب بحجز موعد عبر Google Meet للقاء تعريفي كامل وشرح تفصيلي لبرنامج دعم المؤثرين من DXN (SMIP)، تمهيداً لرفع الطلب إلى الإدارة العليا لمراجعة الحساب:',
+      whatsappFieldName: 'الاسم الكامل',
+      whatsappDefaultName: 'اسمك الكامل',
+      whatsappFieldCountry: 'الدولة',
+      whatsappFieldAccount: 'رابط الحساب الرئيسي',
+      whatsappFieldNiche: 'مجال المحتوى',
+      whatsappFieldFollowers: 'عدد المتابعين التقريبي',
+      whatsappFieldMeet: 'موعد Google Meet المفضّل',
+      whatsappClosing: 'بانتظار تأكيد الموعد وإرسال رابط Google Meet.',
+      footerTagline: 'بوابة تعريفية وتوجيهية مستقلة لبرنامج دعم المؤثرين من DXN (SMIP)',
+      footerRights: 'جميع الحقوق محفوظة.',
+    },
+    floating: {
+      whatsappAria: 'تواصل عبر واتساب مع محمود الكسار',
+      whatsappLabel: 'تواصل مباشر',
+      whatsappDefaultMsg:
+        'السلام عليكم أستاذ محمود الكسار، أرغب بالاستفسار عن برنامج دعم المؤثرين من DXN (SMIP).',
+      scrollTopAria: 'العودة إلى الأعلى',
+      dxnLogoAlt: 'شعار شركة DXN الرسمي',
+    },
+  },
+
+  en: {
+    meta: {
+      pageTitle: 'Mahmud Alkassar | DXN Social Media Influencer Program (SMIP)',
+      ownerName: 'Mahmud Alkassar',
+      ownerSubtitle: 'ENTREPRENEURSHIP • DXN SMIP',
+      programName: 'DXN Social Media Influencer Program (SMIP)',
+      brandTagline: 'ENTREPRENEURSHIP',
+    },
+    intro: {
+      finalSubtitle: 'Creator & Influencer Gateway • DXN SMIP',
+      skip: 'Skip Intro',
+    },
+    nav: {
+      ariaLabel: 'Primary Navigation',
+      links: [
+        { href: '#transformation', label: 'Shift & Products' },
+        { href: '#smip-program', label: 'Program' },
+        { href: '#store-showcase', label: 'Storefront' },
+        { href: '#earnings', label: 'Earnings' },
+        { href: '#roadmap', label: '90-Day & DXN' },
+        { href: '#faq', label: 'FAQ' },
+      ],
+      fontPresets: [
+        { id: 'tech', label: 'Modern Sans' },
+        { id: 'editorial', label: 'Editorial Serif' },
+        { id: 'royal', label: 'Royal Display' },
+      ],
+      fontButtonTitle: 'Switch typography style',
+      langSwitchLabel: 'عربي',
+      langSwitchAria: 'التبديل إلى اللغة العربية',
+    },
+    hero: {
+      canvasAria: 'Interactive cinematic showcase of DXN products',
+      badge: 'DXN Social Media Influencer Program (SMIP)',
+      headlinePrefix: 'Turn Your Digital Influence Into a',
+      headlineHighlight: 'Global Business Asset',
+      subheadlineBeforeOwner: 'Guided by',
+      subheadlineAfterOwner:
+        '— launch your ready-made personal storefront backed by DXN across 180+ countries with zero capital, inventory, or shipping.',
+      ctaPrimary: 'Book Your Briefing',
+      ctaSecondary: 'Estimate Your Earnings',
+      stats: {
+        zeroLabel: 'Mandatory Purchase',
+        commissionLabel: 'Up to 37% Commission',
+        minutesValue: '3 Mins',
+        minutesLabel: 'To Apply',
+      },
+      scrollHint: 'Scroll to explore the journey',
+      stages: [
+        {
+          id: 'influence',
+          indexLabel: '01 / 04',
+          word: 'Influence',
+          subtitle: 'Audience trust is a real asset',
+          description:
+            'Instead of spending your credibility on one-off sponsored posts that fade in hours, convert your relationship with your audience into lasting equity under your own name.',
+          start: 0.16,
+          end: 0.37,
+        },
+        {
+          id: 'routine',
+          indexLabel: '02 / 04',
+          word: 'Routine',
+          subtitle: 'Natural daily-use consumables',
+          description:
+            'Healthy coffee, daily beverages, gentle personal care, and natural supplements that blend effortlessly into your lifestyle content without forced sales pitches.',
+          start: 0.37,
+          end: 0.58,
+        },
+        {
+          id: 'global',
+          indexLabel: '03 / 04',
+          word: 'Global',
+          subtitle: 'Infrastructure across 180+ countries',
+          description:
+            'International logistics, fulfillment, and a turnkey storefront connecting your content to a global company established in 1993 — with zero operational overhead.',
+          start: 0.58,
+          end: 0.79,
+        },
+        {
+          id: 'sustainability',
+          indexLabel: '04 / 04',
+          word: 'Longevity',
+          subtitle: 'Compounding income that grows with you',
+          description:
+            'A recurring commission model fueled by natural reorders and network expansion, giving you professional stability far beyond one-time ad payouts.',
+          start: 0.79,
+          end: 1.0,
+        },
+      ],
+    },
+    marquee: {
+      ariaLabel: 'Key DXN global proof points and certifications',
+      items: [
+        'Established in 1993',
+        '180+ Countries Worldwide',
+        '23M+ Global Members',
+        '743 Global Product SKUs',
+        '192 Health & Supplement SKUs',
+        'ISO 9001 • 14001 • 22716 Certified',
+        '$0 Setup Fee & Zero Mandatory Purchase',
+        'Up to 37% Commission',
+      ],
+    },
+    creatorFit: {
+      badge: 'Who Is This Program For?',
+      titlePrefix: 'Is My Account Right for',
+      titleHighlight: 'DXN SMIP',
+      titleSuffix: '?',
+      lead: 'You do not need hundreds of thousands of followers or to show your face on camera — what matters most is authenticity, content quality, and genuine engagement.',
+      profiles: [
+        {
+          title: 'Lifestyle & Daily Vlogs',
+          desc: 'Sharing morning coffee rituals and everyday moments naturally and authentically.',
+        },
+        {
+          title: 'Health, Nutrition & Fitness',
+          desc: 'Wellness routines, mindful nutrition, workouts, and balanced daily energy.',
+        },
+        {
+          title: 'Skincare & Beauty',
+          desc: 'Evening care rituals and gentle products enriched with natural extracts.',
+        },
+        {
+          title: 'Educational & Faceless Creators',
+          desc: 'Voiceovers, product aesthetics, infographics, or value-driven explainers without needing to appear on camera.',
+        },
+        {
+          title: 'Rising High-Engagement Accounts',
+          desc: 'Evaluated on real audience trust and interaction quality — not just vanity follower counts.',
+        },
+        {
+          title: 'Entrepreneurship & Growth',
+          desc: 'Professional creators seeking a credible, recurring revenue pillar alongside their main career.',
+        },
+      ],
+      reassuranceLead: 'Every profile is reviewed thoughtfully:',
+      reassuranceBody:
+        'During our Google Meet briefing, we review your account together and map the best path before submitting your profile to senior management.',
+      cta: 'Book Your Briefing',
+    },
+    transformation: {
+      sectionLabel: 'The Turning Point & Daily Products',
+      titlePrefix: 'From One-Off Sponsorships to',
+      titleHighlight: 'Sustainable Compounding Growth',
+      lead: 'The real difference is not just views — it is aligning your influence with everyday consumables your audience naturally reorders month after month.',
+      chartTitle: 'Value Trajectory Over Time',
+      chartSubtitle: 'Visual comparison between traditional one-off ads and a compounding partner model',
+      chartAria: 'Comparison chart of compounding growth versus one-off ad income',
+      topBadge: '«Sustainable & Compounding Growth ↑»',
+      bottomBadge: '«One Post, Then Income Stops»',
+      timeline: 'Month 1 → Month 3 → Month 6 → Year 1',
+      reishiBadge: 'Heart of the DXN Ecosystem',
+      reishiTitlePrefix: 'Red Reishi Mushroom —',
+      reishiTitleHighlight: 'The Foundation of Wellness',
+      reishiDesc:
+        'DXN operates an integrated farm-to-consumer ecosystem cultivating and manufacturing Red Reishi (Ganoderma Lucidum), infusing it into everyday essentials that creators can share effortlessly and authentically.',
+      reishiFeatures: [
+        { title: 'Integrated Cultivation', sub: 'Certified international quality' },
+        { title: 'Smart Daily Infusion', sub: 'Coffee, drinks, skincare, supplements' },
+        { title: 'Rich Storytelling', sub: 'Engaging educational content angle' },
+      ],
+      productsTitle: 'Featured Daily Products for Your Storefront',
+      productsSubtitle: 'Tap any product to explore ready-to-film Reel & Story ideas for creators',
+      productsBadge: 'Ready Creator Ideas',
+      quickViewLabel: 'Reel & Story Ideas',
+      reelIdeaLabel: 'Ready Reel Concept',
+      storyIdeaLabel: 'Ready Story Sequence',
+      closeModalAria: 'Close modal',
+      products: [
+        {
+          id: 'lingzhi-3in1',
+          name: 'Lingzhi Coffee 3 in 1',
+          subtitle: 'DXN Lingzhi Coffee 3 in 1',
+          category: 'Daily Beverages',
+          image: '/products/lingzhi-3in1.jpg',
+          summary:
+            'Smooth instant coffee enriched with Ganoderma extract — turning an everyday morning cup into a balanced wellness ritual.',
+          highlights: [
+            'Seamless fit for morning routine and desk-setup content',
+            'Balanced flavor loved by a broad audience',
+            'Drives natural, recurring monthly reorders',
+          ],
+          reelIdea:
+            'Film a "First 5 Minutes of My Morning" Reel with a crisp pour shot, sharing candidly why you switched to a lighter, smoother daily coffee.',
+          storyIdea:
+            '3-slide Story: Quick poll ("Creamy or black coffee?") → live prep clip → direct personal storefront link on slide 3.',
+        },
+        {
+          id: 'lingzhi-black',
+          name: 'Lingzhi Black Coffee',
+          subtitle: 'DXN Lingzhi Black Coffee',
+          category: 'No Added Sugar',
+          image: '/products/lingzhi-black.jpg',
+          summary:
+            'Pure black coffee infused with Ganoderma extract and zero added sugar — tailored for fitness enthusiasts and focused creators.',
+          highlights: [
+            'Zero added sugar — ideal for fitness & nutrition audiences',
+            'Effortless preparation at home, work, or while traveling',
+            'High demand among athletic and entrepreneurial followers',
+          ],
+          reelIdea:
+            'Create a cinematic "Pre-Workout / Deep Work Coffee" Reel highlighting smooth focus without the usual crash.',
+          storyIdea:
+            'Gym or desk Story with a Q&A sticker about healthier caffeine habits, linking directly to your storefront.',
+        },
+        {
+          id: 'ganozhi-soap',
+          name: 'Ganozhi Natural Soap',
+          subtitle: 'DXN Ganozhi Soap',
+          category: 'Skincare',
+          image: '/products/ganozhi-soap.jpg',
+          summary:
+            'Gentle daily cleansing bar formulated with Ganoderma extract and palm oil to keep skin clean, soft, and refreshed.',
+          highlights: [
+            'Ideal for skincare and minimalist night-routine content',
+            'Gentle formula suitable for everyday family use',
+            'Clean aesthetic that films effortlessly at home',
+          ],
+          reelIdea:
+            'Shoot a "Minimalist 3-Step Evening Skincare Routine" Reel spotlighting simple natural ingredients.',
+          storyIdea:
+            'Share an honest 7-day experience check-in with 3 concise takeaways and your personal product link.',
+        },
+        {
+          id: 'spirulina',
+          name: 'DXN Spirulina',
+          subtitle: 'DXN Spirulina',
+          category: 'Supplements',
+          image: '/products/spirulina.jpg',
+          summary:
+            'Natural blue-green microalgae celebrated globally as a nutrient-dense whole food rich in plant protein, vitamins, and minerals.',
+          highlights: [
+            'Globally recognized superfood in wellness communities',
+            'Strong educational angle for nutrition & daily vitality',
+            'Elevates average order value in your personal storefront',
+          ],
+          reelIdea:
+            'Film a punchy 30-second educational Reel: "Why Spirulina Is Called the Food of the Future" with clean visuals.',
+          storyIdea:
+            'Quick nutrition fact card → how you pair it in your daily routine → direct link to the product in your store.',
+        },
+      ],
+      comparisonTitlePrefix: 'Why Creators Choose the',
+      comparisonTitleHighlight: 'SMIP Model',
+      comparisonTitleSuffix: '?',
+      colAxis: 'Comparison',
+      colTraditional: 'Traditional One-Off Ads',
+      colSmip: 'DXN Influencer Program (SMIP)',
+      colTraditionalShort: 'Traditional Ads',
+      colSmipShort: 'DXN SMIP Program',
+      comparisonRows: [
+        {
+          axis: 'Revenue Nature',
+          traditional: 'One-time flat fee that stops the moment the campaign ends',
+          smip: 'Direct retail margin + recurring commissions from reorders & growth',
+        },
+        {
+          axis: 'Cost & Logistics',
+          traditional: 'Constant back-and-forth negotiations and short-term contracts',
+          smip: '$0 setup fee, 0 inventory, 0 shipping — ready storefront in your name',
+        },
+        {
+          axis: 'Audience Trust',
+          traditional: 'Constantly switching sponsor brands can erode follower credibility',
+          smip: 'Natural daily consumables that reinforce genuine trust',
+        },
+        {
+          axis: 'Freedom & Flexibility',
+          traditional: 'Rigid posting deadlines and restrictive sponsor obligations',
+          smip: '100% optional with full freedom and zero cancellation penalties',
+        },
+      ],
+    },
+    smip: {
+      sectionLabel: 'DXN Social Media Influencer Program (SMIP)',
+      titlePrefix: 'Transparent Partnership:',
+      titleHighlight: 'What You Get & What Matters',
+      lead: 'An official framework engineered for content creators to build a genuine digital business asset without operational headaches.',
+      whatYouGetLabel: 'What You Receive',
+      whatYouGet: [
+        {
+          title: '100% Free Onboarding',
+          desc: '$0 setup fees and 0 mandatory personal purchases to join and launch your presence.',
+        },
+        {
+          title: 'Your Ready Personal Storefront',
+          desc: 'Curate up to 12 signature products in your own branded web storefront with 0 inventory and 0 shipping.',
+        },
+        {
+          title: 'Real-Time Dashboard',
+          desc: 'Transparent live tracking of orders, sales, commissions, and team expansion anytime.',
+        },
+        {
+          title: 'Global Travel & Leadership Ranks',
+          desc: 'Access international incentive trips and rank progression all the way to Royal Ambassador.',
+        },
+        {
+          title: 'Direct Mentorship with Mahmud Alkassar',
+          desc: 'Hands-on personal guidance from onboarding and product curation to crafting your content roadmap.',
+        },
+      ],
+      valuesLabel: 'Your Commitment — Core Values',
+      values: [
+        {
+          title: 'Honesty & Authenticity',
+          desc: 'Sharing real personal experiences without exaggeration or unrealistic promises.',
+        },
+        {
+          title: 'Full Transparency',
+          desc: 'Communicating product value, purchasing options, and program terms clearly.',
+        },
+        {
+          title: 'Professional Integrity',
+          desc: 'Delivering elevated content worthy of both your personal brand and DXN’s global reputation.',
+        },
+      ],
+      marketsLabel: 'Currently Active Markets',
+      comingSoonBadge: '«More Countries Soon»',
+      markets: ['UAE', 'Saudi Arabia', 'Kuwait', 'Qatar', 'Bahrain', 'Oman', 'Jordan'],
+      activeAccountsTitle: 'Dedicated Track for High-Engagement Creators',
+      activeAccountsDesc:
+        'Even with a mid-sized following, strong authentic engagement and niche authority qualify your profile for specialized evaluation.',
+    },
+    store: {
+      sectionLabel: 'Your Turnkey E-Store',
+      titlePrefix: 'A Branded Storefront Backed by',
+      titleHighlight: 'Global Infrastructure',
+      lead: 'No coding, payment gateway setup, or courier contracts — you receive an official ready-to-share storefront powered by DXN worldwide.',
+      globalSkusLabel: 'Global SKUs',
+      globalSkusSub: 'Across beverages, wellness, food & personal care',
+      healthSkusLabel: 'Health & Supplement SKUs',
+      healthSkusSub: 'Certified health products & nutritional supplements',
+      investorNote: '* Figures per DXN FY2027 Q2 Investor Presentation.',
+      zoomBtn: 'Zoom Preview',
+      zoomHint: 'Click to enlarge real storefront preview',
+      storeImgAlt: 'Real preview of a DXN influencer personal e-store',
+      storeZoomAlt: 'Enlarged preview of the DXN e-store',
+      closeZoomAria: 'Close enlarged view',
+      turkeyNote: 'Screenshot from the Turkey market; product availability and pricing vary by country and time.',
+      steps: [
+        {
+          num: '01',
+          title: 'Share Your Link',
+          desc: 'Place your personal storefront link in your bio, Stories, or video descriptions.',
+        },
+        {
+          num: '02',
+          title: 'Store Visit',
+          desc: 'Followers browse your curated picks inside an official, trusted storefront.',
+        },
+        {
+          num: '03',
+          title: 'Order or Register',
+          desc: 'Customers checkout or join directly while DXN handles packaging and delivery.',
+        },
+        {
+          num: '04',
+          title: 'Earn Commissions',
+          desc: 'Retail margins and commissions are tracked automatically in your live dashboard.',
+        },
+      ],
+    },
+    earnings: {
+      sectionLabel: 'Official Earnings Model',
+      titlePrefix: 'Multiple Streams.',
+      titleHighlight: 'Value Beyond Ads.',
+      leadStrong: 'Two distinct earning streams with clear terms',
+      leadRest:
+        '— transparently separating direct retail profit from standard marketing plan network commissions and incentives.',
+      commissionSub: 'Approved Marketing Plan Tier',
+      commissionLabel: 'Up to 37% Commission',
+      pillars: [
+        {
+          badge: 'No 100 PV Required',
+          title: 'Retail Profit',
+          desc: 'Earn direct retail profit from customer purchases through your personal storefront link without requiring 100 PV monthly.',
+        },
+        {
+          badge: '100 PV Monthly Qual.',
+          title: 'Network Commissions',
+          desc: 'Standard marketing plan bonuses require 100 PV monthly qualification — which influencers can fulfill via qualifying audience purchases through their link with no personal purchase required.',
+        },
+        {
+          badge: 'Up to Royal Ambassador',
+          title: 'Incentives & Awards',
+          desc: 'Leadership promotions, cash bonuses, and international travel incentives under official plan terms up to Royal Ambassador.',
+        },
+        {
+          badge: 'Long-Term Value',
+          title: 'Mutual Benefit',
+          desc: 'Your audience receives authentic global wellness essentials while you build sustainable, trust-driven income.',
+        },
+      ],
+      calcBadge: 'Illustrative Retail Earnings Simulator (USD)',
+      calcTitle: 'Slide to Estimate Your Audience Impact',
+      calcDescBeforePct: 'An illustrative retail example based on a conservative',
+      calcDescBetween: 'monthly buyer rate at an average',
+      calcDescAfterProfit: 'retail profit per order.',
+      audienceLabel: 'Follower Audience Size',
+      followersUnit: 'followers',
+      sliderAria: 'Follower audience size',
+      monthlyEstimateLabel: 'Estimated Monthly Retail Profit',
+      monthlyBuyersLabel: 'Monthly Buyers (0.5%)',
+      annualEstimateLabel: 'Annual Estimate',
+      disclaimerStrong: 'Official Disclaimer:',
+      disclaimerBody:
+        'These figures are purely illustrative retail estimates and do not guarantee fixed income. Actual earnings depend on audience engagement, content quality, market availability, and compliance with the official DXN marketing plan terms.',
+    },
+    roadmap: {
+      sectionLabel: 'Your First 90-Day Roadmap',
+      titlePrefix: 'A Clear Execution Plan for Your First',
+      titleHighlight: '30 / 60 / 90 Days',
+      phases: [
+        {
+          days: 'Days 1 — 30',
+          tag: 'Setup & Launch',
+          title: 'Storefront & Positioning',
+          points: [
+            'Complete your Google Meet briefing, account review, and free storefront activation.',
+            'Curate up to 12 daily-use products aligned with your niche and audience.',
+            'Build your launch content blueprint with direct guidance from Mahmud Alkassar.',
+          ],
+        },
+        {
+          days: 'Days 31 — 60',
+          tag: 'Integration & Momentum',
+          title: 'Natural Content & Live Tracking',
+          points: [
+            'Weave products seamlessly into Reels and daily Stories with zero hard-selling.',
+            'Track storefront traffic, orders, and commissions in real time on your dashboard.',
+            'Refine hooks and angles based on actual follower feedback and questions.',
+          ],
+        },
+        {
+          days: 'Days 61 — 90',
+          tag: 'Scale & Sustainability',
+          title: 'Compounding Asset Growth',
+          points: [
+            'Benefit from recurring reorders of everyday consumable essentials.',
+            'Grow your network and progress toward leadership ranks and global incentive trips.',
+            'Establish a durable revenue channel that outperforms unpredictable sponsorship cycles.',
+          ],
+        },
+      ],
+      aboutBadge: 'About DXN Global',
+      aboutHeadlinePrefix: '“Global expertise and a vision that creates',
+      aboutHeadlineHighlight: 'opportunities for the future.”',
+      aboutP1BeforeDxn: 'Founded in',
+      aboutP1Between: '',
+      aboutP1AfterYear: ', DXN has grown into a leading vertically integrated global company cultivating, manufacturing, and distributing',
+      aboutP1Reishi: 'Red Reishi (Ganoderma Lucidum)',
+      aboutP1Rest: 'and natural everyday wellness products under strict international quality standards.',
+      aboutP2BeforePhil: 'Guided by the philosophy of',
+      aboutP2Phil: '“Total Wealth”',
+      aboutP2Between: '— uniting wellness, financial independence, and personal fulfillment — DXN launched the',
+      aboutP2Program: 'DXN Social Media Influencer Program (SMIP)',
+      aboutP2Rest: 'to empower creators to build their own digital venture backed by trusted global logistics and a ready storefront.',
+      isoCerts: [
+        { code: 'ISO 9001', label: 'Quality Management' },
+        { code: 'ISO 14001', label: 'Environmental Mgmt.' },
+        { code: 'ISO 22716', label: 'Good Mfg. Practice' },
+      ],
+      certificatesBtn: 'Official Certificates File',
+      awardsBtn: 'DXN Global Awards Registry',
+      counters: {
+        countriesLabel: 'Countries Worldwide',
+        membersLabel: 'Over 23 Million Members',
+        globalSkusLabel: 'Global SKUs',
+        healthSkusLabel: 'Health & Supplement SKUs',
+      },
+    },
+    faqApply: {
+      faqSectionLabel: 'Official Approved FAQ',
+      faqTitlePrefix: 'Everything You Need to Know',
+      faqTitleHighlight: 'With Complete Clarity',
+      faqs: [
+        {
+          q: 'Is joining the program free?',
+          a: 'Yes, both membership and the personal e-store are free under the program framework. Applications are subject to account review and approval.',
+        },
+        {
+          q: 'Do earnings require achieving 100 PV every month?',
+          a: 'Retail profit earned through your personal storefront link does not require 100 PV monthly. Standard marketing plan commissions and bonuses require 100 PV monthly qualification per official plan terms — and as an influencer, you can achieve this qualification through qualifying audience purchases via your link without mandatory personal buying.',
+        },
+        {
+          q: 'Am I obligated to post ads or continue indefinitely?',
+          a: 'Participation is 100% voluntary; you start by choice, continue if it fits you, and may stop anytime without mandatory posting requirements, fines, or cancellation penalties. Standard marketing plan bonuses remain subject to official qualification terms.',
+        },
+        {
+          q: 'Can I market products across all countries?',
+          a: 'Your storefront is currently linked to your registration market, local product availability, and delivery options. Cross-border expansion is part of ongoing development plans.',
+        },
+        {
+          q: 'Can I choose which products appear in my store?',
+          a: 'Yes, you can curate up to 12 products to highlight on your storefront homepage to best match your content and audience.',
+        },
+        {
+          q: 'How will AI-based member distribution work?',
+          a: 'DXN is currently developing an AI-powered member distribution system. Its mechanics and official details will be announced upon formal launch. This feature is currently in development with no fixed release date.',
+        },
+        {
+          q: 'Can influencers qualify for international trips and reach Royal Ambassador?',
+          a: 'Yes. Influencers enjoy all opportunities and benefits available to DXN members under the approved marketing plan — including team building, commissions, bonuses, leadership promotions, international incentive trips, and eligibility to reach Royal Ambassador upon meeting qualification criteria.',
+        },
+        {
+          q: 'Can influencers receive complimentary product samples?',
+          a: 'Requests are evaluated on a case-by-case basis. For high-reach, high-engagement influencers planning to visit company offices, advance coordination with management can be arranged for approval of suitable samples.',
+        },
+        {
+          q: 'How do I receive the complete financial breakdown?',
+          a: 'Following initial acceptance, full plan details — including commission tiers, rank criteria, bonuses, and official travel incentives — are shared before you begin activity.',
+        },
+        {
+          q: 'Does requesting a briefing mean I have already joined the program?',
+          a: 'No. Submitting the request simply schedules an introductory briefing with the guidance team to walk through every detail. You decide whether to join afterward.',
+        },
+      ],
+      admissionBadge: 'Official Briefing & Admission Process',
+      admissionTitlePrefix: 'Three Clear Steps from',
+      admissionTitleHighlight: 'Google Meet Briefing to Official Acceptance',
+      admissionSteps: [
+        {
+          num: '01',
+          title: 'Book a Google Meet Session',
+          desc: 'A comprehensive 1-on-1 briefing walking through the entire program, commissions, and storefront.',
+        },
+        {
+          num: '02',
+          title: 'Submission to Senior Management',
+          desc: 'Your profile and social account are formally submitted to senior management for thorough review.',
+        },
+        {
+          num: '03',
+          title: 'Official SMIP Acceptance',
+          desc: 'Once your account is approved as a fit for program standards, your personal storefront is activated.',
+        },
+      ],
+      gatewayBadge: 'Smart Onboarding Gateway',
+      ownerRole: 'Entrepreneurship & Creator Mentorship • DXN SMIP',
+      ownerBio:
+        'I guide you personally from your initial Google Meet briefing through account submission, store setup, product curation, and launching your creator strategy.',
+      directMessageBtn: 'Direct Message',
+      directMessageText: 'Hello Mahmud Alkassar, I would like to inquire about the DXN Social Media Influencer Program (SMIP).',
+      shareBtn: 'Share Page',
+      copiedBtn: 'Link Copied',
+      shareTitle: 'Mahmud Alkassar | DXN Social Media Influencer Program (SMIP)',
+      shareText: 'Turn your digital influence into a sustainable global business asset with $0 setup cost alongside Mahmud Alkassar.',
+      previewTitle: 'Live WhatsApp Message Preview',
+      previewBadge: 'Updates Live',
+      previewReadyPrefix: 'Ready to send to Mahmud Alkassar',
+      formBadge: 'Google Meet Briefing Booking',
+      formTitle: 'Book Your Comprehensive Briefing',
+      formSubtitle:
+        'Fill in your details and choose a convenient Google Meet slot. After our full walkthrough, your application is submitted to senior management for official account review.',
+      fullNameLabel: 'Full Name *',
+      fullNamePlaceholder: 'e.g., Alex Morgan',
+      countryLabel: 'Country *',
+      countries: [
+        'United Arab Emirates',
+        'Saudi Arabia',
+        'Kuwait',
+        'Qatar',
+        'Bahrain',
+        'Oman',
+        'Jordan',
+        'Turkey',
+        'Other Country',
+      ],
+      accountUrlLabel: 'Main Social Account URL (Instagram / TikTok / YouTube / Snapchat) *',
+      nicheLabel: 'Content Niche *',
+      niches: [
+        'Lifestyle & Daily Vlogs',
+        'Health & Nutrition',
+        'Sports & Fitness',
+        'Skincare & Beauty',
+        'Education & Awareness',
+        'Entrepreneurship & Business',
+        'Other',
+      ],
+      followersLabel: 'Approximate Followers *',
+      followerTiers: ['Under 10K', '10K - 50K', '50K - 150K', '150K+'],
+      meetSectionTitle: 'Preferred Google Meet Schedule',
+      meetDayLabel: 'Preferred Day',
+      meetDays: ['Tomorrow', 'In 2 Days', 'This Week', 'Flexible'],
+      meetTimeLabel: 'Preferred Time Slot',
+      meetTimes: ['Morning (10AM - 1PM)', 'Afternoon (2PM - 6PM)', 'Evening (7PM - 10PM)'],
+      submitBtn: 'Confirm Google Meet Booking via WhatsApp',
+      submittedNotice:
+        'Your message is ready and WhatsApp has opened! If the window did not open automatically, click "Direct Message".',
+      whatsappGreetingPrefix: 'Hello Mahmud Alkassar,',
+      whatsappBodyIntro:
+        'I would like to book a Google Meet session for a complete briefing on the DXN Social Media Influencer Program (SMIP), ahead of submitting my account for senior management review:',
+      whatsappFieldName: 'Full Name',
+      whatsappDefaultName: 'Your Full Name',
+      whatsappFieldCountry: 'Country',
+      whatsappFieldAccount: 'Main Account URL',
+      whatsappFieldNiche: 'Content Niche',
+      whatsappFieldFollowers: 'Approx. Followers',
+      whatsappFieldMeet: 'Preferred Google Meet Slot',
+      whatsappClosing: 'Looking forward to confirming the time and receiving the Google Meet link.',
+      footerTagline: 'Independent guidance & onboarding portal for the DXN Social Media Influencer Program (SMIP)',
+      footerRights: 'All rights reserved.',
+    },
+    floating: {
+      whatsappAria: 'Message Mahmud Alkassar on WhatsApp',
+      whatsappLabel: 'Direct Chat',
+      whatsappDefaultMsg:
+        'Hello Mahmud Alkassar, I would like to inquire about the DXN Social Media Influencer Program (SMIP).',
+      scrollTopAria: 'Back to top',
+      dxnLogoAlt: 'Official DXN Company Logo',
+    },
+  },
+};

@@ -9,37 +9,15 @@ import {
   X,
   Lock,
 } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 import { AnimatedCounter } from './AnimatedCounter';
 import { Reveal } from './Reveal';
 
-const STORE_STEPS = [
-  {
-    num: '01',
-    icon: Share2,
-    title: 'مشاركة الرابط',
-    desc: 'تضع رابط متجرك الشخصي في البايو أو الستوري أو وصف الفيديو.',
-  },
-  {
-    num: '02',
-    icon: MousePointerClick,
-    title: 'زيارة المتجر',
-    desc: 'يتصفّح متابعك منتجاتك المختارة بواجهة رسمية موثوقة باسمك.',
-  },
-  {
-    num: '03',
-    icon: ShoppingBag,
-    title: 'شراء أو تسجيل',
-    desc: 'يُتم الطلب أو التسجيل مباشرة، وتتولى DXN التغليف والشحن بالكامل.',
-  },
-  {
-    num: '04',
-    icon: Wallet,
-    title: 'استحقاق العمولات',
-    desc: 'تُحتسب أرباحك وعمولاتك تلقائياً في لوحة التحكم الفورية الخاصة بك.',
-  },
-];
+const STEP_ICONS = [Share2, MousePointerClick, ShoppingBag, Wallet];
 
 export function StoreShowcaseSection() {
+  const { t, isRtl } = useLanguage();
+  const st = t.store;
   const [zoomed, setZoomed] = useState(false);
 
   return (
@@ -53,7 +31,6 @@ export function StoreShowcaseSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Header + Animated Counters */}
         <Reveal className="mb-12 grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#062018]/80 px-3.5 py-1">
@@ -61,29 +38,25 @@ export function StoreShowcaseSection() {
                 03
               </span>
               <span className="h-3 w-[1px] bg-[#DFB963]/30" />
-              <span className="font-ui text-xs font-medium text-[#C8DBD2]">
-                متجرك الإلكتروني الجاهز
-              </span>
+              <span className="font-ui text-xs font-medium text-[#C8DBD2]">{st.sectionLabel}</span>
             </div>
             <h2 className="font-display text-3xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl md:text-5xl">
-              واجهة تجارية باسمك مدعومة بـ{' '}
-              <span className="text-gold-gradient">منظومة عالمية</span>
+              {st.titlePrefix} <span className="text-gold-gradient">{st.titleHighlight}</span>
             </h2>
             <p className="mt-3 font-body text-[15.5px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
-              لا حاجة لبرمجة متجر أو التعاقد مع شركات شحن — تحصل على متجر إلكتروني جاهز ومربوط مباشرة ببنية DXN العالمية.
+              {st.lead}
             </p>
           </div>
 
-          {/* 743 & 192 Animated Counters */}
           <div className="grid grid-cols-2 gap-4 lg:col-span-5">
             <div className="glass-emerald-strong rounded-2xl p-5 text-center">
               <p className="font-ui text-3xl font-extrabold text-gold-gradient sm:text-4xl">
                 <AnimatedCounter value={743} />
               </p>
-              <p className="mt-1.5 font-ui text-xs font-bold text-[#F6F2E9]">صنفاً عالمياً</p>
-              <p className="mt-1 font-body text-[11px] text-[#A4BCB2]">
-                متنوعة بين المشروبات والعناية والغذاء
+              <p className="mt-1.5 font-ui text-xs font-bold text-[#F6F2E9]">
+                {st.globalSkusLabel}
               </p>
+              <p className="mt-1 font-body text-[11px] text-[#A4BCB2]">{st.globalSkusSub}</p>
             </div>
 
             <div className="glass-emerald-strong rounded-2xl p-5 text-center">
@@ -91,21 +64,20 @@ export function StoreShowcaseSection() {
                 <AnimatedCounter value={192} />
               </p>
               <p className="mt-1.5 font-ui text-xs font-bold text-[#F6F2E9]">
-                صنفاً صحياً ومكملاً
+                {st.healthSkusLabel}
               </p>
-              <p className="mt-1 font-body text-[11px] text-[#A4BCB2]">
-                منتجات صحية ومكملات غذائية معتمدة
-              </p>
+              <p className="mt-1 font-body text-[11px] text-[#A4BCB2]">{st.healthSkusSub}</p>
             </div>
             <p className="col-span-2 text-center font-body text-[11px] text-[#A4BCB2]/80">
-              * الأرقام وفق عرض شركة DXN للمستثمرين للربع الثاني من السنة المالية 2027.
+              {st.investorNote}
             </p>
           </div>
         </Reveal>
 
-        {/* Real Store Preview Inside Zoomable Luxury Browser Frame */}
-        <Reveal delay={0.08} className="glass-emerald-strong mb-14 overflow-hidden rounded-3xl p-3 sm:p-5">
-          {/* Browser Chrome Header */}
+        <Reveal
+          delay={0.08}
+          className="glass-emerald-strong mb-14 overflow-hidden rounded-3xl p-3 sm:p-5"
+        >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DFB963]/14 bg-[#03130E]/85 px-4 py-2.5">
             <div className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-rose-400/70" />
@@ -127,11 +99,10 @@ export function StoreShowcaseSection() {
               className="inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/35 bg-[#DFB963]/14 px-3 py-1 font-ui text-[11px] font-bold text-[#F4DC96] transition-colors hover:bg-[#DFB963]/25 cursor-pointer"
             >
               <ZoomIn className="h-3.5 w-3.5" />
-              <span>تكبير المعاينة</span>
+              <span>{st.zoomBtn}</span>
             </button>
           </div>
 
-          {/* Clickable Store Image */}
           <div
             onClick={() => setZoomed(true)}
             role="button"
@@ -141,27 +112,24 @@ export function StoreShowcaseSection() {
           >
             <img
               src="/products/store-preview.jpg"
-              alt="نموذج حقيقي لمتجر المؤثر الإلكتروني في DXN"
+              alt={st.storeImgAlt}
               className="w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
               loading="lazy"
             />
             <div className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-[#03130E]/65 via-transparent to-transparent p-4 opacity-90 transition-opacity group-hover:opacity-100">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F6F2E9]/25 bg-[#03130E]/80 px-3.5 py-1.5 font-ui text-xs font-semibold text-[#F6F2E9] backdrop-blur-md">
                 <ZoomIn className="h-3.5 w-3.5 text-[#F4DC96]" />
-                اضغط لتكبير لقطة المتجر الحقيقية
+                {st.zoomHint}
               </span>
             </div>
           </div>
 
-          <p className="mt-3 text-center font-body text-xs text-[#A4BCB2]">
-            لقطة من سوق تركيا؛ قد تختلف الأسعار والمنتجات المتاحة حسب الدولة والوقت.
-          </p>
+          <p className="mt-3 text-center font-body text-xs text-[#A4BCB2]">{st.turkeyNote}</p>
         </Reveal>
 
-        {/* 4-Step Editorial Flow */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {STORE_STEPS.map((step, idx) => {
-            const Icon = step.icon;
+          {st.steps.map((step, idx) => {
+            const Icon = STEP_ICONS[idx % STEP_ICONS.length];
             return (
               <Reveal key={step.num} delay={idx * 0.06}>
                 <div className="glass-emerald relative h-full rounded-2xl p-5 transition-colors hover:border-[#1BC48E]/40">
@@ -184,7 +152,6 @@ export function StoreShowcaseSection() {
         </div>
       </div>
 
-      {/* Full-Screen Zoom Modal */}
       <AnimatePresence>
         {zoomed && (
           <motion.div
@@ -196,9 +163,11 @@ export function StoreShowcaseSection() {
           >
             <button
               type="button"
-              aria-label="إغلاق التكبير"
+              aria-label={st.closeZoomAria}
               onClick={() => setZoomed(false)}
-              className="fixed left-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-[#DFB963]/40 bg-[#062018] text-[#F6F2E9] cursor-pointer"
+              className={`fixed top-5 flex h-11 w-11 items-center justify-center rounded-full border border-[#DFB963]/40 bg-[#062018] text-[#F6F2E9] cursor-pointer ${
+                isRtl ? 'left-5' : 'right-5'
+              }`}
             >
               <X className="h-5 w-5" />
             </button>
@@ -207,7 +176,7 @@ export function StoreShowcaseSection() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.92, opacity: 0 }}
               src="/products/store-preview.jpg"
-              alt="معاينة مكبّرة لمتجر DXN"
+              alt={st.storeZoomAlt}
               onClick={(e) => e.stopPropagation()}
               className="max-h-[88vh] max-w-[95vw] rounded-2xl border border-[#DFB963]/30 object-contain shadow-2xl"
             />

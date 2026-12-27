@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
-import { BRAND_CONFIG, buildWhatsAppUrl } from '../config';
+import { buildWhatsAppUrl } from '../config';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export function FloatingWhatsApp() {
+  const { t } = useLanguage();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -11,7 +13,6 @@ export function FloatingWhatsApp() {
       const heroStage = document.getElementById('hero-scrollytelling');
       if (heroStage) {
         const rect = heroStage.getBoundingClientRect();
-        // Appear only after passing the hero scrollytelling stage
         setVisible(rect.bottom <= window.innerHeight * 0.65);
       } else {
         setVisible(window.scrollY > window.innerHeight * 3.5);
@@ -23,9 +24,7 @@ export function FloatingWhatsApp() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const url = buildWhatsAppUrl(
-    `السلام عليكم أستاذ ${BRAND_CONFIG.ownerNameAr}، أرغب بالاستفسار عن برنامج دعم المؤثرين من DXN (SMIP).`,
-  );
+  const url = buildWhatsAppUrl(t.floating.whatsappDefaultMsg);
 
   return (
     <AnimatePresence>
@@ -34,7 +33,7 @@ export function FloatingWhatsApp() {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="تواصل عبر واتساب مع محمود الكسار"
+          aria-label={t.floating.whatsappAria}
           initial={{ opacity: 0, scale: 0.75, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.75, y: 18 }}
@@ -46,7 +45,9 @@ export function FloatingWhatsApp() {
             <span className="relative inline-flex h-3 w-3 rounded-full bg-[#28D49E]" />
           </span>
           <MessageCircle className="h-5 w-5 text-[#F4DC96]" />
-          <span className="hidden font-ui text-sm font-semibold sm:inline">تواصل مباشر</span>
+          <span className="hidden font-ui text-sm font-semibold sm:inline">
+            {t.floating.whatsappLabel}
+          </span>
         </motion.a>
       )}
     </AnimatePresence>

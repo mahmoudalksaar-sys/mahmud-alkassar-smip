@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BRAND_CONFIG } from '../config';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const SEQUENCE: { text: string; isArabic: boolean; isFinal?: boolean; duration: number }[] = [
   { text: 'مرحباً', isArabic: true, duration: 360 },
@@ -15,6 +16,7 @@ const SEQUENCE: { text: string; isArabic: boolean; isFinal?: boolean; duration: 
 ];
 
 export function IntroCurtain({ onComplete }: { onComplete: () => void }) {
+  const { t, isRtl } = useLanguage();
   const [index, setIndex] = useState(0);
   const [exiting, setExiting] = useState(false);
 
@@ -66,11 +68,10 @@ export function IntroCurtain({ onComplete }: { onComplete: () => void }) {
           exit={{
             clipPath: 'circle(0% at 50% 50%)',
             opacity: 0.92,
-            transition: { duration: 0.72, ease: [0.76, 0, 0.24, 1] },
+            transition: { duration: 0.68, ease: [0.76, 0, 0.24, 1] },
           }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#03130E] px-6"
         >
-          {/* Ambient Emerald & Gold Radial Glow */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(27,196,142,0.16),rgba(223,185,99,0.08)_36%,transparent_70%)]"
@@ -86,11 +87,11 @@ export function IntroCurtain({ onComplete }: { onComplete: () => void }) {
           >
             <img
               src={BRAND_CONFIG.logoPath}
-              alt={BRAND_CONFIG.ownerNameAr}
+              alt={t.meta.ownerName}
               className="h-8 w-8 rounded-full border border-[#DFB963]/50 object-cover"
             />
-            <div className="text-right">
-              <p className="font-ui text-xs font-bold text-[#F6F2E9]">{BRAND_CONFIG.ownerNameAr}</p>
+            <div className={isRtl ? 'text-right' : 'text-left'}>
+              <p className="font-ui text-xs font-bold text-[#F6F2E9]">{t.meta.ownerName}</p>
               <p className="latin-tracking font-ui text-[9px] uppercase text-[#DFB963]">
                 {BRAND_CONFIG.ownerNameEn}
               </p>
@@ -127,14 +128,13 @@ export function IntroCurtain({ onComplete }: { onComplete: () => void }) {
                     transition={{ delay: 0.14, duration: 0.28 }}
                     className="mt-3 font-ui text-xs font-medium text-[#A4BCB2] sm:text-sm"
                   >
-                    بوابة صناع المحتوى والمؤثرين • DXN SMIP
+                    {t.intro.finalSubtitle}
                   </motion.p>
                 )}
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* Slim Gold-Emerald Progress Bar + Subtle Skip Option */}
           <div className="relative z-10 mt-10 flex flex-col items-center gap-4">
             <div className="w-48 overflow-hidden rounded-full bg-[#F6F2E9]/10 p-[1px]">
               <motion.div
@@ -150,7 +150,7 @@ export function IntroCurtain({ onComplete }: { onComplete: () => void }) {
               onClick={finishIntro}
               className="rounded-full border border-[#DFB963]/20 bg-[#062018]/65 px-3.5 py-1 font-ui text-[11px] font-medium text-[#A4BCB2] transition-colors hover:border-[#DFB963]/45 hover:text-[#F6F2E9] cursor-pointer"
             >
-              تخطي المقدمة
+              {t.intro.skip}
             </button>
           </div>
         </motion.div>

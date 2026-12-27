@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LanguageProvider } from './i18n/LanguageContext';
 import { IntroCurtain } from './components/IntroCurtain';
 import { BrandCursor } from './components/BrandCursor';
 import { Navbar } from './components/Navbar';
@@ -23,30 +24,31 @@ function hasSeenIntro(): boolean {
 }
 
 export default function App() {
-  // Show the multilingual Intro Curtain only on the first visit in this session
   const [introDone, setIntroDone] = useState<boolean>(() => hasSeenIntro());
 
   return (
-    <div className="relative min-h-screen bg-[#03130E] text-[#F6F2E9]">
-      {!introDone && <IntroCurtain onComplete={() => setIntroDone(true)} />}
+    <LanguageProvider>
+      <div className="relative min-h-screen bg-[#03130E] text-[#F6F2E9]">
+        {!introDone && <IntroCurtain onComplete={() => setIntroDone(true)} />}
 
-      <BrandCursor />
-      <Navbar />
+        <BrandCursor />
+        <Navbar />
 
-      <main>
-        <ScrollytellingStage />
-        <LuxuryMarquee />
-        <CreatorFitSection />
-        <TransformationProductsSection />
-        <SmipProgramSection />
-        <StoreShowcaseSection />
-        <EarningsSimulatorSection />
-        <RoadmapAboutSection />
-        <FaqApplySection />
-      </main>
+        <main>
+          <ScrollytellingStage />
+          <LuxuryMarquee />
+          <CreatorFitSection />
+          <TransformationProductsSection />
+          <SmipProgramSection />
+          <StoreShowcaseSection />
+          <EarningsSimulatorSection />
+          <RoadmapAboutSection />
+          <FaqApplySection />
+        </main>
 
-      <FloatingWhatsApp />
-      <ScrollToTopRing />
-    </div>
+        <FloatingWhatsApp />
+        <ScrollToTopRing />
+      </div>
+    </LanguageProvider>
   );
 }

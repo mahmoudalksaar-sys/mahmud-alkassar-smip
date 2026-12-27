@@ -10,132 +10,29 @@ import {
   TrendingUp,
   Leaf,
 } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 import { TiltCard } from './TiltCard';
 import { Reveal } from './Reveal';
 import { triggerHaptic } from '../utils/haptics';
 
-interface ProductItem {
-  id: string;
-  name: string;
-  subtitle: string;
-  category: string;
-  image: string;
-  summary: string;
-  highlights: string[];
-  reelIdea: string;
-  storyIdea: string;
-}
-
-const PRODUCTS: ProductItem[] = [
-  {
-    id: 'lingzhi-3in1',
-    name: 'قهوة لينجزي 3 في 1',
-    subtitle: 'DXN Lingzhi Coffee 3 in 1',
-    category: 'مشروبات يومية',
-    image: '/products/lingzhi-3in1.jpg',
-    summary:
-      'مزيج قهوة غني بمستخلص الفطر الريشي (الجانوديرما) يمنحك كوبك الصباحي المعتاد بطابع صحي متوازن وسريع التحضير.',
-    highlights: [
-      'منتج يومي يسهل دمجه في روتين الصباح والعمل',
-      'نكهة متوازنة تناسب شريحة واسعة من المتابعين',
-      'إعادة طلب طبيعية ومستمرة من الجمهور',
-    ],
-    reelIdea:
-      'ريل «روتين أول 5 دقائق في صباحي» مع لقطة تحضير سريعة للكوب والحديث بعفوية عن استبدال القهوة التقليدية بخيار أخف وأكثر توازناً.',
-    storyIdea:
-      'سلسلة 3 ستوريات: استطلاع رأي (قهوة سادة أم كريمية؟) + لقطة تحضير مباشرة + رابط المتجر الشخصي في الستوري الأخير.',
-  },
-  {
-    id: 'lingzhi-black',
-    name: 'قهوة لينجزي السوداء',
-    subtitle: 'DXN Lingzhi Black Coffee',
-    category: 'بدون سكر مضاف',
-    image: '/products/lingzhi-black.jpg',
-    summary:
-      'قهوة سوداء نقية مدعّمة بمستخلص الجانوديرما دون سكر مضاف، خيار مثالي لمحبي القهوة المركّزة وأنماط الحياة الرياضية.',
-    highlights: [
-      'بدون سكر مضاف — مثالية لمحتوى اللياقة والتغذية',
-      'خفيفة وسريعة التحضير في المنزل أو المكتب أو السفر',
-      'طلب مرتفع جداً بين جمهور الرياضة وريادة الأعمال',
-    ],
-    reelIdea:
-      'ريل «قهوة قبل التمرين أو جلسة العمل العميق» بلقطات سينمائية للصبّ وتوضيح الفرق بين النشاط المتوازن والتوتر الزائد.',
-    storyIdea:
-      'ستوري من المكتب أو النادي الرياضي مع صندوق أسئلة حول روتين الكافيين الصحي وربطها بمتجرك الشخصي.',
-  },
-  {
-    id: 'ganozhi-soap',
-    name: 'صابون جانوزي الطبيعي',
-    subtitle: 'DXN Ganozhi Soap',
-    category: 'العناية بالبشرة',
-    image: '/products/ganozhi-soap.jpg',
-    summary:
-      'صابون لطيف غني بمستخلص الجانوديرما وزيت النخيل لتنظيف البشرة بنعومة والحفاظ على نضارتها اليومية.',
-    highlights: [
-      'مناسب لمحتوى العناية بالبشرة والروتين المسائي',
-      'تركيبة لطيفة تناسب الاستخدام اليومي للأسرة',
-      'عنصر بصري أنيق وسهل التصوير في المنزل',
-    ],
-    reelIdea:
-      'ريل «روتيني المسائي البسيط للعناية بالبشرة في 3 خطوات» مع إبراز المكونات الطبيعية وبساطة الاستخدام.',
-    storyIdea:
-      'مراجعة سريعة بعد أسبوع من الاستخدام مع مشاركة أهم 3 ملاحظات صادقة وتوجيه المهتمين إلى رابط المتجر.',
-  },
-  {
-    id: 'spirulina',
-    name: 'سبيرولينا DXN',
-    subtitle: 'DXN Spirulina',
-    category: 'مكملات غذائية',
-    image: '/products/spirulina.jpg',
-    summary:
-      'طحالب خضراء مزرقة طبيعية تُعرف عالمياً بكونها غذاءً متكاملاً غنياً بالبروتين والفيتامينات والمعادن الأساسية.',
-    highlights: [
-      'منتج معروف عالمياً في مجتمع الصحة والتغذية',
-      'مناسب لمحتوى التوعية الغذائية والطاقة اليومية',
-      'يعزّز قيمة السلة الشرائية في متجرك الشخصي',
-    ],
-    reelIdea:
-      'ريل تعليمي سريع «لماذا تُسمّى السبيرولينا بغذاء المستقبل؟» بأسلوب معلوماتي جذاب ومبسط في 30 ثانية.',
-    storyIdea:
-      'ستوري معلومة غذائية سريعة + كيفية دمجها في الروتين اليومي + رابط مباشر لصفحة المنتج في متجرك.',
-  },
-];
-
-const COMPARISON_ROWS = [
-  {
-    axis: 'طبيعة العائد المالي',
-    traditional: 'أجر مقطوع لمرة واحدة ينتهي بانتهاء الحملة الإعلانية',
-    smip: 'ربح بالتجزئة + عمولات متراكمة مع كل إعادة طلب وتوسّع',
-  },
-  {
-    axis: 'التكلفة والمخزون',
-    traditional: 'يتطلب وقتاً متكرراً للتفاوض والعقود مع كل معلن جديد',
-    smip: '0$ رسوم تأسيس، 0 مخزون، 0 شحن، ومتجر شخصي جاهز باسمك',
-  },
-  {
-    axis: 'علاقتك بجمهورك',
-    traditional: 'تغيير مستمر للعلامات التجارية قد يُضعف ثقة المتابعين',
-    smip: 'روتين يومي طبيعي ومنتجات استهلاكية تعزّز المصداقية',
-  },
-  {
-    axis: 'الاستمرارية والحرية',
-    traditional: 'مرتبط بمواعيد نشر صارمة وعقود ترويجية مؤقتة',
-    smip: 'مشروع اختياري بالكامل بحرية كاملة ودون شروط جزائية',
-  },
-];
-
 export function TransformationProductsSection() {
+  const { t, isRtl } = useLanguage();
+  const tr = t.transformation;
+  const products = tr.products;
+
   const chartSectionRef = useRef<HTMLDivElement>(null);
   const productsCarouselRef = useRef<HTMLDivElement>(null);
-  const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
+  const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
   const [activeProductSlide, setActiveProductSlide] = useState(0);
+
+  const selectedProduct = products.find((p) => p.id === selectedProductId) || null;
 
   const handleProductCarouselScroll = () => {
     const el = productsCarouselRef.current;
     if (!el) return;
     const cardWidth = el.firstElementChild?.clientWidth || 280;
     const idx = Math.round(Math.abs(el.scrollLeft) / (cardWidth + 16));
-    setActiveProductSlide(Math.min(PRODUCTS.length - 1, Math.max(0, idx)));
+    setActiveProductSlide(Math.min(products.length - 1, Math.max(0, idx)));
   };
 
   const scrollToProductSlide = (idx: number) => {
@@ -147,7 +44,6 @@ export function TransformationProductsSection() {
     triggerHaptic(10);
   };
 
-  // Scroll-linked chart finishes drawing cleanly before mid-scroll
   const { scrollYProgress } = useScroll({
     target: chartSectionRef,
     offset: ['start 92%', 'start 42%'],
@@ -162,7 +58,6 @@ export function TransformationProductsSection() {
       id="transformation"
       className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#03130E] py-20 sm:py-28"
     >
-      {/* Subtle Architectural Emerald Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-[#1BC48E]/8 blur-[120px]"
@@ -178,16 +73,16 @@ export function TransformationProductsSection() {
               </span>
               <span className="h-3 w-[1px] bg-[#DFB963]/30" />
               <span className="font-ui text-xs font-medium text-[#C8DBD2]">
-                نقطة التحول والمنتجات اليومية
+                {tr.sectionLabel}
               </span>
             </div>
             <h2 className="font-display text-3xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl md:text-5xl">
-              من أجر الإعلان العابر إلى{' '}
-              <span className="text-gold-gradient">نموٍ مستدام ومتراكم</span>
+              {tr.titlePrefix}{' '}
+              <span className="text-gold-gradient">{tr.titleHighlight}</span>
             </h2>
           </div>
           <p className="max-w-md font-body text-[15px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
-            الفارق الجوهري لا يكمن في عدد المشاهدات فقط، بل في بناء نموذج استهلاكي طبيعي يعيد جمهورك إليه شهراً بعد شهر.
+            {tr.lead}
           </p>
         </Reveal>
 
@@ -203,22 +98,19 @@ export function TransformationProductsSection() {
               </div>
               <div>
                 <h3 className="font-ui text-base font-bold text-[#F6F2E9] sm:text-lg">
-                  منحنى القيمة عبر الزمن
+                  {tr.chartTitle}
                 </h3>
-                <p className="font-body text-xs text-[#A4BCB2]">
-                  مقارنة بصرية بين الإعلان التقليدي ونموذج الشراكة التراكمي
-                </p>
+                <p className="font-body text-xs text-[#A4BCB2]">{tr.chartSubtitle}</p>
               </div>
             </div>
 
-            {/* Top Badge */}
             <motion.div
               style={{ opacity: badgeOpacity }}
               className="inline-flex items-center gap-2 rounded-full border border-[#1BC48E]/45 bg-[#0A3024]/90 px-4 py-1.5 shadow-[0_0_24px_rgba(27,196,142,0.2)]"
             >
               <span className="h-2 w-2 rounded-full bg-[#28D49E]" />
               <span className="font-ui text-xs font-bold text-[#F4DC96] sm:text-sm">
-                «نمو مستدام ومتراكم ↑»
+                {tr.topBadge}
               </span>
             </motion.div>
           </div>
@@ -228,7 +120,7 @@ export function TransformationProductsSection() {
               viewBox="0 0 720 260"
               className="h-52 w-full sm:h-64 md:h-72"
               role="img"
-              aria-label="مخطط مقارنة النمو المستدام مقابل الإعلان العابر"
+              aria-label={tr.chartAria}
             >
               <defs>
                 <linearGradient id="compoundStroke" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -242,7 +134,6 @@ export function TransformationProductsSection() {
                 </linearGradient>
               </defs>
 
-              {/* Horizontal Architectural Gridlines */}
               {[50, 105, 160, 215].map((y) => (
                 <line
                   key={y}
@@ -255,14 +146,12 @@ export function TransformationProductsSection() {
                 />
               ))}
 
-              {/* Subtle Area Under Compound Curve */}
               <motion.path
                 d="M 40 210 C 160 202, 260 180, 380 132 C 495 86, 590 52, 680 28 L 680 225 L 40 225 Z"
                 fill="url(#compoundFill)"
                 style={{ opacity: badgeOpacity }}
               />
 
-              {/* One-off Ad Line (Spikes once then drops flat) */}
               <motion.path
                 d="M 40 212 L 105 148 L 155 208 L 280 212 L 480 214 L 680 215"
                 fill="none"
@@ -273,7 +162,6 @@ export function TransformationProductsSection() {
                 style={{ pathLength: oneOffPathLength }}
               />
 
-              {/* Sustainable Compound Curve */}
               <motion.path
                 d="M 40 210 C 160 202, 260 180, 380 132 C 495 86, 590 52, 680 28"
                 fill="none"
@@ -283,7 +171,6 @@ export function TransformationProductsSection() {
                 style={{ pathLength: compoundPathLength }}
               />
 
-              {/* Peak Node */}
               <motion.circle
                 cx="680"
                 cy="28"
@@ -295,71 +182,68 @@ export function TransformationProductsSection() {
               />
             </svg>
 
-            {/* Bottom Readable Badge */}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#DFB963]/12 pt-3">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#A4BCB2]/25 bg-[#062018]/90 px-3.5 py-1">
                 <span className="h-2 w-2 rounded-full bg-[#A4BCB2]/70" />
                 <span className="font-ui text-xs font-medium text-[#C8DBD2]">
-                  «منشور واحد ثم يتوقف الدخل»
+                  {tr.bottomBadge}
                 </span>
               </div>
-              <span className="font-ui text-[11px] text-[#A4BCB2]">
-                الشهر الأول ← الشهر الثالث ← الشهر السادس ← السنة الأولى
-              </span>
+              <span className="font-ui text-[11px] text-[#A4BCB2]">{tr.timeline}</span>
             </div>
           </div>
         </div>
 
-        {/* Featured Spotlight: الفطر الريشي الأحمر (Ganoderma Lucidum) with Animated Luxury Border Sheen */}
+        {/* Featured Spotlight: Red Reishi (Ganoderma Lucidum) */}
         <Reveal delay={0.08} className="luxury-border-glow mb-14">
           <div className="luxury-border-inner overflow-hidden bg-gradient-to-bl from-[#082B20] via-[#051F17] to-[#03130E]">
             <div className="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
-            <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-2xl border border-[#DFB963]/30 bg-[#03130E] aspect-[4/3]">
-                <img
-                  src="/products/red-reishi.jpg"
-                  alt="الفطر الريشي الأحمر Ganoderma Lucidum"
-                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                  loading="lazy"
-                />
-                <div className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/40 bg-[#03130E]/82 px-3 py-1 backdrop-blur-md">
-                  <Leaf className="h-3.5 w-3.5 text-[#28D49E]" />
-                  <span className="font-ui text-[11px] font-bold text-[#F4DC96]">
-                    قلب منظومة DXN
-                  </span>
+              <div className="lg:col-span-5">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#DFB963]/30 bg-[#03130E]">
+                  <img
+                    src="/products/red-reishi.jpg"
+                    alt="Ganoderma Lucidum Red Reishi"
+                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div
+                    className={`absolute top-3 inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/40 bg-[#03130E]/82 px-3 py-1 backdrop-blur-md ${
+                      isRtl ? 'right-3' : 'left-3'
+                    }`}
+                  >
+                    <Leaf className="h-3.5 w-3.5 text-[#28D49E]" />
+                    <span className="font-ui text-[11px] font-bold text-[#F4DC96]">
+                      {tr.reishiBadge}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
+                <p className="latin-tracking font-ui text-xs font-semibold uppercase text-[#28D49E]">
+                  GANODERMA LUCIDUM
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl md:text-4xl">
+                  {tr.reishiTitlePrefix}{' '}
+                  <span className="text-gold-gradient">{tr.reishiTitleHighlight}</span>
+                </h3>
+                <p className="mt-4 font-body text-[15.5px] leading-[1.85] text-[#DCE7E1] sm:text-[17px]">
+                  {tr.reishiDesc}
+                </p>
+
+                <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                  {tr.reishiFeatures.map((item) => (
+                    <div
+                      key={item.title}
+                      className="rounded-xl border border-[#DFB963]/16 bg-[#03130E]/65 p-3.5"
+                    >
+                      <p className="font-ui text-xs font-bold text-[#F4DC96]">{item.title}</p>
+                      <p className="mt-1 font-body text-[11px] text-[#A4BCB2]">{item.sub}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
-
-            <div className="lg:col-span-7">
-              <p className="latin-tracking font-ui text-xs font-semibold uppercase text-[#28D49E]">
-                GANODERMA LUCIDUM
-              </p>
-              <h3 className="mt-2 font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl md:text-4xl">
-                الفطر الريشي الأحمر —{' '}
-                <span className="text-gold-gradient">أساس الهوية الصحية</span>
-              </h3>
-              <p className="mt-4 font-body text-[15.5px] leading-[1.85] text-[#DCE7E1] sm:text-[17px]">
-                تتميّز DXN بكونها منظومة متكاملة لإنتاج وتصنيع الفطر الريشي الأحمر (الجانوديرما) من المزرعة إلى المستهلك، مع دمجه في منتجات استهلاكية يومية يسهل على المؤثر الحديث عنها بصدق وعفوية.
-              </p>
-
-              <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                {[
-                  { title: 'زراعة وتصنيع متكامل', sub: 'معايير جودة دولية معتمدة' },
-                  { title: 'دمج يومي ذكي', sub: 'قهوة، مشروبات، عناية، مكملات' },
-                  { title: 'قصة محتوى ثرية', sub: 'مادة تعليمية تجذب الجمهور' },
-                ].map((item) => (
-                  <div
-                    key={item.title}
-                    className="rounded-xl border border-[#DFB963]/16 bg-[#03130E]/65 p-3.5"
-                  >
-                    <p className="font-ui text-xs font-bold text-[#F4DC96]">{item.title}</p>
-                    <p className="mt-1 font-body text-[11px] text-[#A4BCB2]">{item.sub}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
           </div>
         </Reveal>
 
@@ -368,15 +252,13 @@ export function TransformationProductsSection() {
           <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl">
-                نماذج من المنتجات اليومية في متجرك
+                {tr.productsTitle}
               </h3>
-              <p className="mt-1 font-body text-sm text-[#A4BCB2]">
-                اضغط على أي منتج لاستعراض أفكار ريلز وستوري جاهزة لصناع المحتوى
-              </p>
+              <p className="mt-1 font-body text-sm text-[#A4BCB2]">{tr.productsSubtitle}</p>
             </div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1BC48E]/30 bg-[#062018] px-3.5 py-1 font-ui text-xs text-[#28D49E]">
               <Sparkles className="h-3.5 w-3.5" />
-              أفكار محتوى جاهزة
+              {tr.productsBadge}
             </span>
           </div>
 
@@ -385,12 +267,12 @@ export function TransformationProductsSection() {
             onScroll={handleProductCarouselScroll}
             className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:pb-0 lg:grid-cols-4"
           >
-            {PRODUCTS.map((product) => (
+            {products.map((product) => (
               <TiltCard
                 key={product.id}
                 onClick={() => {
                   triggerHaptic(10);
-                  setSelectedProduct(product);
+                  setSelectedProductId(product.id);
                 }}
                 className="glass-emerald group w-[82vw] max-w-[310px] shrink-0 snap-center cursor-pointer rounded-2xl transition-colors hover:border-[#DFB963]/45 sm:w-auto sm:max-w-none sm:shrink"
               >
@@ -402,7 +284,11 @@ export function TransformationProductsSection() {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
-                    <span className="absolute right-2.5 top-2.5 rounded-full bg-[#03130E]/82 px-2.5 py-1 font-ui text-[10px] font-semibold text-[#F4DC96] backdrop-blur-sm">
+                    <span
+                      className={`absolute top-2.5 rounded-full bg-[#03130E]/82 px-2.5 py-1 font-ui text-[10px] font-semibold text-[#F4DC96] backdrop-blur-sm ${
+                        isRtl ? 'right-2.5' : 'left-2.5'
+                      }`}
+                    >
                       {product.category}
                     </span>
                   </div>
@@ -416,7 +302,7 @@ export function TransformationProductsSection() {
                   </p>
 
                   <div className="mt-4 flex items-center justify-between border-t border-[#DFB963]/14 pt-3 font-ui text-xs font-semibold text-[#F4DC96]">
-                    <span>أفكار ريلز وستوري</span>
+                    <span>{tr.quickViewLabel}</span>
                     <Eye className="h-4 w-4 transition-transform group-hover:scale-110" />
                   </div>
                 </div>
@@ -424,13 +310,12 @@ export function TransformationProductsSection() {
             ))}
           </div>
 
-          {/* Mobile Carousel Pagination Indicator Dots */}
           <div className="mt-4 flex items-center justify-center gap-2 sm:hidden">
-            {PRODUCTS.map((p, idx) => (
+            {products.map((p, idx) => (
               <button
                 key={p.id}
                 type="button"
-                aria-label={`الانتقال إلى ${p.name}`}
+                aria-label={p.name}
                 onClick={() => scrollToProductSlide(idx)}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
                   activeProductSlide === idx
@@ -442,29 +327,35 @@ export function TransformationProductsSection() {
           </div>
         </Reveal>
 
-        {/* Responsive Comparison: Stacked Cards on Mobile, Table on Desktop */}
+        {/* Responsive Comparison */}
         <Reveal delay={0.06}>
           <h3 className="mb-6 font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl">
-            لماذا يختار المؤثرون <span className="text-gold-gradient">نموذج SMIP</span>؟
+            {tr.comparisonTitlePrefix}{' '}
+            <span className="text-gold-gradient">{tr.comparisonTitleHighlight}</span>
+            {tr.comparisonTitleSuffix}
           </h3>
 
           {/* Mobile Stacked Cards */}
           <div className="grid gap-4 md:hidden">
-            {COMPARISON_ROWS.map((row) => (
+            {tr.comparisonRows.map((row) => (
               <div key={row.axis} className="glass-emerald rounded-2xl p-4">
                 <p className="mb-3 font-ui text-sm font-bold text-[#F4DC96]">{row.axis}</p>
                 <div className="space-y-2.5 text-xs">
                   <div className="flex items-start gap-2 rounded-xl bg-[#03130E]/65 p-3 text-[#A4BCB2]">
                     <X className="mt-0.5 h-4 w-4 shrink-0 text-rose-400/80" />
                     <div>
-                      <span className="block font-ui font-semibold text-[#C8DBD2]">الإعلان التقليدي</span>
+                      <span className="block font-ui font-semibold text-[#C8DBD2]">
+                        {tr.colTraditionalShort}
+                      </span>
                       <p className="mt-0.5 leading-relaxed">{row.traditional}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2 rounded-xl border border-[#1BC48E]/28 bg-[#0A3024]/55 p-3 text-[#F6F2E9]">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#28D49E]" />
                     <div>
-                      <span className="block font-ui font-semibold text-[#28D49E]">برنامج DXN SMIP</span>
+                      <span className="block font-ui font-semibold text-[#28D49E]">
+                        {tr.colSmipShort}
+                      </span>
                       <p className="mt-0.5 leading-relaxed">{row.smip}</p>
                     </div>
                   </div>
@@ -475,20 +366,20 @@ export function TransformationProductsSection() {
 
           {/* Desktop Editorial Table */}
           <div className="glass-emerald hidden overflow-hidden rounded-3xl md:block">
-            <table className="w-full border-collapse text-right">
+            <table className={`w-full border-collapse ${isRtl ? 'text-right' : 'text-left'}`}>
               <thead>
                 <tr className="border-b border-[#DFB963]/20 bg-[#062018]/90 font-ui text-sm">
-                  <th className="w-1/4 px-6 py-4 font-bold text-[#F4DC96]">وجه المقارنة</th>
+                  <th className="w-1/4 px-6 py-4 font-bold text-[#F4DC96]">{tr.colAxis}</th>
                   <th className="w-[37.5%] px-6 py-4 font-semibold text-[#A4BCB2]">
-                    الإعلان التقليدي المؤقت
+                    {tr.colTraditional}
                   </th>
                   <th className="w-[37.5%] bg-[#0E7C5B]/18 px-6 py-4 font-bold text-[#28D49E]">
-                    برنامج دعم المؤثرين DXN (SMIP)
+                    {tr.colSmip}
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#DFB963]/12 font-body text-[15px]">
-                {COMPARISON_ROWS.map((row) => (
+                {tr.comparisonRows.map((row) => (
                   <tr key={row.axis} className="transition-colors hover:bg-[#0A3024]/35">
                     <td className="px-6 py-4 font-ui font-bold text-[#F6F2E9]">{row.axis}</td>
                     <td className="px-6 py-4 text-[#A4BCB2]">
@@ -511,14 +402,14 @@ export function TransformationProductsSection() {
         </Reveal>
       </div>
 
-      {/* Product Quick-View Modal with Ready Reel & Story Creator Ideas */}
+      {/* Product Quick-View Modal */}
       <AnimatePresence>
         {selectedProduct && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedProduct(null)}
+            onClick={() => setSelectedProductId(null)}
             className="fixed inset-0 z-[80] flex items-center justify-center bg-[#03130E]/85 p-4 backdrop-blur-md"
           >
             <motion.div
@@ -534,16 +425,18 @@ export function TransformationProductsSection() {
             >
               <button
                 type="button"
-                aria-label="إغلاق النافذة"
-                onClick={() => setSelectedProduct(null)}
-                className="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#DFB963]/30 bg-[#03130E]/80 text-[#F6F2E9] transition-colors hover:border-[#DFB963] cursor-pointer"
+                aria-label={tr.closeModalAria}
+                onClick={() => setSelectedProductId(null)}
+                className={`absolute top-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#DFB963]/30 bg-[#03130E]/80 text-[#F6F2E9] transition-colors hover:border-[#DFB963] cursor-pointer ${
+                  isRtl ? 'left-4' : 'right-4'
+                }`}
               >
                 <X className="h-4 w-4" />
               </button>
 
               <div className="grid gap-5 sm:grid-cols-12">
                 <div className="sm:col-span-5">
-                  <div className="overflow-hidden rounded-2xl border border-[#DFB963]/25 bg-[#03130E] aspect-square">
+                  <div className="aspect-square overflow-hidden rounded-2xl border border-[#DFB963]/25 bg-[#03130E]">
                     <img
                       src={selectedProduct.image}
                       alt={selectedProduct.name}
@@ -576,12 +469,11 @@ export function TransformationProductsSection() {
                 </div>
               </div>
 
-              {/* Creator Content Ideas */}
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-[#DFB963]/22 bg-[#03130E]/75 p-4">
                   <div className="mb-2 flex items-center gap-2 font-ui text-xs font-bold text-[#F4DC96]">
                     <Film className="h-4 w-4 text-[#DFB963]" />
-                    <span>فكرة ريل (Reel) جاهزة</span>
+                    <span>{tr.reelIdeaLabel}</span>
                   </div>
                   <p className="font-body text-xs leading-relaxed text-[#D7E5DE]">
                     {selectedProduct.reelIdea}
@@ -591,7 +483,7 @@ export function TransformationProductsSection() {
                 <div className="rounded-2xl border border-[#1BC48E]/25 bg-[#03130E]/75 p-4">
                   <div className="mb-2 flex items-center gap-2 font-ui text-xs font-bold text-[#28D49E]">
                     <Instagram className="h-4 w-4 text-[#28D49E]" />
-                    <span>فكرة ستوري (Story) جاهزة</span>
+                    <span>{tr.storyIdeaLabel}</span>
                   </div>
                   <p className="font-body text-xs leading-relaxed text-[#D7E5DE]">
                     {selectedProduct.storyIdea}

@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export function ScrollToTopRing() {
+  const { t } = useLanguage();
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
 
@@ -28,7 +30,7 @@ export function ScrollToTopRing() {
       {visible && (
         <motion.button
           type="button"
-          aria-label="العودة إلى الأعلى"
+          aria-label={t.floating.scrollTopAria}
           initial={{ opacity: 0, scale: 0.75, y: 14 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.75, y: 14 }}

@@ -9,64 +9,16 @@ import {
   MapPin,
   Sparkles,
 } from 'lucide-react';
-import { BRAND_CONFIG } from '../config';
+import { useLanguage } from '../i18n/LanguageContext';
 import { TiltCard } from './TiltCard';
 import { Reveal } from './Reveal';
 
-const WHAT_YOU_GET = [
-  {
-    icon: Gift,
-    title: 'انضمام مجاني بالكامل',
-    desc: '0$ رسوم تأسيس، و0 شراء شخصي إجباري للبدء في البرنامج وبناء حضورك التجاري.',
-  },
-  {
-    icon: Store,
-    title: 'موقعك الشخصي الجاهز',
-    desc: 'متجر إلكتروني باسمك يتيح إبراز حتى 12 منتجاً مختاراً، مع 0 مخزون و0 شحن.',
-  },
-  {
-    icon: BarChart3,
-    title: 'لوحة تحكم فورية',
-    desc: 'متابعة شفافة ومباشرة للطلبات والمبيعات والعمولات ونمو الشبكة في أي وقت.',
-  },
-  {
-    icon: Award,
-    title: 'الرحلات الدولية والرتب',
-    desc: 'فرص الترقيات القيادية والرحلات التحفيزية العالمية وصولاً إلى رتبة السفير الملكي (Royal Ambassador).',
-  },
-  {
-    icon: UserCheck,
-    title: `توجيه مباشر مع ${BRAND_CONFIG.ownerNameAr}`,
-    desc: 'إشراف عملي ومرافقة خطوة بخطوة لبناء خطة المحتوى وترتيب متجرك بأعلى احترافية.',
-  },
-];
-
-const YOUR_VALUES = [
-  {
-    title: 'الصدق والمصداقية',
-    desc: 'مشاركة تجربة حقيقية بعيداً عن المبالغة أو الوعود الوهمية.',
-  },
-  {
-    title: 'الشفافية الكاملة',
-    desc: 'توضيح طبيعة المنتجات وآلية الشراء والفرصة بوضوح أمام جمهورك.',
-  },
-  {
-    title: 'المسؤولية المهنية',
-    desc: 'تقديم محتوى راقٍ يليق بهويتك الرقمية وبقيمة علامة DXN العالمية.',
-  },
-];
-
-const AVAILABLE_MARKETS = [
-  'الإمارات',
-  'السعودية',
-  'الكويت',
-  'قطر',
-  'البحرين',
-  'عُمان',
-  'الأردن',
-];
+const BENEFIT_ICONS = [Gift, Store, BarChart3, Award, UserCheck];
 
 export function SmipProgramSection() {
+  const { t } = useLanguage();
+  const s = t.smip;
+
   return (
     <section
       id="smip-program"
@@ -78,37 +30,32 @@ export function SmipProgramSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Header */}
         <Reveal className="mb-12 max-w-3xl">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#03130E]/75 px-3.5 py-1">
             <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
               02
             </span>
             <span className="h-3 w-[1px] bg-[#DFB963]/30" />
-            <span className="font-ui text-xs font-medium text-[#C8DBD2]">
-              مبادرة دعم المؤثرين من DXN (SMIP)
-            </span>
+            <span className="font-ui text-xs font-medium text-[#C8DBD2]">{s.sectionLabel}</span>
           </div>
           <h2 className="font-display text-3xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl md:text-5xl">
-            شراكة واضحة المعالم: <span className="text-gold-gradient">ما لك وما عليك</span>
+            {s.titlePrefix} <span className="text-gold-gradient">{s.titleHighlight}</span>
           </h2>
           <p className="mt-3 font-body text-[15.5px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
-            منظومة رسمية صُمّمت خصيصاً لصناع المحتوى والمؤثرين لتمكينهم من بناء أصل تجاري حقيقي دون أعباء تشغيلية.
+            {s.lead}
           </p>
         </Reveal>
 
-        {/* Editorial Split Grid: What You Get vs Values & Markets */}
         <div className="grid gap-6 lg:grid-cols-12">
-          {/* Right Column (7 cols): ما لك */}
           <Reveal delay={0.06} className="lg:col-span-7">
             <div className="mb-4 flex items-center gap-2 font-ui text-sm font-bold text-[#28D49E]">
               <Sparkles className="h-4 w-4" />
-              <span>ما لك في المبادرة</span>
+              <span>{s.whatYouGetLabel}</span>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              {WHAT_YOU_GET.map((item, idx) => {
-                const Icon = item.icon;
-                const isWide = idx === WHAT_YOU_GET.length - 1;
+              {s.whatYouGet.map((item, idx) => {
+                const Icon = BENEFIT_ICONS[idx % BENEFIT_ICONS.length];
+                const isWide = idx === s.whatYouGet.length - 1;
                 return (
                   <TiltCard
                     key={item.title}
@@ -127,16 +74,14 @@ export function SmipProgramSection() {
             </div>
           </Reveal>
 
-          {/* Left Column (5 cols): ما عليك + الأسواق المتاحة */}
           <Reveal delay={0.14} className="flex flex-col gap-6 lg:col-span-5">
-            {/* Values Card */}
             <div className="glass-emerald-strong rounded-3xl p-6">
               <div className="mb-4 flex items-center gap-2 font-ui text-sm font-bold text-[#F4DC96]">
                 <ShieldCheck className="h-4 w-4 text-[#DFB963]" />
-                <span>ما عليك — قيم الشراكة</span>
+                <span>{s.valuesLabel}</span>
               </div>
               <div className="space-y-3.5">
-                {YOUR_VALUES.map((val, i) => (
+                {s.values.map((val, i) => (
                   <div
                     key={val.title}
                     className="flex items-start gap-3 rounded-2xl border border-[#DFB963]/14 bg-[#03130E]/65 p-3.5"
@@ -158,20 +103,19 @@ export function SmipProgramSection() {
               </div>
             </div>
 
-            {/* Available Markets Card */}
             <div className="glass-emerald rounded-3xl p-6">
               <div className="mb-4 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 font-ui text-sm font-bold text-[#F6F2E9]">
                   <Globe2 className="h-4 w-4 text-[#28D49E]" />
-                  <span>الأسواق المتاحة حالياً</span>
+                  <span>{s.marketsLabel}</span>
                 </div>
                 <span className="rounded-full border border-[#DFB963]/35 bg-[#DFB963]/12 px-3 py-0.5 font-ui text-[11px] font-bold text-[#F4DC96]">
-                  «باقي الدول قريباً»
+                  {s.comingSoonBadge}
                 </span>
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {AVAILABLE_MARKETS.map((country) => (
+                {s.markets.map((country) => (
                   <span
                     key={country}
                     className="inline-flex items-center gap-1.5 rounded-full border border-[#1BC48E]/28 bg-[#03130E]/75 px-3.5 py-1.5 font-ui text-xs font-medium text-[#E3ECE8]"
@@ -183,11 +127,9 @@ export function SmipProgramSection() {
               </div>
 
               <div className="mt-5 rounded-2xl border border-[#1BC48E]/25 bg-gradient-to-l from-[#0E7C5B]/22 to-[#03130E]/65 p-4">
-                <p className="font-ui text-xs font-bold text-[#28D49E]">
-                  مسار خاص لأصحاب الحسابات المتفاعلة
-                </p>
-                <p className="mt-1 font-body text-xs leading-relaxed text-[#D7E5DE]">
-                  حتى لو كان عدد متابعيك متوسطاً لكن تفاعلك حقيقي ومحتواك نوعي، يتم تقييم الحساب وفق جودة التفاعل والمصداقية.
+                <p className="font-ui text-xs font-bold text-[#28D49E]">{s.activeAccountsTitle}</p>
+                <p className="mt-1 font-body text-[14px] leading-[1.8] text-[#D7E5DE]">
+                  {s.activeAccountsDesc}
                 </p>
               </div>
             </div>

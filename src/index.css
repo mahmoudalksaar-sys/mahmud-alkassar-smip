@@ -19,22 +19,44 @@
 
 /* 3 Luxury Arabic Web Typography Presets */
 :root,
+html[lang="ar"][data-font-preset="tech"],
 [data-font-preset="tech"] {
   --active-font-display: "Readex Pro", "IBM Plex Sans Arabic", sans-serif;
   --active-font-ui: "IBM Plex Sans Arabic", "Readex Pro", sans-serif;
   --active-font-body: "IBM Plex Sans Arabic", sans-serif;
 }
 
+html[lang="ar"][data-font-preset="editorial"],
 [data-font-preset="editorial"] {
   --active-font-display: "Beiruti", "IBM Plex Sans Arabic", sans-serif;
   --active-font-ui: "IBM Plex Sans Arabic", sans-serif;
   --active-font-body: "IBM Plex Sans Arabic", sans-serif;
 }
 
+html[lang="ar"][data-font-preset="royal"],
 [data-font-preset="royal"] {
   --active-font-display: "Kufam", "Readex Pro", sans-serif;
   --active-font-ui: "Readex Pro", "IBM Plex Sans Arabic", sans-serif;
   --active-font-body: "IBM Plex Sans Arabic", sans-serif;
+}
+
+/* Luxury English Typography Presets */
+html[lang="en"][data-font-preset="tech"] {
+  --active-font-display: "Plus Jakarta Sans", sans-serif;
+  --active-font-ui: "Plus Jakarta Sans", sans-serif;
+  --active-font-body: "Plus Jakarta Sans", sans-serif;
+}
+
+html[lang="en"][data-font-preset="editorial"] {
+  --active-font-display: "Cormorant Garamond", Georgia, serif;
+  --active-font-ui: "Plus Jakarta Sans", sans-serif;
+  --active-font-body: "Plus Jakarta Sans", sans-serif;
+}
+
+html[lang="en"][data-font-preset="royal"] {
+  --active-font-display: "Cormorant Garamond", "Plus Jakarta Sans", serif;
+  --active-font-ui: "Plus Jakarta Sans", sans-serif;
+  --active-font-body: "Plus Jakarta Sans", sans-serif;
 }
 
 @layer base {
@@ -43,7 +65,6 @@
     font-size: 16px;
     background-color: #03130E;
     color: #F6F2E9;
-    direction: rtl;
     scroll-behavior: smooth;
     overflow-x: clip;
   }
@@ -55,14 +76,28 @@
     overflow-x: clip;
   }
 
-  /* Harmonious Arabic optical sizing for body & explanation copy */
+  /* Harmonious optical sizing for body & explanation copy */
   .font-body {
     font-size: max(0.95rem, 1em);
     line-height: 1.85;
   }
 
   /* Strict Arabic typography rule: never apply letter-spacing to Arabic text */
-  h1, h2, h3, h4, h5, h6, p, span, a, button, li, label, input, select, textarea {
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] h4,
+  html[lang="ar"] h5,
+  html[lang="ar"] h6,
+  html[lang="ar"] p,
+  html[lang="ar"] span,
+  html[lang="ar"] a,
+  html[lang="ar"] button,
+  html[lang="ar"] li,
+  html[lang="ar"] label,
+  html[lang="ar"] input,
+  html[lang="ar"] select,
+  html[lang="ar"] textarea {
     letter-spacing: 0 !important;
   }
 

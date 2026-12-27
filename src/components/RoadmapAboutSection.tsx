@@ -144,102 +144,106 @@ export function RoadmapAboutSection() {
             <DxnOfficialLogo className="h-11 w-auto sm:h-12" />
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-12">
-            <div className="space-y-4 font-body text-[15.5px] leading-[1.9] text-[#E1EAE5] sm:text-[17px] lg:col-span-7">
-              {isRtl ? (
-                <p>
-                  {rm.aboutP1BeforeDxn} <strong className="text-[#F4DC96]">DXN</strong>{' '}
-                  {rm.aboutP1Between} <strong className="text-[#F6F2E9]">1993</strong>{' '}
-                  {rm.aboutP1AfterYear}{' '}
-                  <strong className="text-[#28D49E]">{rm.aboutP1Reishi}</strong> {rm.aboutP1Rest}
-                </p>
-              ) : (
-                <p>
-                  {rm.aboutP1BeforeDxn} <strong className="text-[#F6F2E9]">1993</strong>
-                  {rm.aboutP1AfterYear}{' '}
-                  <strong className="text-[#28D49E]">{rm.aboutP1Reishi}</strong> {rm.aboutP1Rest}
-                </p>
-              )}
+          <div className="space-y-7">
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+              <div className="space-y-4 font-body text-[15.5px] leading-[1.9] text-[#E1EAE5] sm:text-[17px] lg:col-span-8">
+                {isRtl ? (
+                  <p>
+                    {rm.aboutP1BeforeDxn} <strong className="text-[#F4DC96]">DXN</strong>{' '}
+                    {rm.aboutP1Between} <strong className="text-[#F6F2E9]">1993</strong>{' '}
+                    {rm.aboutP1AfterYear}{' '}
+                    <strong className="text-[#28D49E]">{rm.aboutP1Reishi}</strong> {rm.aboutP1Rest}
+                  </p>
+                ) : (
+                  <p>
+                    {rm.aboutP1BeforeDxn} <strong className="text-[#F6F2E9]">1993</strong>
+                    {rm.aboutP1AfterYear}{' '}
+                    <strong className="text-[#28D49E]">{rm.aboutP1Reishi}</strong> {rm.aboutP1Rest}
+                  </p>
+                )}
 
-              <p>
-                {rm.aboutP2BeforePhil}{' '}
-                <strong className="text-[#F4DC96]">{rm.aboutP2Phil}</strong> {rm.aboutP2Between}{' '}
-                <strong className="text-[#F6F2E9]">{rm.aboutP2Program}</strong> {rm.aboutP2Rest}
-              </p>
+                <p>
+                  {rm.aboutP2BeforePhil}{' '}
+                  <strong className="text-[#F4DC96]">{rm.aboutP2Phil}</strong> {rm.aboutP2Between}{' '}
+                  <strong className="text-[#F6F2E9]">{rm.aboutP2Program}</strong> {rm.aboutP2Rest}
+                </p>
 
-              <div className="flex flex-wrap gap-2.5 pt-2">
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <a
+                    href={BRAND_CONFIG.certificatesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#DFB963]/40 bg-[#DFB963]/14 px-4 py-2.5 font-ui text-xs font-bold text-[#F4DC96] transition-colors hover:bg-[#DFB963]/24"
+                  >
+                    <ShieldCheck className="h-4 w-4" />
+                    <span>{rm.certificatesBtn}</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={BRAND_CONFIG.awardsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#1BC48E]/38 bg-[#0E7C5B]/20 px-4 py-2.5 font-ui text-xs font-bold text-[#F6F2E9] transition-colors hover:bg-[#0E7C5B]/35"
+                  >
+                    <Award className="h-4 w-4 text-[#28D49E]" />
+                    <span>{rm.awardsBtn}</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              {/* ISO Certificates Column */}
+              <div className="grid gap-2.5 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1">
                 {rm.isoCerts.map((cert) => (
                   <div
                     key={cert.code}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#1BC48E]/28 bg-[#03130E]/75 px-3.5 py-2"
+                    className="flex items-center gap-3 rounded-2xl border border-[#1BC48E]/28 bg-[#03130E]/75 px-4 py-3"
                   >
-                    <ShieldCheck className="h-4 w-4 text-[#28D49E]" />
+                    <ShieldCheck className="h-5 w-5 shrink-0 text-[#28D49E]" />
                     <div className={isRtl ? 'text-right' : 'text-left'}>
                       <span className="block font-ui text-xs font-bold text-[#F6F2E9]" dir="ltr">
                         {cert.code}
                       </span>
-                      <span className="block font-body text-[10px] text-[#A4BCB2]">
+                      <span className="block font-body text-[11px] text-[#A4BCB2]">
                         {cert.label}
                       </span>
                     </div>
                   </div>
                 ))}
               </div>
-
-              <div className="flex flex-wrap gap-3 pt-3">
-                <a
-                  href={BRAND_CONFIG.certificatesUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#DFB963]/40 bg-[#DFB963]/14 px-4 py-2.5 font-ui text-xs font-bold text-[#F4DC96] transition-colors hover:bg-[#DFB963]/24"
-                >
-                  <ShieldCheck className="h-4 w-4" />
-                  <span>{rm.certificatesBtn}</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href={BRAND_CONFIG.awardsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#1BC48E]/38 bg-[#0E7C5B]/20 px-4 py-2.5 font-ui text-xs font-bold text-[#F6F2E9] transition-colors hover:bg-[#0E7C5B]/35"
-                >
-                  <Award className="h-4 w-4 text-[#28D49E]" />
-                  <span>{rm.awardsBtn}</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3.5 lg:col-span-5">
-              <div className="rounded-2xl border border-[#DFB963]/20 bg-[#03130E]/75 p-5 text-center">
-                <p className="font-ui text-3xl font-extrabold text-gold-gradient sm:text-4xl">
+            {/* Unified Compact Horizontal Stat Strip (Avoids Visual Box Duplication with Store Showcase) */}
+            <div className="grid grid-cols-2 divide-y divide-[#DFB963]/14 overflow-hidden rounded-2xl border border-[#DFB963]/22 bg-[#03130E]/78 sm:grid-cols-4 sm:divide-x sm:divide-y-0 sm:rtl:divide-x-reverse">
+              <div className="px-4 py-4 text-center">
+                <p className="font-ui text-2xl font-extrabold text-gold-gradient sm:text-3xl">
                   <AnimatedCounter value={180} prefix="+" />
                 </p>
-                <p className="mt-1.5 font-ui text-xs font-semibold text-[#F6F2E9]">
+                <p className="mt-1 font-ui text-[11px] font-semibold text-[#C8DBD2]">
                   {rm.counters.countriesLabel}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#DFB963]/20 bg-[#03130E]/75 p-5 text-center">
-                <p className="font-ui text-3xl font-extrabold text-[#28D49E] sm:text-4xl">
+              <div className="px-4 py-4 text-center">
+                <p className="font-ui text-2xl font-extrabold text-[#28D49E] sm:text-3xl">
                   <AnimatedCounter value={23} prefix="+" suffix="M" />
                 </p>
-                <p className="mt-1.5 font-ui text-xs font-semibold text-[#F6F2E9]">
+                <p className="mt-1 font-ui text-[11px] font-semibold text-[#C8DBD2]">
                   {rm.counters.membersLabel}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#DFB963]/20 bg-[#03130E]/75 p-5 text-center">
-                <p className="font-ui text-3xl font-extrabold text-[#F6F2E9] sm:text-4xl">
+              <div className="px-4 py-4 text-center">
+                <p className="font-ui text-2xl font-extrabold text-[#F6F2E9] sm:text-3xl">
                   <AnimatedCounter value={743} />
                 </p>
-                <p className="mt-1.5 font-ui text-xs font-semibold text-[#C8DBD2]">
+                <p className="mt-1 font-ui text-[11px] font-semibold text-[#C8DBD2]">
                   {rm.counters.globalSkusLabel}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#DFB963]/20 bg-[#03130E]/75 p-5 text-center">
-                <p className="font-ui text-3xl font-extrabold text-gold-gradient sm:text-4xl">
+              <div className="px-4 py-4 text-center">
+                <p className="font-ui text-2xl font-extrabold text-gold-gradient sm:text-3xl">
                   <AnimatedCounter value={192} />
                 </p>
-                <p className="mt-1.5 font-ui text-xs font-semibold text-[#C8DBD2]">
+                <p className="mt-1 font-ui text-[11px] font-semibold text-[#C8DBD2]">
                   {rm.counters.healthSkusLabel}
                 </p>
               </div>

@@ -216,6 +216,8 @@ export interface SiteTranslations {
     shareText: string;
     previewTitle: string;
     previewBadge: string;
+    previewToggleShow: string;
+    previewToggleHide: string;
     previewReadyPrefix: string;
     formBadge: string;
     formTitle: string;
@@ -387,8 +389,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           desc: 'صوت، تصوير منتجات، إنفوجرافيك، أو شرح معرفي قيّم دون اشتراط الظهور الشخصي.',
         },
         {
-          title: 'حسابات صاعدة بتفاعل حقيقي',
-          desc: 'التركيز على جودة الثقة والتفاعل الفعلي مع الجمهور، وليس فقط الأرقام الضخمة.',
+          title: 'صنّاع ريلز ومحتوى قصير',
+          desc: 'مقاطع قصيرة إبداعية على إنستغرام وتيك توك ويوتيوب شورتس بأسلوب جذاب.',
         },
         {
           title: 'ريادة أعمال وتطوير ذاتي',
@@ -515,11 +517,6 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           axis: 'طبيعة العائد المالي',
           traditional: 'أجر مقطوع لمرة واحدة ينتهي بانتهاء الحملة الإعلانية',
           smip: 'ربح بالتجزئة + عمولات متراكمة مع كل إعادة طلب وتوسّع',
-        },
-        {
-          axis: 'التكلفة والمخزون',
-          traditional: 'يتطلب وقتاً متكرراً للتفاوض والعقود مع كل معلن جديد',
-          smip: '0$ رسوم تأسيس، 0 مخزون، 0 شحن، ومتجر شخصي جاهز باسمك',
         },
         {
           axis: 'علاقتك بجمهورك',
@@ -678,9 +675,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           tag: 'التأسيس والانطلاقة',
           title: 'تجهيز المتجر والهوية',
           points: [
-            'اللقاء التعريفي ومراجعة الحساب وتفعيل عضويتك ومتجرك المجاني.',
-            'اختيار حتى 12 منتجاً يومياً تلائم محتواك وطبيعة جمهورك.',
-            'إعداد خطة الإطلاق الأولى بإشراف وتوجيه مباشر من محمود الكسار.',
+            'تفعيل متجرك المجاني وترتيب واجهتك بالمنتجات الأنسب لهويتك.',
+            'بناء خطة إطلاق أولية بإشراف وتوجيه مباشر من محمود الكسار.',
           ],
         },
         {
@@ -688,9 +684,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           tag: 'الدمج والمحتوى',
           title: 'حضور عفوي ومتابعة فورية',
           points: [
-            'دمج المنتجات بسلاسة في الريلز والستوريات اليومية دون أسلوب إعلاني جامد.',
-            'متابعة الزيارات والمبيعات والعمولات لحظياً عبر لوحة التحكم.',
-            'تحسين الرسائل والأفكار بناءً على تفاعل جمهورك الفعلي.',
+            'دمج المنتجات بسلاسة في الريلز والستوريات اليومية دون تصنّع إعلاني.',
+            'قراءة تفاعل جمهورك ومبيعاتك لحظياً لتحسين الأفكار والرسائل.',
           ],
         },
         {
@@ -698,9 +693,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           tag: 'التوسع والاستدامة',
           title: 'بناء الأصل التراكمي',
           points: [
-            'الاستفادة من إعادة الطلب المتكررة للمنتجات الاستهلاكية اليومية.',
-            'توسيع شبكة العمل والتأهل للرتب القيادية والرحلات الدولية المعتمدة.',
-            'تحويل نشاطك إلى مسار تجاري مستقر يتجاوز دخل الإعلانات المتقطعة.',
+            'تراكم العائد من إعادة الطلب الطبيعية للمنتجات الاستهلاكية اليومية.',
+            'توسيع شبكتك والترقّي نحو الرتب القيادية والرحلات الدولية المعتمدة.',
           ],
         },
       ],
@@ -809,6 +803,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       shareText: 'حوّل تأثيرك الرقمي إلى أصل تجاري عالمي مستدام بصفر تكلفة تأسيس مع محمود الكسار.',
       previewTitle: 'معاينة حيّة لرسالة الواتساب',
       previewBadge: 'تتحدّث تلقائياً',
+      previewToggleShow: 'معاينة رسالة الواتساب قبل الإرسال',
+      previewToggleHide: 'إخفاء معاينة الرسالة',
       previewReadyPrefix: 'جاهزة للإرسال إلى محمود الكسار',
       formBadge: 'حجز لقاء تعريفي عبر Google Meet',
       formTitle: 'احجز موعد لقائك التعريفي الكامل',
@@ -1001,8 +997,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           desc: 'Voiceovers, product aesthetics, infographics, or value-driven explainers without needing to appear on camera.',
         },
         {
-          title: 'Rising High-Engagement Accounts',
-          desc: 'Evaluated on real audience trust and interaction quality — not just vanity follower counts.',
+          title: 'Short-Form & Reels Creators',
+          desc: 'Creative Reels, TikToks, and Shorts crafted with engaging storytelling.',
         },
         {
           title: 'Entrepreneurship & Growth',
@@ -1129,11 +1125,6 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           axis: 'Revenue Nature',
           traditional: 'One-time flat fee that stops the moment the campaign ends',
           smip: 'Direct retail margin + recurring commissions from reorders & growth',
-        },
-        {
-          axis: 'Cost & Logistics',
-          traditional: 'Constant back-and-forth negotiations and short-term contracts',
-          smip: '$0 setup fee, 0 inventory, 0 shipping — ready storefront in your name',
         },
         {
           axis: 'Audience Trust',
@@ -1292,9 +1283,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           tag: 'Setup & Launch',
           title: 'Storefront & Positioning',
           points: [
-            'Complete your Google Meet briefing, account review, and free storefront activation.',
-            'Curate up to 12 daily-use products aligned with your niche and audience.',
-            'Build your launch content blueprint with direct guidance from Mahmud Alkassar.',
+            'Activate your free storefront and curate products aligned with your niche.',
+            'Craft your launch content blueprint with direct guidance from Mahmud Alkassar.',
           ],
         },
         {
@@ -1302,9 +1292,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           tag: 'Integration & Momentum',
           title: 'Natural Content & Live Tracking',
           points: [
-            'Weave products seamlessly into Reels and daily Stories with zero hard-selling.',
-            'Track storefront traffic, orders, and commissions in real time on your dashboard.',
-            'Refine hooks and angles based on actual follower feedback and questions.',
+            'Weave daily products seamlessly into Reels and Stories with zero hard-selling.',
+            'Review live performance metrics and refine angles around audience interest.',
           ],
         },
         {
@@ -1312,9 +1301,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           tag: 'Scale & Sustainability',
           title: 'Compounding Asset Growth',
           points: [
-            'Benefit from recurring reorders of everyday consumable essentials.',
-            'Grow your network and progress toward leadership ranks and global incentive trips.',
-            'Establish a durable revenue channel that outperforms unpredictable sponsorship cycles.',
+            'Build recurring revenue from organic reorders of daily wellness essentials.',
+            'Expand your network and qualify toward leadership ranks and global incentive trips.',
           ],
         },
       ],
@@ -1423,6 +1411,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       shareText: 'Turn your digital influence into a sustainable global business asset with $0 setup cost alongside Mahmud Alkassar.',
       previewTitle: 'Live WhatsApp Message Preview',
       previewBadge: 'Updates Live',
+      previewToggleShow: 'Preview WhatsApp Message Before Sending',
+      previewToggleHide: 'Hide Message Preview',
       previewReadyPrefix: 'Ready to send to Mahmud Alkassar',
       formBadge: 'Google Meet Briefing Booking',
       formTitle: 'Book Your Comprehensive Briefing',

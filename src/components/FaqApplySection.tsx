@@ -34,6 +34,7 @@ export function FaqApplySection() {
   const [followersIdx, setFollowersIdx] = useState(1);
   const [meetDayIdx, setMeetDayIdx] = useState(0);
   const [meetTimeIdx, setMeetTimeIdx] = useState(2);
+  const [showPreview, setShowPreview] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -186,10 +187,10 @@ export function FaqApplySection() {
         />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-          {/* 3-Step Official Admission & Google Meet Flow */}
-          <Reveal className="mb-10">
-            <div className="mb-6 text-center">
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#1BC48E]/35 bg-[#062018]/85 px-4 py-1.5">
+          {/* Compact Horizontal 3-Step Official Admission & Google Meet Rail */}
+          <Reveal className="mb-8">
+            <div className="mb-5 text-center">
+              <div className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#1BC48E]/35 bg-[#062018]/85 px-4 py-1">
                 <Video className="h-3.5 w-3.5 text-[#28D49E]" />
                 <span className="font-ui text-xs font-bold text-[#F4DC96]">
                   {f.admissionBadge}
@@ -201,38 +202,39 @@ export function FaqApplySection() {
               </h2>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="glass-emerald grid divide-y divide-[#DFB963]/14 overflow-hidden rounded-2xl md:grid-cols-3 md:divide-x md:divide-y-0 md:rtl:divide-x-reverse">
               {f.admissionSteps.map((step, idx) => {
                 const Icon = ADMISSION_ICONS[idx % ADMISSION_ICONS.length];
                 return (
-                  <div
-                    key={step.num}
-                    className="glass-emerald relative rounded-2xl p-5 transition-colors hover:border-[#DFB963]/38"
-                  >
-                    <div className="mb-3 flex items-center justify-between">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#1BC48E]/30 bg-[#0A3024]/80 text-[#28D49E]">
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <span
-                        className="rounded-full border border-[#DFB963]/30 bg-[#03130E]/80 px-2.5 py-0.5 font-ui text-xs font-bold text-[#F4DC96]"
-                        dir="ltr"
-                      >
-                        {step.num}
-                      </span>
+                  <div key={step.num} className="flex items-start gap-3.5 p-4 sm:p-5">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#1BC48E]/30 bg-[#0A3024]/80 text-[#28D49E]">
+                      <Icon className="h-4 w-4" />
                     </div>
-                    <h3 className="font-ui text-base font-bold text-[#F6F2E9]">{step.title}</h3>
-                    <p className="mt-1.5 font-body text-[14.5px] leading-[1.8] text-[#D7E5DE] sm:text-[15.5px]">
-                      {step.desc}
-                    </p>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className="font-ui text-[11px] font-bold text-[#DFB963]"
+                          dir="ltr"
+                        >
+                          {step.num}
+                        </span>
+                        <h3 className="font-ui text-sm font-bold text-[#F6F2E9] sm:text-[15px]">
+                          {step.title}
+                        </h3>
+                      </div>
+                      <p className="mt-1 font-body text-[13.5px] leading-[1.7] text-[#C8DBD2]">
+                        {step.desc}
+                      </p>
+                    </div>
                   </div>
                 );
               })}
             </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="grid gap-8 lg:grid-cols-12">
-            {/* Owner Bio & Live WhatsApp Preview */}
-            <div className="flex flex-col justify-between gap-6 lg:col-span-5">
+          <Reveal delay={0.08} className="grid gap-7 lg:grid-cols-12 lg:items-start">
+            {/* Owner Bio Card — appears BELOW form on mobile so booking is immediate! */}
+            <div className="order-2 flex flex-col gap-5 lg:order-1 lg:col-span-5">
               <div className="glass-emerald-strong rounded-3xl p-6 sm:p-7">
                 <div className="mb-5 flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/32 bg-[#03130E]/80 px-3 py-1 font-ui text-[11px] font-bold text-[#F4DC96]">
@@ -293,37 +295,10 @@ export function FaqApplySection() {
                   </button>
                 </div>
               </div>
-
-              {/* Live WhatsApp Message Preview Card */}
-              <div className="glass-emerald rounded-3xl p-5">
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 font-ui text-xs font-bold text-[#28D49E]">
-                    <MessageCircle className="h-4 w-4" />
-                    <span>{f.previewTitle}</span>
-                  </div>
-                  <span className="rounded-full bg-[#1BC48E]/15 px-2.5 py-0.5 font-ui text-[10px] font-semibold text-[#F4DC96]">
-                    {f.previewBadge}
-                  </span>
-                </div>
-
-                <div
-                  className={`rounded-2xl border border-[#1BC48E]/28 bg-gradient-to-bl from-[#0B3B2B]/90 to-[#06241A]/95 p-4 shadow-inner ${
-                    isRtl ? 'rounded-tr-sm' : 'rounded-tl-sm'
-                  }`}
-                >
-                  <pre className="whitespace-pre-wrap font-body text-[12px] leading-relaxed text-[#E7F0EC]">
-                    {formattedPreviewMessage}
-                  </pre>
-                  <div className="mt-2.5 flex items-center justify-end gap-1 font-ui text-[10px] text-[#28D49E]/85">
-                    <span>{f.previewReadyPrefix}</span>
-                    <Check className="h-3 w-3" />
-                  </div>
-                </div>
-              </div>
             </div>
 
-            {/* Smart Google Meet Application Form */}
-            <div className="luxury-border-glow lg:col-span-7">
+            {/* Smart Google Meet Application Form — FIRST on mobile for faster conversion */}
+            <div className="luxury-border-glow order-1 lg:order-2 lg:col-span-7">
               <div className="luxury-border-inner glass-emerald-strong p-6 sm:p-8">
                 <div className="mb-6">
                   <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[#1BC48E]/30 bg-[#03130E]/75 px-3 py-1 font-ui text-[11px] font-semibold text-[#28D49E]">
@@ -516,7 +491,57 @@ export function FaqApplySection() {
                     </div>
                   </div>
 
-                  <div className="pt-2">
+                  {/* Collapsible Live WhatsApp Message Preview */}
+                  <div className="rounded-2xl border border-[#1BC48E]/22 bg-[#03130E]/60 overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        triggerHaptic(8);
+                        setShowPreview((v) => !v);
+                      }}
+                      aria-expanded={showPreview}
+                      className="flex w-full items-center justify-between gap-2 px-4 py-3 font-ui text-xs font-semibold text-[#28D49E] transition-colors hover:bg-[#0A3024]/45 cursor-pointer"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <MessageCircle className="h-4 w-4" />
+                        <span>{showPreview ? f.previewToggleHide : f.previewToggleShow}</span>
+                      </span>
+                      <ChevronDown
+                        className={`h-4 w-4 text-[#DFB963] transition-transform duration-200 ${
+                          showPreview ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {showPreview && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.22 }}
+                        >
+                          <div className="border-t border-[#1BC48E]/16 p-4">
+                            <div
+                              className={`rounded-2xl border border-[#1BC48E]/28 bg-gradient-to-bl from-[#0B3B2B]/90 to-[#06241A]/95 p-4 shadow-inner ${
+                                isRtl ? 'rounded-tr-sm' : 'rounded-tl-sm'
+                              }`}
+                            >
+                              <pre className="whitespace-pre-wrap font-body text-[12px] leading-relaxed text-[#E7F0EC]">
+                                {formattedPreviewMessage}
+                              </pre>
+                              <div className="mt-2.5 flex items-center justify-end gap-1 font-ui text-[10px] text-[#28D49E]/85">
+                                <span>{f.previewReadyPrefix}</span>
+                                <Check className="h-3 w-3" />
+                              </div>
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+
+                  <div className="pt-1">
                     <MagneticButton
                       type="submit"
                       className="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-4 font-ui text-sm font-extrabold text-[#03130E] shadow-[0_14px_34px_rgba(223,185,99,0.3)] transition-all hover:brightness-105 cursor-pointer sm:text-base"

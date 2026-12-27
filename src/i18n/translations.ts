@@ -209,16 +209,25 @@ export interface SiteTranslations {
     ownerRole: string;
     ownerBio: string;
     directMessageBtn: string;
+    directEmailBtn: string;
     directMessageText: string;
+    directEmailSubject: string;
     shareBtn: string;
     copiedBtn: string;
     shareTitle: string;
     shareText: string;
+    contactChannelLabel: string;
+    channelPhoneLabel: string;
+    channelPhoneSub: string;
+    channelEmailLabel: string;
+    channelEmailSub: string;
     previewTitle: string;
     previewBadge: string;
     previewToggleShow: string;
+    previewToggleShowEmail: string;
     previewToggleHide: string;
     previewReadyPrefix: string;
+    previewReadyEmailPrefix: string;
     formBadge: string;
     formTitle: string;
     formSubtitle: string;
@@ -237,7 +246,10 @@ export interface SiteTranslations {
     meetTimeLabel: string;
     meetTimes: string[];
     submitBtn: string;
+    submitEmailBtn: string;
+    emailSubjectBooking: string;
     submittedNotice: string;
+    submittedEmailNotice: string;
     whatsappGreetingPrefix: string;
     whatsappBodyIntro: string;
     whatsappFieldName: string;
@@ -795,17 +807,26 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       ownerRole: 'ريادة الأعمال وتوجيه المؤثرين • DXN SMIP',
       ownerBio:
         'أرافقك شخصياً منذ لحظة تقديم الطلب وحتى إطلاق متجرك الإلكتروني واختيار منتجاتك وتصميم خطة المحتوى الأنسب لهويتك وجمهورك.',
-      directMessageBtn: 'مراسلة مباشرة',
+      directMessageBtn: 'واتساب / هاتف',
+      directEmailBtn: 'البريد الإلكتروني',
       directMessageText: 'السلام عليكم أستاذ محمود الكسار، أود الاستفسار عن برنامج دعم المؤثرين DXN (SMIP).',
+      directEmailSubject: 'استفسار حول برنامج دعم المؤثرين من DXN (SMIP)',
       shareBtn: 'مشاركة الصفحة',
       copiedBtn: 'تم نسخ الرابط',
       shareTitle: 'محمود الكسار | برنامج دعم المؤثرين من DXN (SMIP)',
       shareText: 'حوّل تأثيرك الرقمي إلى أصل تجاري عالمي مستدام بصفر تكلفة تأسيس مع محمود الكسار.',
+      contactChannelLabel: 'اختر وسيلة التواصل المفضّلة *',
+      channelPhoneLabel: 'واتساب / رقم الهاتف',
+      channelPhoneSub: '+90 535 016 7355',
+      channelEmailLabel: 'البريد الإلكتروني',
+      channelEmailSub: 'mk@mkdxn1.com',
       previewTitle: 'معاينة حيّة لرسالة الواتساب',
       previewBadge: 'تتحدّث تلقائياً',
       previewToggleShow: 'معاينة رسالة الواتساب قبل الإرسال',
+      previewToggleShowEmail: 'معاينة رسالة البريد الإلكتروني قبل الإرسال',
       previewToggleHide: 'إخفاء معاينة الرسالة',
-      previewReadyPrefix: 'جاهزة للإرسال إلى محمود الكسار',
+      previewReadyPrefix: 'جاهزة للإرسال عبر واتساب إلى محمود الكسار',
+      previewReadyEmailPrefix: 'جاهزة للإرسال إلى mk@mkdxn1.com',
       formBadge: 'دعوة لقاء خاص — Google Meet',
       formTitle: 'احجز موعد لقائك التعريفي الكامل',
       formSubtitle:
@@ -843,8 +864,12 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       meetTimeLabel: 'الفترة الزمنية المناسبة',
       meetTimes: ['صباحاً (10ص - 1ظ)', 'عصراً (2م - 6م)', 'مساءً (7م - 10م)'],
       submitBtn: 'تأكيد حجز موعد Google Meet عبر واتساب',
+      submitEmailBtn: 'تأكيد حجز موعد Google Meet عبر البريد الإلكتروني',
+      emailSubjectBooking: 'طلب حجز لقاء تعريفي Google Meet — برنامج المؤثرين DXN (SMIP)',
       submittedNotice:
-        'تم تجهيز رسالتك وفتح واتساب بنجاح! في حال لم تفتح النافذة تلقائياً، يمكنك استخدام زر «مراسلة مباشرة».',
+        'تم تجهيز رسالتك وفتح واتساب بنجاح! في حال لم تفتح النافذة تلقائياً، يمكنك استخدام زر «واتساب / هاتف».',
+      submittedEmailNotice:
+        'تم تجهيز رسالة البريد الإلكتروني وفتح تطبيق البريد نحو mk@mkdxn1.com بنجاح!',
       whatsappGreetingPrefix: 'السلام عليكم أستاذ محمود الكسار،',
       whatsappBodyIntro:
         'أرغب بحجز موعد عبر Google Meet للقاء تعريفي كامل وشرح تفصيلي لبرنامج دعم المؤثرين من DXN (SMIP)، تمهيداً لرفع الطلب إلى الإدارة العليا لمراجعة الحساب:',
@@ -1403,17 +1428,26 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       ownerRole: 'Entrepreneurship & Creator Mentorship • DXN SMIP',
       ownerBio:
         'I guide you personally from your initial Google Meet briefing through account submission, store setup, product curation, and launching your creator strategy.',
-      directMessageBtn: 'Direct Message',
+      directMessageBtn: 'WhatsApp / Phone',
+      directEmailBtn: 'Email Us',
       directMessageText: 'Hello Mahmud Alkassar, I would like to inquire about the DXN Social Media Influencer Program (SMIP).',
+      directEmailSubject: 'Inquiry: DXN Social Media Influencer Program (SMIP)',
       shareBtn: 'Share Page',
       copiedBtn: 'Link Copied',
       shareTitle: 'Mahmud Alkassar | DXN Social Media Influencer Program (SMIP)',
       shareText: 'Turn your digital influence into a sustainable global business asset with $0 setup cost alongside Mahmud Alkassar.',
+      contactChannelLabel: 'Preferred Contact Method *',
+      channelPhoneLabel: 'WhatsApp / Phone',
+      channelPhoneSub: '+90 535 016 7355',
+      channelEmailLabel: 'Email',
+      channelEmailSub: 'mk@mkdxn1.com',
       previewTitle: 'Live WhatsApp Message Preview',
       previewBadge: 'Updates Live',
       previewToggleShow: 'Preview WhatsApp Message Before Sending',
+      previewToggleShowEmail: 'Preview Email Message Before Sending',
       previewToggleHide: 'Hide Message Preview',
-      previewReadyPrefix: 'Ready to send to Mahmud Alkassar',
+      previewReadyPrefix: 'Ready to send via WhatsApp to Mahmud Alkassar',
+      previewReadyEmailPrefix: 'Ready to send to mk@mkdxn1.com',
       formBadge: 'Private VIP Invitation — Google Meet',
       formTitle: 'Book Your Comprehensive Briefing',
       formSubtitle:
@@ -1451,8 +1485,12 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       meetTimeLabel: 'Preferred Time Slot',
       meetTimes: ['Morning (10AM - 1PM)', 'Afternoon (2PM - 6PM)', 'Evening (7PM - 10PM)'],
       submitBtn: 'Confirm Google Meet Booking via WhatsApp',
+      submitEmailBtn: 'Confirm Google Meet Booking via Email',
+      emailSubjectBooking: 'Google Meet Briefing Request — DXN SMIP Influencer Program',
       submittedNotice:
-        'Your message is ready and WhatsApp has opened! If the window did not open automatically, click "Direct Message".',
+        'Your message is ready and WhatsApp has opened! If the window did not open automatically, click "WhatsApp / Phone".',
+      submittedEmailNotice:
+        'Your email has been formatted and your mail app opened to mk@mkdxn1.com!',
       whatsappGreetingPrefix: 'Hello Mahmud Alkassar,',
       whatsappBodyIntro:
         'I would like to book a Google Meet session for a complete briefing on the DXN Social Media Influencer Program (SMIP), ahead of submitting my account for senior management review:',

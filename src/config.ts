@@ -6,6 +6,7 @@ export const BRAND_CONFIG = {
   // رقم واتساب محمود الكسار (مع رمز الدولة بدون 00 أو + لرابط wa.me)
   whatsappNumber: '905350167355',
   whatsappDisplay: '+90 535 016 7355',
+  email: 'mk@mkdxn1.com',
   logoPath: '/logo.jpg',
   certificatesUrl:
     'https://drive.google.com/file/d/1IJ8L-B526pQCqtFPyKXLpLbl_JultfAU/view?usp=drivesdk',
@@ -15,4 +16,8 @@ export const BRAND_CONFIG = {
 export function buildWhatsAppUrl(message: string): string {
   const cleanNumber = BRAND_CONFIG.whatsappNumber.replace(/[^\d]/g, '').replace(/^00/, '');
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildMailtoUrl(subject: string, body: string): string {
+  return `mailto:${BRAND_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

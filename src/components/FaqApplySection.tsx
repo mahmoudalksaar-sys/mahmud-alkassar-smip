@@ -4,6 +4,8 @@ import {
   ChevronDown,
   Send,
   MessageCircle,
+  Mail,
+  Phone,
   CheckCircle2,
   Share2,
   Check,
@@ -13,7 +15,7 @@ import {
   BadgeCheck,
   CalendarClock,
 } from 'lucide-react';
-import { BRAND_CONFIG, buildWhatsAppUrl } from '../config';
+import { BRAND_CONFIG, buildWhatsAppUrl, buildMailtoUrl } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
 import { DxnOfficialLogo } from './DxnOfficialLogo';
 import { MagneticButton } from './MagneticButton';
@@ -34,8 +36,9 @@ export function FaqApplySection() {
   const [followersIdx, setFollowersIdx] = useState(1);
   const [meetDayIdx, setMeetDayIdx] = useState(0);
   const [meetTimeIdx, setMeetTimeIdx] = useState(2);
+  const [contactChannel, setContactChannel] = useState<'whatsapp' | 'email'>('whatsapp');
   const [showPreview, setShowPreview] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedChannel, setSubmittedChannel] = useState<'whatsapp' | 'email' | null>(null);
   const [copied, setCopied] = useState(false);
 
   const selectedCountry = f.countries[countryIdx] ?? f.countries[0];
@@ -86,8 +89,12 @@ export function FaqApplySection() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     triggerHaptic([12, 30, 12]);
-    setSubmitted(true);
-    window.open(buildWhatsAppUrl(formattedPreviewMessage), '_blank', 'noopener,noreferrer');
+    setSubmittedChannel(contactChannel);
+    if (contactChannel === 'email') {
+      window.location.href = buildMailtoUrl(f.emailSubjectBooking, formattedPreviewMessage);
+    } else {
+      window.open(buildWhatsAppUrl(formattedPreviewMessage), '_blank', 'noopener,noreferrer');
+    }
   };
 
   return (
@@ -282,30 +289,51 @@ export function FaqApplySection() {
                     {f.ownerBio}
                   </p>
 
-                  <div className="mt-6 flex flex-wrap gap-3">
+                  {/* Dual Direct Contact Options: WhatsApp/Phone + Email + Share */}
+                  <div className="mt-6 grid grid-cols-2 gap-2.5">
                     <a
                       href={buildWhatsAppUrl(f.directMessageText)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#1BC48E]/40 bg-[#0E7C5B]/25 px-4 py-2.5 font-ui text-xs font-bold text-[#F6F2E9] transition-colors hover:bg-[#0E7C5B]/45"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#1BC48E]/40 bg-[#0E7C5B]/25 px-3.5 py-2.5 font-ui text-xs font-bold text-[#F6F2E9] transition-colors hover:bg-[#0E7C5B]/45"
                     >
-                      <MessageCircle className="h-4 w-4 text-[#28D49E]" />
+                      <Phone className="h-4 w-4 text-[#28D49E]" />
                       <span>{f.directMessageBtn}</span>
+                    </a>
+
+                    <a
+                      href={buildMailtoUrl(f.directEmailSubject, f.directMessageText)}
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFB963]/38 bg-[#DFB963]/14 px-3.5 py-2.5 font-ui text-xs font-bold text-[#F4DC96] transition-colors hover:bg-[#DFB963]/25"
+                    >
+                      <Mail className="h-4 w-4 text-[#DFB963]" />
+                      <span>{f.directEmailBtn}</span>
+                    </a>
+                  </div>
+
+                  {/* Direct Contact Info Bar + Share */}
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DFB963]/16 bg-[#03130E]/65 px-3.5 py-2.5 text-[11px] font-ui text-[#C8DBD2]">
+                    <a
+                      href={`mailto:${BRAND_CONFIG.email}`}
+                      dir="ltr"
+                      className="inline-flex items-center gap-1.5 text-[#F4DC96] transition-colors hover:text-[#F6F2E9]"
+                    >
+                      <Mail className="h-3.5 w-3.5 text-[#DFB963]" />
+                      <span>{BRAND_CONFIG.email}</span>
                     </a>
 
                     <button
                       type="button"
                       onClick={handleShare}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFB963]/35 bg-[#03130E]/75 px-4 py-2.5 font-ui text-xs font-bold text-[#F4DC96] transition-colors hover:bg-[#DFB963]/16 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 font-semibold text-[#28D49E] transition-colors hover:text-[#F6F2E9] cursor-pointer"
                     >
                       {copied ? (
                         <>
-                          <Check className="h-4 w-4 text-[#28D49E]" />
+                          <Check className="h-3.5 w-3.5" />
                           <span>{f.copiedBtn}</span>
                         </>
                       ) : (
                         <>
-                          <Share2 className="h-4 w-4" />
+                          <Share2 className="h-3.5 w-3.5" />
                           <span>{f.shareBtn}</span>
                         </>
                       )}
@@ -509,8 +537,76 @@ export function FaqApplySection() {
                     </div>
                   </div>
 
-                  {/* Collapsible Live WhatsApp Message Preview */}
-                  <div className="rounded-2xl border border-[#1BC48E]/22 bg-[#03130E]/60 overflow-hidden">
+                  {/* Preferred Contact Channel Selector: WhatsApp/Phone vs Email */}
+                  <div>
+                    <span className="mb-2 block font-ui text-xs font-semibold text-[#C8DBD2]">
+                      {f.contactChannelLabel}
+                    </span>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          triggerHaptic(8);
+                          setContactChannel('whatsapp');
+                        }}
+                        className={`flex items-center gap-3 rounded-2xl border p-3 transition-all cursor-pointer ${
+                          isRtl ? 'text-right' : 'text-left'
+                        } ${
+                          contactChannel === 'whatsapp'
+                            ? 'border-[#1BC48E] bg-[#0E7C5B]/25 shadow-[0_0_20px_rgba(27,196,142,0.16)]'
+                            : 'border-[#DFB963]/18 bg-[#03130E]/70 hover:border-[#1BC48E]/45'
+                        }`}
+                      >
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1BC48E]/18 text-[#28D49E]">
+                          <MessageCircle className="h-4 w-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <span className="block truncate font-ui text-xs font-bold text-[#F6F2E9]">
+                            {f.channelPhoneLabel}
+                          </span>
+                          <span
+                            className="block truncate font-ui text-[10px] text-[#A4BCB2]"
+                            dir="ltr"
+                          >
+                            {f.channelPhoneSub}
+                          </span>
+                        </div>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          triggerHaptic(8);
+                          setContactChannel('email');
+                        }}
+                        className={`flex items-center gap-3 rounded-2xl border p-3 transition-all cursor-pointer ${
+                          isRtl ? 'text-right' : 'text-left'
+                        } ${
+                          contactChannel === 'email'
+                            ? 'border-[#DFB963] bg-[#DFB963]/18 shadow-[0_0_20px_rgba(223,185,99,0.16)]'
+                            : 'border-[#DFB963]/18 bg-[#03130E]/70 hover:border-[#DFB963]/45'
+                        }`}
+                      >
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#DFB963]/18 text-[#F4DC96]">
+                          <Mail className="h-4 w-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <span className="block truncate font-ui text-xs font-bold text-[#F6F2E9]">
+                            {f.channelEmailLabel}
+                          </span>
+                          <span
+                            className="block truncate font-ui text-[10px] text-[#F4DC96]/85"
+                            dir="ltr"
+                          >
+                            {f.channelEmailSub}
+                          </span>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Collapsible Live Message Preview */}
+                  <div className="overflow-hidden rounded-2xl border border-[#1BC48E]/22 bg-[#03130E]/60">
                     <button
                       type="button"
                       onClick={() => {
@@ -521,8 +617,18 @@ export function FaqApplySection() {
                       className="flex w-full items-center justify-between gap-2 px-4 py-3 font-ui text-xs font-semibold text-[#28D49E] transition-colors hover:bg-[#0A3024]/45 cursor-pointer"
                     >
                       <span className="inline-flex items-center gap-2">
-                        <MessageCircle className="h-4 w-4" />
-                        <span>{showPreview ? f.previewToggleHide : f.previewToggleShow}</span>
+                        {contactChannel === 'email' ? (
+                          <Mail className="h-4 w-4 text-[#DFB963]" />
+                        ) : (
+                          <MessageCircle className="h-4 w-4" />
+                        )}
+                        <span>
+                          {showPreview
+                            ? f.previewToggleHide
+                            : contactChannel === 'email'
+                              ? f.previewToggleShowEmail
+                              : f.previewToggleShow}
+                        </span>
                       </span>
                       <ChevronDown
                         className={`h-4 w-4 text-[#DFB963] transition-transform duration-200 ${
@@ -549,7 +655,11 @@ export function FaqApplySection() {
                                 {formattedPreviewMessage}
                               </pre>
                               <div className="mt-2.5 flex items-center justify-end gap-1 font-ui text-[10px] text-[#28D49E]/85">
-                                <span>{f.previewReadyPrefix}</span>
+                                <span>
+                                  {contactChannel === 'email'
+                                    ? f.previewReadyEmailPrefix
+                                    : f.previewReadyPrefix}
+                                </span>
                                 <Check className="h-3 w-3" />
                               </div>
                             </div>
@@ -564,15 +674,21 @@ export function FaqApplySection() {
                       type="submit"
                       className="gold-shimmer-sweep flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-4 font-ui text-sm font-extrabold text-[#03130E] shadow-[0_14px_34px_rgba(223,185,99,0.3)] transition-all hover:brightness-105 cursor-pointer sm:text-base"
                     >
-                      <Send className="h-4 w-4" />
-                      <span>{f.submitBtn}</span>
+                      {contactChannel === 'email' ? (
+                        <Mail className="h-4 w-4" />
+                      ) : (
+                        <Send className="h-4 w-4" />
+                      )}
+                      <span>{contactChannel === 'email' ? f.submitEmailBtn : f.submitBtn}</span>
                     </MagneticButton>
                   </div>
 
-                  {submitted && (
+                  {submittedChannel && (
                     <div className="flex items-center gap-2 rounded-xl border border-[#1BC48E]/40 bg-[#0E7C5B]/20 px-4 py-3 font-body text-xs text-[#E3ECE8]">
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-[#28D49E]" />
-                      <span>{f.submittedNotice}</span>
+                      <span>
+                        {submittedChannel === 'email' ? f.submittedEmailNotice : f.submittedNotice}
+                      </span>
                     </div>
                   )}
                 </form>
@@ -605,9 +721,18 @@ export function FaqApplySection() {
             </div>
           </div>
 
-          <p className="font-ui text-[11px] text-[#A4BCB2]/80">
-            © {new Date().getFullYear()} {t.meta.ownerName}. {f.footerRights}
-          </p>
+          <div className="flex flex-col items-center gap-1 sm:items-end">
+            <a
+              href={`mailto:${BRAND_CONFIG.email}`}
+              dir="ltr"
+              className="font-ui text-xs font-medium text-[#DFB963] transition-colors hover:text-[#F4DC96]"
+            >
+              {BRAND_CONFIG.email}
+            </a>
+            <p className="font-ui text-[11px] text-[#A4BCB2]/80">
+              © {new Date().getFullYear()} {t.meta.ownerName}. {f.footerRights}
+            </p>
+          </div>
         </div>
       </footer>
     </>

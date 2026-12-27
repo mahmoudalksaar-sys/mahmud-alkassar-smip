@@ -185,15 +185,18 @@ export default {
         lang,
       });
 
+      const resendApiKey = env.RESEND_API_KEY?.trim();
+      const web3formsKey = env.WEB3FORMS_ACCESS_KEY?.trim();
+
       // Provider 1: Resend API (recommended — supports custom verified domain & instant Reply-To)
-      if (env.RESEND_API_KEY) {
+      if (resendApiKey) {
         const fromAddress =
-          env.RESEND_FROM_EMAIL || 'Mahmud Alkassar SMIP <onboarding@resend.dev>';
+          env.RESEND_FROM_EMAIL?.trim() || 'Mahmud Alkassar SMIP <onboarding@resend.dev>';
 
         const resendRes = await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: {
-            Authorization: `Bearer ${env.RESEND_API_KEY}`,
+            Authorization: `Bearer ${resendApiKey}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
@@ -222,7 +225,7 @@ export default {
       }
 
       // Provider 2: Web3Forms API (10-second free key setup — sends directly to mk@mkdxn1.com)
-      if (env.WEB3FORMS_ACCESS_KEY) {
+      if (web3formsKey) {
         const w3fRes = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: {
@@ -230,7 +233,7 @@ export default {
             Accept: 'application/json',
           },
           body: JSON.stringify({
-            access_key: env.WEB3FORMS_ACCESS_KEY,
+            access_key: web3formsKey,
             subject,
             from_name: `${fullName} (DXN SMIP)`,
             replyto: applicantEmail,

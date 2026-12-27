@@ -8,6 +8,10 @@ import {
   Share2,
   Check,
   Sparkles,
+  Video,
+  ClipboardCheck,
+  BadgeCheck,
+  CalendarClock,
 } from 'lucide-react';
 import { BRAND_CONFIG, buildWhatsAppUrl } from '../config';
 import { DxnOfficialLogo } from './DxnOfficialLogo';
@@ -82,6 +86,30 @@ const NICHES = [
 
 const FOLLOWER_TIERS = ['أقل من 10K', '10K - 50K', '50K - 150K', '+150K'];
 
+const MEET_DAYS = ['غداً', 'بعد غد', 'خلال هذا الأسبوع', 'أي يوم مناسب'];
+const MEET_TIMES = ['صباحاً (10ص - 1ظ)', 'عصراً (2م - 6م)', 'مساءً (7م - 10م)'];
+
+const ADMISSION_STEPS = [
+  {
+    num: '01',
+    icon: Video,
+    title: 'حجز موعد في Google Meet',
+    desc: 'لقاء تعريفي كامل ومتكامل وشرح تفصيلي لكل ما يخص البرنامج والعمولات والمتجر.',
+  },
+  {
+    num: '02',
+    icon: ClipboardCheck,
+    title: 'تقديم الطلب للإدارة العليا',
+    desc: 'رفع ملفك وحسابك رسمياً إلى الإدارة العليا لمراجعة الحساب والمحتوى وتقييم ملاءمته.',
+  },
+  {
+    num: '03',
+    icon: BadgeCheck,
+    title: 'القبول في برنامج المؤثرين',
+    desc: 'عند مناسبة الحساب لمعايير البرنامج يتم القبول الرسمي وتفعيل متجرك الشخصي للانطلاق.',
+  },
+];
+
 export function FaqApplySection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
   const [fullName, setFullName] = useState('');
@@ -89,6 +117,8 @@ export function FaqApplySection() {
   const [accountUrl, setAccountUrl] = useState('');
   const [niche, setNiche] = useState(NICHES[0]);
   const [followersTier, setFollowersTier] = useState(FOLLOWER_TIERS[1]);
+  const [meetDay, setMeetDay] = useState(MEET_DAYS[0]);
+  const [meetTime, setMeetTime] = useState(MEET_TIMES[2]);
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -119,15 +149,16 @@ export function FaqApplySection() {
 
   const formattedPreviewMessage = [
     `السلام عليكم أستاذ ${BRAND_CONFIG.ownerNameAr}،`,
-    'أرغب بالتقديم للانضمام إلى برنامج دعم المؤثرين من DXN (SMIP) وحجز لقاء تعريفي:',
+    'أرغب بحجز موعد عبر Google Meet للقاء تعريفي كامل وشرح تفصيلي لبرنامج دعم المؤثرين من DXN (SMIP)، تمهيداً لرفع الطلب إلى الإدارة العليا لمراجعة الحساب:',
     '',
     `• الاسم الكامل: ${fullName.trim() || 'اسمك الكامل'}`,
     `• الدولة: ${country}`,
     `• رابط الحساب الرئيسي: ${accountUrl.trim() || 'https://instagram.com/yourhandle'}`,
     `• مجال المحتوى: ${niche}`,
     `• عدد المتابعين التقريبي: ${followersTier}`,
+    `• موعد Google Meet المفضّل: ${meetDay} — ${meetTime}`,
     '',
-    'أتطلع لتوجيهك الكريم لبدء الخطوات الأولى.',
+    'بانتظار تأكيد الموعد وإرسال رابط Google Meet.',
   ].join('\n');
 
   const handleSubmit = (e: FormEvent) => {
@@ -231,6 +262,50 @@ export function FaqApplySection() {
         />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+          {/* 3-Step Official Admission & Google Meet Flow */}
+          <div className="mb-10">
+            <div className="mb-6 text-center">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#1BC48E]/35 bg-[#062018]/85 px-4 py-1.5">
+                <Video className="h-3.5 w-3.5 text-[#28D49E]" />
+                <span className="font-ui text-xs font-bold text-[#F4DC96]">
+                  آلية اللقاء التعريفي والقبول الرسمي
+                </span>
+              </div>
+              <h2 className="font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl md:text-4xl">
+                ثلاث خطوات واضحة من{' '}
+                <span className="text-gold-gradient">لقاء Google Meet حتى القبول الرسمي</span>
+              </h2>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-3">
+              {ADMISSION_STEPS.map((step) => {
+                const Icon = step.icon;
+                return (
+                  <div
+                    key={step.num}
+                    className="glass-emerald relative rounded-2xl p-5 transition-colors hover:border-[#DFB963]/38"
+                  >
+                    <div className="mb-3 flex items-center justify-between">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#1BC48E]/30 bg-[#0A3024]/80 text-[#28D49E]">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <span
+                        className="rounded-full border border-[#DFB963]/30 bg-[#03130E]/80 px-2.5 py-0.5 font-ui text-xs font-bold text-[#F4DC96]"
+                        dir="ltr"
+                      >
+                        {step.num}
+                      </span>
+                    </div>
+                    <h3 className="font-ui text-base font-bold text-[#F6F2E9]">{step.title}</h3>
+                    <p className="mt-1.5 font-body text-xs leading-relaxed text-[#C8DBD2] sm:text-sm">
+                      {step.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="grid gap-8 lg:grid-cols-12">
             {/* Owner Bio & Share Card */}
             <div className="flex flex-col justify-between gap-6 lg:col-span-5">
@@ -327,11 +402,15 @@ export function FaqApplySection() {
             <div className="luxury-border-glow lg:col-span-7">
               <div className="luxury-border-inner glass-emerald-strong p-6 sm:p-8">
               <div className="mb-6">
+                <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[#1BC48E]/30 bg-[#03130E]/75 px-3 py-1 font-ui text-[11px] font-semibold text-[#28D49E]">
+                  <CalendarClock className="h-3.5 w-3.5" />
+                  <span>حجز لقاء تعريفي عبر Google Meet</span>
+                </div>
                 <h3 className="font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl">
-                  قدّم طلب اللقاء التعريفي
+                  احجز موعد لقائك التعريفي الكامل
                 </h3>
                 <p className="mt-1.5 font-body text-sm text-[#A4BCB2]">
-                  أكمل البيانات التالية خلال دقيقة واحدة لإرسال طلبك المنسّق مباشرة عبر واتساب.
+                  أكمل بياناتك واختر الوقت المناسب للقاء Google Meet؛ وبعد الشرح الكامل يتم رفع طلبك إلى الإدارة العليا لمراجعة الحساب والقبول في حال كان مناسباً.
                 </p>
               </div>
 
@@ -447,13 +526,79 @@ export function FaqApplySection() {
                   </div>
                 </div>
 
+                {/* Google Meet Preferred Day & Time */}
+                <div className="rounded-2xl border border-[#1BC48E]/22 bg-[#03130E]/65 p-4">
+                  <div className="mb-3 flex items-center gap-2 font-ui text-xs font-bold text-[#28D49E]">
+                    <Video className="h-4 w-4" />
+                    <span>تفضيل موعد اللقاء عبر Google Meet</span>
+                  </div>
+
+                  <div className="space-y-3">
+                    <div>
+                      <span className="mb-1.5 block font-ui text-[11px] text-[#A4BCB2]">
+                        اليوم المفضّل
+                      </span>
+                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                        {MEET_DAYS.map((day) => {
+                          const active = meetDay === day;
+                          return (
+                            <button
+                              key={day}
+                              type="button"
+                              onClick={() => {
+                                triggerHaptic(8);
+                                setMeetDay(day);
+                              }}
+                              className={`rounded-xl border px-2.5 py-2 font-ui text-xs font-semibold transition-all cursor-pointer ${
+                                active
+                                  ? 'border-[#1BC48E] bg-[#1BC48E]/18 text-[#F6F2E9]'
+                                  : 'border-[#DFB963]/16 bg-[#062018]/75 text-[#A4BCB2] hover:border-[#1BC48E]/40'
+                              }`}
+                            >
+                              {day}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="mb-1.5 block font-ui text-[11px] text-[#A4BCB2]">
+                        الفترة الزمنية المناسبة
+                      </span>
+                      <div className="grid gap-2 sm:grid-cols-3">
+                        {MEET_TIMES.map((time) => {
+                          const active = meetTime === time;
+                          return (
+                            <button
+                              key={time}
+                              type="button"
+                              onClick={() => {
+                                triggerHaptic(8);
+                                setMeetTime(time);
+                              }}
+                              className={`rounded-xl border px-2.5 py-2 font-ui text-xs font-semibold transition-all cursor-pointer ${
+                                active
+                                  ? 'border-[#DFB963] bg-[#DFB963]/18 text-[#F4DC96]'
+                                  : 'border-[#DFB963]/16 bg-[#062018]/75 text-[#A4BCB2] hover:border-[#DFB963]/40'
+                              }`}
+                            >
+                              {time}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 <div className="pt-2">
                   <MagneticButton
                     type="submit"
                     className="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-4 font-ui text-sm font-extrabold text-[#03130E] shadow-[0_14px_34px_rgba(223,185,99,0.3)] transition-all hover:brightness-105 cursor-pointer sm:text-base"
                   >
                     <Send className="h-4 w-4" />
-                    <span>إرسال الطلب عبر واتساب إلى {BRAND_CONFIG.ownerNameAr}</span>
+                    <span>تأكيد حجز موعد Google Meet عبر واتساب</span>
                   </MagneticButton>
                 </div>
 

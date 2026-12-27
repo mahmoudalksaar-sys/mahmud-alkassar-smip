@@ -43,20 +43,27 @@ export default function App() {
 
         <main>
           <ScrollytellingStage />
-          <LuxuryMarquee />
-          <CreatorFitSection />
-          <LuxuryDivider />
-          <TransformationProductsSection />
-          <LuxuryDivider />
-          <SmipProgramSection />
-          <LuxuryDivider />
-          <StoreShowcaseSection />
-          <LuxuryDivider />
-          <EarningsSimulatorSection />
-          <LuxuryDivider />
-          <RoadmapAboutSection />
-          <LuxuryDivider />
-          <FaqApplySection />
+          {/* Elevated Velvet Content Sheet: glides smoothly UP over the receding cinema video,
+              and peels smoothly back DOWN when scrolling up so the video emerges cleanly in reverse! */}
+          <div
+            id="main-content-sheet"
+            className="relative z-30 -mt-[100dvh] overflow-hidden rounded-t-[28px] border-t border-[#DFB963]/32 bg-[#03130E] shadow-[0_-32px_96px_rgba(2,12,9,0.96)] sm:rounded-t-[40px]"
+          >
+            <LuxuryMarquee />
+            <CreatorFitSection />
+            <LuxuryDivider />
+            <TransformationProductsSection />
+            <LuxuryDivider />
+            <SmipProgramSection />
+            <LuxuryDivider />
+            <StoreShowcaseSection />
+            <LuxuryDivider />
+            <EarningsSimulatorSection />
+            <LuxuryDivider />
+            <RoadmapAboutSection />
+            <LuxuryDivider />
+            <FaqApplySection />
+          </div>
         </main>
 
         <FloatingWhatsApp />

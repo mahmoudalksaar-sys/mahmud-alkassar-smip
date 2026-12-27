@@ -10,10 +10,11 @@ export function FloatingWhatsApp() {
 
   useEffect(() => {
     const onScroll = () => {
-      const heroStage = document.getElementById('hero-scrollytelling');
-      if (heroStage) {
-        const rect = heroStage.getBoundingClientRect();
-        setVisible(rect.bottom <= window.innerHeight * 0.65);
+      const contentSheet = document.getElementById('main-content-sheet');
+      if (contentSheet) {
+        const rect = contentSheet.getBoundingClientRect();
+        // Appear cleanly once the lower content sheet rises above the bottom half of the viewport
+        setVisible(rect.top <= window.innerHeight * 0.45);
       } else {
         setVisible(window.scrollY > window.innerHeight * 3.5);
       }

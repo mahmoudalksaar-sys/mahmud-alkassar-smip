@@ -26,19 +26,35 @@ export function ScrollytellingStage() {
   const rafRef = useRef<number | null>(null);
   const activeStageIdxRef = useRef(-1);
 
-  // Only updates 4 times across the whole scroll (zero per-pixel React re-renders!)
+  // Only updates at stage/zone boundaries (zero per-pixel React re-renders!)
   const [activeStageIdx, setActiveStageIdx] = useState<number>(-1);
   const [lastStageIdx, setLastStageIdx] = useState<number>(0);
+  const [scrollZone, setScrollZone] = useState<'hero' | 'stages' | 'exiting'>('hero');
+  const scrollZoneRef = useRef<'hero' | 'stages' | 'exiting'>('hero');
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
   });
 
-  // Hero fades out cleanly before Stage 1 begins at 0.16
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.08, 0.135], [1, 0.88, 0]);
-  const heroY = useTransform(scrollYProgress, [0, 0.135], [0, -32]);
-  const heroScale = useTransform(scrollYProgress, [0, 0.135], [1, 0.97]);
+  // Hero fades out cleanly before Stage 1 begins at 0.12
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.07, 0.112], [1, 0.86, 0]);
+  const heroY = useTransform(scrollYProgress, [0, 0.112], [0, -32]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.112], [1, 0.97]);
+
+  // Silky reversible cinema curtain-recede exit (0.80 -> 0.98)
+  // As the lower content sheet glides smoothly up over the stage, the video softly
+  // scales back into velvet depth, rounds its frame, and dissolves — and reverses
+  // seamlessly back to full screen when scrolling UP!
+  const cinemaScale = useTransform(scrollYProgress, [0.8, 0.98], [1, 0.88]);
+  const cinemaY = useTransform(scrollYProgress, [0.8, 0.98], [0, -36]);
+  const cinemaOpacity = useTransform(scrollYProgress, [0.82, 0.98], [1, 0]);
+  const cinemaRadius = useTransform(scrollYProgress, [0.8, 0.94], [0, 32]);
+  const exitVeilOpacity = useTransform(scrollYProgress, [0.8, 0.96], [0, 0.85]);
+
+  // Smooth fade-out of the 4th narrative stage right before the sheet glides up
+  const stageExitOpacity = useTransform(scrollYProgress, [0.77, 0.82], [1, 0]);
+  const stageExitY = useTransform(scrollYProgress, [0.77, 0.82], [0, -26]);
 
   const drawFrameAt = (frameIndex: number, force = false) => {
     const canvas = canvasRef.current;
@@ -194,10 +210,17 @@ export function ScrollytellingStage() {
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     const clamped = Math.min(1, Math.max(0, latest));
-    targetFrameRef.current = clamped * (TOTAL_FRAMES - 1);
+    // Complete all 120 video frames smoothly across 0.00 -> 0.84 so the video completes
+    // its full arc before receding, and reverses immediately when scrolling back up!
+    const videoProgress = Math.min(1, clamped / 0.84);
+    targetFrameRef.current = videoProgress * (TOTAL_FRAMES - 1);
     ensureSmoothLoop();
 
-    if (clamped < 0.16) {
+    if (clamped < 0.12) {
+      if (scrollZoneRef.current !== 'hero') {
+        scrollZoneRef.current = 'hero';
+        setScrollZone('hero');
+      }
       if (activeStageIdxRef.current !== -1) {
         activeStageIdxRef.current = -1;
         setActiveStageIdx(-1);
@@ -205,16 +228,32 @@ export function ScrollytellingStage() {
       return;
     }
 
+    if (clamped >= 0.83) {
+      if (scrollZoneRef.current !== 'exiting') {
+        scrollZoneRef.current = 'exiting';
+        setScrollZone('exiting');
+      }
+      if (activeStageIdxRef.current !== -1) {
+        activeStageIdxRef.current = -1;
+        setActiveStageIdx(-1);
+      }
+      return;
+    }
+
+    if (scrollZoneRef.current !== 'stages') {
+      scrollZoneRef.current = 'stages';
+      setScrollZone('stages');
+    }
+
     const idx = stages.findIndex((s, i) =>
       i === stages.length - 1
-        ? clamped >= s.start && clamped <= s.end
+        ? clamped >= s.start && clamped < 0.83
         : clamped >= s.start && clamped < s.end,
     );
 
     if (idx !== -1) {
       const s = stages[idx];
       const local = Math.min(1, Math.max(0.04, (clamped - s.start) / (s.end - s.start)));
-      // Direct GPU transform update on progress bar — ZERO React re-render per scroll pixel!
       if (progressFillRef.current) {
         progressFillRef.current.style.transform = `scaleX(${local})`;
       }
@@ -227,50 +266,68 @@ export function ScrollytellingStage() {
   });
 
   const displayStage = stages[activeStageIdx >= 0 ? activeStageIdx : lastStageIdx];
-  const isStageVisible = activeStageIdx >= 0;
+  const isStageVisible = scrollZone === 'stages' && activeStageIdx >= 0;
+  const isHeroZone = scrollZone === 'hero';
   const CtaArrow = isRtl ? ArrowDownLeft : ArrowDownRight;
 
   return (
     <section
       id="hero-scrollytelling"
       ref={containerRef}
-      className="relative h-[560vh] w-full bg-[#03130E]"
+      className="relative z-10 h-[620vh] w-full bg-[#03130E]"
     >
       {/* 100dvh Anti-Jitter Sticky Viewport */}
-      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden">
-        {/* 60fps Smoothly Interpolated Canvas */}
-        <canvas
-          ref={canvasRef}
-          aria-label={t.hero.canvasAria}
-          className="h-full w-full object-cover will-change-transform"
-        />
-
-        {/* Lighter Editorial Scrim so Drone Luxury Video Details Shine Clearly */}
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
-            !isStageVisible
-              ? 'bg-gradient-to-b from-[#03130E]/54 via-[#03130E]/12 to-[#03130E]/64'
-              : 'bg-gradient-to-b from-[#03130E]/32 via-transparent to-[#03130E]/42'
-          }`}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(3,19,14,0.28)_100%)]"
-        />
-
-        {/* OPENING HERO OVERLAY (0% - 16%) — strictly hidden once Stage 1 begins */}
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#03130E]">
+        {/* Reversible Cinema Frame: smoothly scales back & dissolves on exit, emerges smoothly on scroll-up */}
         <motion.div
           style={{
-            opacity: heroOpacity,
-            y: heroY,
-            scale: heroScale,
-            pointerEvents: !isStageVisible ? 'auto' : 'none',
-            visibility: !isStageVisible ? 'visible' : 'hidden',
+            scale: cinemaScale,
+            y: cinemaY,
+            opacity: cinemaOpacity,
+            borderRadius: cinemaRadius,
           }}
-          aria-hidden={isStageVisible}
-          className="absolute inset-0 z-20 flex flex-col justify-between px-4 pb-6 pt-22 sm:px-6 sm:pb-10 sm:pt-28"
+          className="relative h-full w-full overflow-hidden will-change-[transform,opacity]"
         >
+          {/* 60fps Smoothly Interpolated Canvas */}
+          <canvas
+            ref={canvasRef}
+            aria-label={t.hero.canvasAria}
+            className="h-full w-full object-cover will-change-transform"
+          />
+
+          {/* Lighter Editorial Scrim so Drone Luxury Video Details Shine Clearly */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+              !isStageVisible
+                ? 'bg-gradient-to-b from-[#03130E]/54 via-[#03130E]/12 to-[#03130E]/64'
+                : 'bg-gradient-to-b from-[#03130E]/32 via-transparent to-[#03130E]/42'
+            }`}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(3,19,14,0.28)_100%)]"
+          />
+
+          {/* Velvet Emerald Exit Veil synced with recede */}
+          <motion.div
+            aria-hidden="true"
+            style={{ opacity: exitVeilOpacity }}
+            className="pointer-events-none absolute inset-0 bg-[#03130E]"
+          />
+
+          {/* OPENING HERO OVERLAY (0% - 12%) — strictly hidden once Stage 1 begins */}
+          <motion.div
+            style={{
+              opacity: heroOpacity,
+              y: heroY,
+              scale: heroScale,
+              pointerEvents: isHeroZone && !isStageVisible ? 'auto' : 'none',
+              visibility: isHeroZone && !isStageVisible ? 'visible' : 'hidden',
+            }}
+            aria-hidden={!isHeroZone || isStageVisible}
+            className="absolute inset-0 z-20 flex flex-col justify-between px-4 pb-6 pt-22 sm:px-6 sm:pb-10 sm:pt-28"
+          >
           <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center text-center">
             {/* Soft invisible radial cushion scoped strictly behind text so bright video details never compete with reading */}
             <div
@@ -355,8 +412,16 @@ export function ScrollytellingStage() {
           </div>
         </motion.div>
 
-        {/* 4 EQUAL-DURATION NARRATIVE STAGES (21% each)
-            Kept permanently mounted in GPU compositor so backdrop-blur is 100% INSTANT from frame 0 with ZERO delay! */}
+        {/* 4 EQUAL-DURATION NARRATIVE STAGES
+            Kept permanently mounted in GPU compositor so backdrop-blur is 100% INSTANT from frame 0,
+            and dissolves smoothly before the lower content sheet glides up! */}
+        <motion.div
+          style={{
+            opacity: stageExitOpacity,
+            y: stageExitY,
+          }}
+          className="pointer-events-none absolute inset-0 z-20"
+        >
         <div
           aria-hidden={!isStageVisible}
           style={{
@@ -367,7 +432,7 @@ export function ScrollytellingStage() {
             transition: 'opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
             visibility: isStageVisible ? 'visible' : 'hidden',
           }}
-          className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-4 pb-8 pt-20 will-change-[opacity,transform] sm:px-8"
+          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 pb-8 pt-20 will-change-[opacity,transform] sm:px-8"
         >
           <div className="flex w-full max-w-3xl flex-col items-center text-center">
             {/* Permanently Blurred Frosted Glass Word Frame — Instant Blur, ZERO Delay, ZERO text-stroke */}
@@ -462,6 +527,8 @@ export function ScrollytellingStage() {
             </div>
           </div>
         </div>
+        </motion.div>
+        </motion.div>
       </div>
     </section>
   );

@@ -192,19 +192,24 @@ export function RoadmapAboutSection() {
                 </div>
               </div>
 
-              {/* ISO Certificates Column */}
-              <div className="grid gap-2.5 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1">
+              {/* Quiet Luxury #5: Embossed Metallic ISO Quality Seals */}
+              <div className="grid gap-3 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1">
                 {rm.isoCerts.map((cert) => (
                   <div
                     key={cert.code}
-                    className="flex items-center gap-3 rounded-2xl border border-[#1BC48E]/28 bg-[#03130E]/75 px-4 py-3"
+                    className="metallic-iso-seal group relative flex items-center gap-3.5 overflow-hidden rounded-2xl border border-[#DFB963]/32 px-4 py-3.5 transition-all hover:border-[#F4DC96]/60"
                   >
-                    <ShieldCheck className="h-5 w-5 shrink-0 text-[#28D49E]" />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#DFB963]/45 bg-gradient-to-br from-[#DFB963]/22 via-[#0A3024] to-[#03130E] shadow-[inset_0_1px_4px_rgba(244,220,150,0.3)]">
+                      <ShieldCheck className="h-5 w-5 text-[#F4DC96]" />
+                    </div>
                     <div className={isRtl ? 'text-right' : 'text-left'}>
-                      <span className="block font-ui text-xs font-bold text-[#F6F2E9]" dir="ltr">
+                      <span
+                        className="block font-ui text-xs font-extrabold text-gold-gradient"
+                        dir="ltr"
+                      >
                         {cert.code}
                       </span>
-                      <span className="block font-body text-[11px] text-[#A4BCB2]">
+                      <span className="mt-0.5 block font-body text-[12px] text-[#C8DBD2]">
                         {cert.label}
                       </span>
                     </div>

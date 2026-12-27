@@ -5,6 +5,7 @@ import { BrandCursor } from './components/BrandCursor';
 import { Navbar } from './components/Navbar';
 import { ScrollytellingStage } from './components/ScrollytellingStage';
 import { LuxuryMarquee } from './components/LuxuryMarquee';
+import { LuxuryDivider } from './components/LuxuryDivider';
 import { CreatorFitSection } from './components/CreatorFitSection';
 import { TransformationProductsSection } from './components/TransformationProductsSection';
 import { SmipProgramSection } from './components/SmipProgramSection';
@@ -29,6 +30,12 @@ export default function App() {
   return (
     <LanguageProvider>
       <div className="relative min-h-screen bg-[#03130E] text-[#F6F2E9]">
+        {/* Quiet Luxury #1: Ultra-subtle tactile Velvet Film Grain Overlay */}
+        <div
+          aria-hidden="true"
+          className="velvet-film-grain pointer-events-none fixed inset-0 z-[70] opacity-[0.028] mix-blend-overlay"
+        />
+
         {!introDone && <IntroCurtain onComplete={() => setIntroDone(true)} />}
 
         <BrandCursor />
@@ -38,11 +45,17 @@ export default function App() {
           <ScrollytellingStage />
           <LuxuryMarquee />
           <CreatorFitSection />
+          <LuxuryDivider />
           <TransformationProductsSection />
+          <LuxuryDivider />
           <SmipProgramSection />
+          <LuxuryDivider />
           <StoreShowcaseSection />
+          <LuxuryDivider />
           <EarningsSimulatorSection />
+          <LuxuryDivider />
           <RoadmapAboutSection />
+          <LuxuryDivider />
           <FaqApplySection />
         </main>
 

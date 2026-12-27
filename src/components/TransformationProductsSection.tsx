@@ -194,9 +194,14 @@ export function TransformationProductsSection() {
           </div>
         </div>
 
-        {/* Featured Spotlight: Red Reishi (Ganoderma Lucidum) */}
-        <Reveal delay={0.08} className="luxury-border-glow mb-14">
-          <div className="luxury-border-inner overflow-hidden bg-gradient-to-bl from-[#082B20] via-[#051F17] to-[#03130E]">
+        {/* Featured Spotlight: Red Reishi (Ganoderma Lucidum) with Breathing Ambient Aura */}
+        <Reveal delay={0.08} className="relative mb-14">
+          <div
+            aria-hidden="true"
+            className="animate-luxury-breathe pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_center,rgba(223,185,99,0.16),rgba(27,196,142,0.1)_46%,transparent_76%)] blur-2xl"
+          />
+          <div className="luxury-border-glow">
+            <div className="luxury-border-inner overflow-hidden bg-gradient-to-bl from-[#082B20] via-[#051F17] to-[#03130E]">
             <div className="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
               <div className="lg:col-span-5">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#DFB963]/30 bg-[#03130E]">
@@ -245,6 +250,7 @@ export function TransformationProductsSection() {
               </div>
             </div>
           </div>
+          </div>
         </Reveal>
 
         {/* 4 Clickable DXN Product Cards (Mobile Swipe Snap Carousel + Desktop Grid) */}
@@ -268,14 +274,18 @@ export function TransformationProductsSection() {
             className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:pb-0 lg:grid-cols-4"
           >
             {products.map((product) => (
-              <TiltCard
+              <div
                 key={product.id}
-                onClick={() => {
-                  triggerHaptic(10);
-                  setSelectedProductId(product.id);
-                }}
-                className="glass-emerald group w-[82vw] max-w-[310px] shrink-0 snap-center cursor-pointer rounded-2xl transition-colors hover:border-[#DFB963]/45 sm:w-auto sm:max-w-none sm:shrink"
+                data-cursor-label={isRtl ? 'معاينة' : 'View'}
+                className="w-[82vw] max-w-[310px] shrink-0 snap-center sm:w-auto sm:max-w-none sm:shrink"
               >
+                <TiltCard
+                  onClick={() => {
+                    triggerHaptic(10);
+                    setSelectedProductId(product.id);
+                  }}
+                  className="glass-emerald group h-full cursor-pointer rounded-2xl transition-colors hover:border-[#DFB963]/45"
+                >
                 <div className="flex h-full flex-col p-3.5">
                   <div className="relative mb-4 aspect-square overflow-hidden rounded-xl bg-[#03130E]">
                     <img
@@ -307,6 +317,7 @@ export function TransformationProductsSection() {
                   </div>
                 </div>
               </TiltCard>
+              </div>
             ))}
           </div>
 

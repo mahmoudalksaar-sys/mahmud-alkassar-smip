@@ -235,64 +235,82 @@ export function FaqApplySection() {
           <Reveal delay={0.08} className="grid gap-7 lg:grid-cols-12 lg:items-start">
             {/* Owner Bio Card — appears BELOW form on mobile so booking is immediate! */}
             <div className="order-2 flex flex-col gap-5 lg:order-1 lg:col-span-5">
-              <div className="glass-emerald-strong rounded-3xl p-6 sm:p-7">
-                <div className="mb-5 flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/32 bg-[#03130E]/80 px-3 py-1 font-ui text-[11px] font-bold text-[#F4DC96]">
-                    <Sparkles className="h-3.5 w-3.5 text-[#DFB963]" />
-                    {f.gatewayBadge}
-                  </span>
-                  <DxnOfficialLogo className="h-8 w-auto" />
-                </div>
+              {/* Quiet Luxury #4: Private Black-Card Framed Bio Card with Subtle Crest Watermark */}
+              <div className="glass-emerald-strong relative overflow-hidden rounded-3xl p-6 shadow-[0_24px_60px_rgba(0,0,0,0.5)] sm:p-8">
+                {/* Inner Double Gold Hairline Frame */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-[#DFB963]/18"
+                />
+                {/* Whisper-Soft Brand Crest Watermark */}
+                <img
+                  src={BRAND_CONFIG.logoPath}
+                  alt=""
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -bottom-8 h-44 w-44 rounded-full object-cover opacity-[0.055] mix-blend-luminosity ${
+                    isRtl ? '-left-8' : '-right-8'
+                  }`}
+                />
 
-                <div className="flex items-center gap-4">
-                  <img
-                    src={BRAND_CONFIG.logoPath}
-                    alt={t.meta.ownerName}
-                    className="h-20 w-20 shrink-0 rounded-2xl border-2 border-[#DFB963]/55 object-cover shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
-                  />
-                  <div>
-                    <h2 className="font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl">
-                      {t.meta.ownerName}
-                    </h2>
-                    <p className="latin-tracking mt-0.5 font-ui text-[11px] font-semibold uppercase text-[#DFB963]">
-                      {BRAND_CONFIG.ownerNameEn}
-                    </p>
-                    <p className="mt-1 font-ui text-xs text-[#28D49E]">{f.ownerRole}</p>
+                <div className="relative z-10">
+                  <div className="mb-5 flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/38 bg-[#03130E]/82 px-3 py-1 font-ui text-[11px] font-bold text-[#F4DC96]">
+                      <Sparkles className="h-3.5 w-3.5 text-[#DFB963]" />
+                      {f.gatewayBadge}
+                    </span>
+                    <DxnOfficialLogo className="h-8 w-auto" />
                   </div>
-                </div>
 
-                <p className="mt-5 font-body text-[15px] leading-[1.85] text-[#DCE7E1] sm:text-[16px]">
-                  {f.ownerBio}
-                </p>
+                  <div className="flex items-center gap-4">
+                    <img
+                      src={BRAND_CONFIG.logoPath}
+                      alt={t.meta.ownerName}
+                      className="h-20 w-20 shrink-0 rounded-2xl border-2 border-[#DFB963]/60 object-cover shadow-[0_12px_32px_rgba(0,0,0,0.55)]"
+                    />
+                    <div>
+                      <h2 className="font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl">
+                        {t.meta.ownerName}
+                      </h2>
+                      <p className="latin-tracking mt-0.5 font-ui text-[11px] font-semibold uppercase text-[#DFB963]">
+                        {BRAND_CONFIG.ownerNameEn}
+                      </p>
+                      <p className="mt-1 font-ui text-xs text-[#28D49E]">{f.ownerRole}</p>
+                    </div>
+                  </div>
 
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <a
-                    href={buildWhatsAppUrl(f.directMessageText)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#1BC48E]/40 bg-[#0E7C5B]/25 px-4 py-2.5 font-ui text-xs font-bold text-[#F6F2E9] transition-colors hover:bg-[#0E7C5B]/45"
-                  >
-                    <MessageCircle className="h-4 w-4 text-[#28D49E]" />
-                    <span>{f.directMessageBtn}</span>
-                  </a>
+                  <p className="mt-5 font-body text-[15px] leading-[1.85] text-[#DCE7E1] sm:text-[16px]">
+                    {f.ownerBio}
+                  </p>
 
-                  <button
-                    type="button"
-                    onClick={handleShare}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFB963]/35 bg-[#03130E]/75 px-4 py-2.5 font-ui text-xs font-bold text-[#F4DC96] transition-colors hover:bg-[#DFB963]/16 cursor-pointer"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-4 w-4 text-[#28D49E]" />
-                        <span>{f.copiedBtn}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Share2 className="h-4 w-4" />
-                        <span>{f.shareBtn}</span>
-                      </>
-                    )}
-                  </button>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <a
+                      href={buildWhatsAppUrl(f.directMessageText)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#1BC48E]/40 bg-[#0E7C5B]/25 px-4 py-2.5 font-ui text-xs font-bold text-[#F6F2E9] transition-colors hover:bg-[#0E7C5B]/45"
+                    >
+                      <MessageCircle className="h-4 w-4 text-[#28D49E]" />
+                      <span>{f.directMessageBtn}</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={handleShare}
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFB963]/35 bg-[#03130E]/75 px-4 py-2.5 font-ui text-xs font-bold text-[#F4DC96] transition-colors hover:bg-[#DFB963]/16 cursor-pointer"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="h-4 w-4 text-[#28D49E]" />
+                          <span>{f.copiedBtn}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Share2 className="h-4 w-4" />
+                          <span>{f.shareBtn}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -544,7 +562,7 @@ export function FaqApplySection() {
                   <div className="pt-1">
                     <MagneticButton
                       type="submit"
-                      className="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-4 font-ui text-sm font-extrabold text-[#03130E] shadow-[0_14px_34px_rgba(223,185,99,0.3)] transition-all hover:brightness-105 cursor-pointer sm:text-base"
+                      className="gold-shimmer-sweep flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-4 font-ui text-sm font-extrabold text-[#03130E] shadow-[0_14px_34px_rgba(223,185,99,0.3)] transition-all hover:brightness-105 cursor-pointer sm:text-base"
                     >
                       <Send className="h-4 w-4" />
                       <span>{f.submitBtn}</span>

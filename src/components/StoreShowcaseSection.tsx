@@ -107,6 +107,7 @@ export function StoreShowcaseSection() {
             onClick={() => setZoomed(true)}
             role="button"
             tabIndex={0}
+            data-cursor-label={isRtl ? 'تكبير' : 'Zoom'}
             onKeyDown={(e) => e.key === 'Enter' && setZoomed(true)}
             className="group relative cursor-pointer overflow-hidden rounded-2xl border border-[#DFB963]/16 bg-[#03130E]"
           >

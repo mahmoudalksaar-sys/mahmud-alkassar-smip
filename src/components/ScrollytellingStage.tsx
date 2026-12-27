@@ -304,7 +304,7 @@ export function ScrollytellingStage() {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:gap-3">
               <MagneticButton
                 href="#apply-gateway"
-                className="inline-flex min-w-[215px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-3 font-ui text-sm font-bold text-[#03130E] shadow-[0_12px_32px_rgba(223,185,99,0.35)] transition-transform hover:brightness-105 sm:min-w-0 sm:px-8 sm:py-3.5"
+                className="gold-shimmer-sweep inline-flex min-w-[215px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-3 font-ui text-sm font-bold text-[#03130E] shadow-[0_12px_32px_rgba(223,185,99,0.35)] transition-transform hover:brightness-105 sm:min-w-0 sm:px-8 sm:py-3.5"
               >
                 <span>{t.hero.ctaPrimary}</span>
                 <CtaArrow className="h-4 w-4" />

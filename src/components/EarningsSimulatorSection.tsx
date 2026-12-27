@@ -58,7 +58,7 @@ export function EarningsSimulatorSection() {
 
           <div className="lg:col-span-4">
             <div className="luxury-border-glow">
-              <div className="luxury-border-inner overflow-hidden bg-gradient-to-bl from-[#0E7C5B]/35 via-[#062018] to-[#03130E] p-6 text-center">
+              <div className="luxury-border-inner gold-shimmer-sweep overflow-hidden bg-gradient-to-bl from-[#0E7C5B]/35 via-[#062018] to-[#03130E] p-6 text-center">
                 <Sparkles className="mx-auto mb-2 h-5 w-5 text-[#F4DC96]" />
                 <p className="font-ui text-xs font-semibold text-[#C8DBD2]">{er.commissionSub}</p>
                 <p
@@ -99,8 +99,13 @@ export function EarningsSimulatorSection() {
           })}
         </div>
 
-        {/* Interactive USD ($) Income Simulator */}
-        <Reveal delay={0.1} className="glass-emerald-strong rounded-3xl p-6 sm:p-8 md:p-10">
+        {/* Interactive USD ($) Income Simulator with Breathing Ambient Aura */}
+        <Reveal delay={0.1} className="relative">
+          <div
+            aria-hidden="true"
+            className="animate-luxury-breathe pointer-events-none absolute -inset-5 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_center,rgba(27,196,142,0.14),rgba(223,185,99,0.12)_50%,transparent_78%)] blur-2xl"
+          />
+          <div className="glass-emerald-strong rounded-3xl p-6 sm:p-8 md:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#1BC48E]/30 bg-[#03130E]/75 px-3.5 py-1 font-ui text-xs font-semibold text-[#28D49E]">
@@ -145,6 +150,7 @@ export function EarningsSimulatorSection() {
                 <input
                   type="range"
                   dir={isRtl ? 'rtl' : 'ltr'}
+                  data-cursor-label={isRtl ? 'اسحب' : 'Slide'}
                   min={10000}
                   max={500000}
                   step={5000}
@@ -230,6 +236,7 @@ export function EarningsSimulatorSection() {
             <p>
               <strong className="text-[#E3ECE8]">{er.disclaimerStrong}</strong> {er.disclaimerBody}
             </p>
+          </div>
           </div>
         </Reveal>
       </div>

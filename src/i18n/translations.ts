@@ -806,7 +806,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       previewToggleShow: 'معاينة رسالة الواتساب قبل الإرسال',
       previewToggleHide: 'إخفاء معاينة الرسالة',
       previewReadyPrefix: 'جاهزة للإرسال إلى محمود الكسار',
-      formBadge: 'حجز لقاء تعريفي عبر Google Meet',
+      formBadge: 'دعوة لقاء خاص — Google Meet',
       formTitle: 'احجز موعد لقائك التعريفي الكامل',
       formSubtitle:
         'أكمل بياناتك واختر الوقت المناسب للقاء Google Meet؛ وبعد الشرح الكامل يتم رفع طلبك إلى الإدارة العليا لمراجعة الحساب والقبول في حال كان مناسباً.',
@@ -1414,7 +1414,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       previewToggleShow: 'Preview WhatsApp Message Before Sending',
       previewToggleHide: 'Hide Message Preview',
       previewReadyPrefix: 'Ready to send to Mahmud Alkassar',
-      formBadge: 'Google Meet Briefing Booking',
+      formBadge: 'Private VIP Invitation — Google Meet',
       formTitle: 'Book Your Comprehensive Briefing',
       formSubtitle:
         'Fill in your details and choose a convenient Google Meet slot. After our full walkthrough, your application is submitted to senior management for official account review.',

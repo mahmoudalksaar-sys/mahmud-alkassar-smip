@@ -66,11 +66,11 @@ export function Navbar() {
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4"
+      className="luxury-navbar-wrap safe-px fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4"
     >
       <nav
         aria-label={t.nav.ariaLabel}
-        className={`relative mx-auto flex max-w-6xl items-center justify-between gap-2 overflow-hidden rounded-2xl px-3.5 py-2.5 transition-all duration-300 sm:px-5 ${
+        className={`luxury-navbar-bar relative mx-auto flex max-w-6xl 2xl:max-w-[1380px] items-center justify-between gap-2 overflow-hidden rounded-2xl px-3.5 py-2.5 transition-all duration-300 sm:px-5 ${
           scrolled
             ? 'glass-emerald-strong shadow-[0_14px_40px_rgba(0,0,0,0.45)]'
             : 'border border-[#DFB963]/14 bg-[#03130E]/55 backdrop-blur-md'
@@ -95,13 +95,13 @@ export function Navbar() {
           </div>
         </a>
 
-        {/* Clean Editorial Navigation Links (Desktop Only) */}
-        <ul className="hidden items-center gap-1 lg:flex">
+        {/* Clean Editorial Navigation Links (Desktop & Tablet Landscape) */}
+        <ul className="hidden items-center gap-0.5 lg:flex xl:gap-1">
           {t.nav.links.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
-                className="rounded-xl px-2.5 py-1.5 font-ui text-xs font-medium text-[#A4BCB2] transition-colors hover:bg-[#1BC48E]/10 hover:text-[#F6F2E9]"
+                className="whitespace-nowrap rounded-xl px-2 py-1.5 font-ui text-xs font-medium text-[#A4BCB2] transition-colors hover:bg-[#1BC48E]/10 hover:text-[#F6F2E9] xl:px-2.5"
               >
                 {item.label}
               </a>

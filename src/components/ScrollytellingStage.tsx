@@ -326,16 +326,16 @@ export function ScrollytellingStage() {
               visibility: isHeroZone && !isStageVisible ? 'visible' : 'hidden',
             }}
             aria-hidden={!isHeroZone || isStageVisible}
-            className="absolute inset-0 z-20 flex flex-col justify-between px-4 pb-6 pt-22 sm:px-6 sm:pb-10 sm:pt-28"
+            className="hero-overlay-shell safe-px absolute inset-0 z-20 flex flex-col justify-between px-4 pb-6 pt-22 sm:px-6 sm:pb-10 sm:pt-28"
           >
-          <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center text-center">
+          <div className="relative mx-auto flex w-full max-w-5xl 2xl:max-w-6xl flex-1 flex-col items-center justify-center text-center">
             {/* Soft invisible radial cushion scoped strictly behind text so bright video details never compete with reading */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[340px] w-[112%] max-w-3xl -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(3,19,14,0.68)_0%,rgba(3,19,14,0.34)_52%,transparent_78%)] sm:h-[400px]"
             />
 
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/38 bg-[#062018]/82 px-4 py-1.5 backdrop-blur-md">
+            <div className="hero-top-badge mb-4 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/38 bg-[#062018]/82 px-4 py-1.5 backdrop-blur-md">
               <Sparkles className="h-3.5 w-3.5 text-[#DFB963]" />
               <span className="font-ui text-[11px] font-semibold text-[#F4DC96] sm:text-xs">
                 {t.hero.badge}
@@ -343,7 +343,7 @@ export function ScrollytellingStage() {
             </div>
 
             <h1
-              className={`max-w-4xl font-display text-[30px] font-bold text-[#F6F2E9] drop-shadow-[0_6px_28px_rgba(3,19,14,0.92)] sm:text-5xl md:text-6xl lg:text-[64px] ${
+              className={`hero-main-h1 max-w-4xl font-display text-[30px] font-bold text-[#F6F2E9] drop-shadow-[0_6px_28px_rgba(3,19,14,0.92)] sm:text-5xl md:text-6xl lg:text-[64px] ${
                 isRtl ? 'leading-[1.38] sm:leading-[1.28]' : 'leading-[1.16]'
               }`}
             >
@@ -351,17 +351,17 @@ export function ScrollytellingStage() {
               <span className="text-gold-gradient">{t.hero.headlineHighlight}</span>
             </h1>
 
-            <p className="mt-4 max-w-2xl font-body text-[15.5px] leading-[1.85] text-[#F4F8F6] [text-shadow:0_2px_18px_rgba(3,19,14,0.96),0_1px_4px_rgba(3,19,14,0.9)] sm:mt-5 sm:text-[18px]">
+            <p className="hero-subcopy mt-4 max-w-2xl font-body text-[15.5px] leading-[1.85] text-[#F4F8F6] [text-shadow:0_2px_18px_rgba(3,19,14,0.96),0_1px_4px_rgba(3,19,14,0.9)] sm:mt-5 sm:text-[18px]">
               {t.hero.subheadlineBeforeOwner}{' '}
               <strong className="font-bold text-[#F4DC96]">{t.meta.ownerName}</strong>{' '}
               {t.hero.subheadlineAfterOwner}
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:gap-3">
+            <div className="hero-cta-row mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:gap-3">
               <MagneticButton
                 href="#apply-gateway"
-                className="gold-shimmer-sweep inline-flex min-w-[215px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-3 font-ui text-sm font-bold text-[#03130E] shadow-[0_12px_32px_rgba(223,185,99,0.35)] transition-transform hover:brightness-105 sm:min-w-0 sm:px-8 sm:py-3.5"
+                className="hero-cta-btn gold-shimmer-sweep inline-flex min-w-[215px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-3 font-ui text-sm font-bold text-[#03130E] shadow-[0_12px_32px_rgba(223,185,99,0.35)] transition-transform hover:brightness-105 sm:min-w-0 sm:px-8 sm:py-3.5"
               >
                 <span>{t.hero.ctaPrimary}</span>
                 <CtaArrow className="h-4 w-4" />
@@ -369,7 +369,7 @@ export function ScrollytellingStage() {
 
               <MagneticButton
                 href="#earnings"
-                className="inline-flex min-w-[215px] items-center justify-center gap-2 rounded-full border border-[#F6F2E9]/28 bg-[#062018]/78 px-5 py-2.5 font-ui text-sm font-semibold text-[#F6F2E9] backdrop-blur-md transition-colors hover:border-[#1BC48E]/60 hover:bg-[#0A3024]/90 sm:min-w-0 sm:px-7 sm:py-3.5"
+                className="hero-cta-btn inline-flex min-w-[215px] items-center justify-center gap-2 rounded-full border border-[#F6F2E9]/28 bg-[#062018]/78 px-5 py-2.5 font-ui text-sm font-semibold text-[#F6F2E9] backdrop-blur-md transition-colors hover:border-[#1BC48E]/60 hover:bg-[#0A3024]/90 sm:min-w-0 sm:px-7 sm:py-3.5"
               >
                 <span>{t.hero.ctaSecondary}</span>
               </MagneticButton>
@@ -378,9 +378,9 @@ export function ScrollytellingStage() {
 
           {/* 3 Real Numbers Bar */}
           <div className="mx-auto w-full max-w-4xl">
-            <div className="glass-emerald-strong grid grid-cols-3 divide-x divide-[#DFB963]/18 rounded-2xl px-2 py-3.5 rtl:divide-x-reverse sm:px-6 sm:py-5">
+            <div className="hero-stats-bar glass-emerald-strong grid grid-cols-3 divide-x divide-[#DFB963]/18 rounded-2xl px-2 py-3.5 rtl:divide-x-reverse sm:px-6 sm:py-5">
               <div className="px-2 text-center">
-                <p className="font-ui text-xl font-extrabold text-gold-gradient sm:text-3xl" dir="ltr">
+                <p className="hero-stats-num font-ui text-xl font-extrabold text-gold-gradient sm:text-3xl" dir="ltr">
                   0$
                 </p>
                 <p className="mt-1 font-ui text-[11px] font-medium text-[#C8DBD2] sm:text-xs">
@@ -388,7 +388,7 @@ export function ScrollytellingStage() {
                 </p>
               </div>
               <div className="px-2 text-center">
-                <p className="font-ui text-xl font-extrabold text-[#28D49E] sm:text-3xl" dir="ltr">
+                <p className="hero-stats-num font-ui text-xl font-extrabold text-[#28D49E] sm:text-3xl" dir="ltr">
                   37%
                 </p>
                 <p className="mt-1 font-ui text-[11px] font-medium text-[#C8DBD2] sm:text-xs">
@@ -396,7 +396,7 @@ export function ScrollytellingStage() {
                 </p>
               </div>
               <div className="px-2 text-center">
-                <p className="font-ui text-xl font-extrabold text-[#F6F2E9] sm:text-3xl">
+                <p className="hero-stats-num font-ui text-xl font-extrabold text-[#F6F2E9] sm:text-3xl">
                   {t.hero.stats.minutesValue}
                 </p>
                 <p className="mt-1 font-ui text-[11px] font-medium text-[#C8DBD2] sm:text-xs">
@@ -405,7 +405,7 @@ export function ScrollytellingStage() {
               </div>
             </div>
 
-            <div className="mt-3 flex items-center justify-center gap-1.5 text-[#C8DBD2]">
+            <div className="hero-scroll-hint mt-3 flex items-center justify-center gap-1.5 text-[#C8DBD2]">
               <span className="font-ui text-[11px]">{t.hero.scrollHint}</span>
               <ChevronDown className="h-3.5 w-3.5 animate-bounce text-[#DFB963]" />
             </div>
@@ -432,9 +432,9 @@ export function ScrollytellingStage() {
             transition: 'opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
             visibility: isStageVisible ? 'visible' : 'hidden',
           }}
-          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 pb-8 pt-20 will-change-[opacity,transform] sm:px-8"
+          className="stage-overlay-shell safe-px pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 pb-8 pt-20 will-change-[opacity,transform] sm:px-8"
         >
-          <div className="flex w-full max-w-3xl flex-col items-center text-center">
+          <div className="stage-layout-stack flex w-full max-w-3xl flex-col items-center text-center">
             {/* Permanently Blurred Frosted Glass Word Frame — Instant Blur, ZERO Delay, ZERO text-stroke */}
             <div
               style={{
@@ -442,21 +442,21 @@ export function ScrollytellingStage() {
                 WebkitBackdropFilter: 'blur(18px) saturate(135%)',
                 transform: 'translateZ(0)',
               }}
-              className="rounded-3xl border border-[#F6F2E9]/20 bg-[#051B14]/42 px-8 py-3.5 shadow-[0_20px_54px_rgba(3,19,14,0.48)] sm:px-14 sm:py-4.5"
+              className="stage-word-pill rounded-3xl border border-[#F6F2E9]/20 bg-[#051B14]/42 px-8 py-3.5 shadow-[0_20px_54px_rgba(3,19,14,0.48)] sm:px-14 sm:py-4.5"
             >
               <motion.h2
                 key={displayStage.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="scrolly-frosted-word font-display text-5xl font-bold leading-tight sm:text-7xl md:text-8xl"
+                className="stage-word-title scrolly-frosted-word font-display text-5xl font-bold leading-tight sm:text-7xl md:text-8xl"
               >
                 {displayStage.word}
               </motion.h2>
             </div>
 
             {/* Visual Connector Line Linking Display Word to Explanation Card */}
-            <div className="flex flex-col items-center">
+            <div className="stage-connector flex flex-col items-center">
               <span className="h-2.5 w-2.5 rounded-full border border-[#F4DC96] bg-[#1BC48E] shadow-[0_0_14px_#1BC48E]" />
               <div className="h-7 w-[1.5px] bg-gradient-to-b from-[#1BC48E] via-[#DFB963] to-[#DFB963]/30 sm:h-9" />
             </div>
@@ -468,7 +468,7 @@ export function ScrollytellingStage() {
                 WebkitBackdropFilter: 'blur(22px) saturate(140%)',
                 transform: 'translateZ(0)',
               }}
-              className={`w-full max-w-xl rounded-2xl border border-[#DFB963]/28 bg-[#041812]/74 p-5 shadow-[0_24px_64px_rgba(0,0,0,0.48)] sm:p-6 ${
+              className={`stage-card-box w-full max-w-xl rounded-2xl border border-[#DFB963]/28 bg-[#041812]/74 p-5 shadow-[0_24px_64px_rgba(0,0,0,0.48)] sm:p-6 ${
                 isRtl ? 'text-right' : 'text-left'
               }`}
             >
@@ -490,7 +490,7 @@ export function ScrollytellingStage() {
                   </span>
                 </div>
 
-                <p className="font-body text-[15.5px] leading-[1.85] text-[#E3ECE8] sm:text-[17px]">
+                <p className="stage-card-desc font-body text-[15.5px] leading-[1.85] text-[#E3ECE8] sm:text-[17px]">
                   {displayStage.description}
                 </p>
               </motion.div>

@@ -281,6 +281,129 @@ html[lang="en"][data-font-preset="royal"] {
   }
 }
 
+/* =====================================================================
+   UNIVERSAL RESPONSIVE PROPORTIONS:
+   Small Mobile Portrait, Mobile Landscape (Short Height), & 4K Wall Displays
+   ===================================================================== */
+
+/* Safe-area padding for notched iPhones / Androids in portrait & landscape */
+.safe-px {
+  padding-inline-start: max(0.75rem, env(safe-area-inset-left));
+  padding-inline-end: max(0.75rem, env(safe-area-inset-right));
+}
+
+/* Short-height Mobile Portrait (e.g., iPhone SE 375x667) */
+@media (max-height: 700px) and (max-width: 639px) {
+  .hero-overlay-shell {
+    padding-top: 4.5rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+  .hero-main-h1 {
+    font-size: 1.65rem !important;
+    line-height: 1.32 !important;
+  }
+  .hero-subcopy {
+    margin-top: 0.5rem !important;
+    font-size: 0.88rem !important;
+    line-height: 1.65 !important;
+  }
+  .hero-cta-row {
+    margin-top: 0.85rem !important;
+    gap: 0.5rem !important;
+  }
+  .hero-stats-bar {
+    padding-top: 0.6rem !important;
+    padding-bottom: 0.6rem !important;
+  }
+  .hero-scroll-hint {
+    margin-top: 0.4rem !important;
+  }
+}
+
+/* Mobile & Compact Landscape Orientation (e.g., iPhone 844x390, Android 740x360) */
+@media (max-height: 560px) and (orientation: landscape) {
+  .luxury-navbar-wrap {
+    padding-top: 0.4rem !important;
+  }
+  .luxury-navbar-bar {
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.35rem !important;
+  }
+  .hero-overlay-shell {
+    padding-top: 3.75rem !important;
+    padding-bottom: 0.5rem !important;
+    justify-content: space-evenly !important;
+  }
+  .hero-top-badge {
+    display: none !important;
+  }
+  .hero-main-h1 {
+    font-size: clamp(1.35rem, 3.3vw, 2.05rem) !important;
+    line-height: 1.25 !important;
+  }
+  .hero-subcopy {
+    margin-top: 0.35rem !important;
+    font-size: 0.82rem !important;
+    line-height: 1.5 !important;
+    max-width: 38rem !important;
+  }
+  .hero-cta-row {
+    margin-top: 0.6rem !important;
+    gap: 0.5rem !important;
+  }
+  .hero-cta-btn {
+    min-width: auto !important;
+    padding: 0.45rem 1.15rem !important;
+    font-size: 0.78rem !important;
+  }
+  .hero-stats-bar {
+    padding-top: 0.4rem !important;
+    padding-bottom: 0.4rem !important;
+  }
+  .hero-stats-num {
+    font-size: 1.1rem !important;
+  }
+  .hero-scroll-hint {
+    display: none !important;
+  }
+  /* Compact Scrollytelling Narrative Stage in Mobile Landscape */
+  .stage-overlay-shell {
+    padding-top: 3.5rem !important;
+    padding-bottom: 0.6rem !important;
+  }
+  .stage-layout-stack {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1rem !important;
+    max-width: 48rem !important;
+  }
+  .stage-word-pill {
+    padding: 0.55rem 1.35rem !important;
+    flex-shrink: 0 !important;
+  }
+  .stage-word-title {
+    font-size: clamp(1.9rem, 4.5vw, 2.75rem) !important;
+  }
+  .stage-connector {
+    display: none !important;
+  }
+  .stage-card-box {
+    padding: 0.85rem 1rem !important;
+  }
+  .stage-card-desc {
+    font-size: 0.82rem !important;
+    line-height: 1.55 !important;
+  }
+}
+
+/* Ultrawide, 4K & Large Wall Displays (2000px+) */
+@media (min-width: 2000px) {
+  html {
+    font-size: 18px;
+  }
+}
+
 /* Frosted Translucent Arabic Display Headline for Scrollytelling (ZERO text-stroke) */
 .scrolly-frosted-word {
   color: rgba(246, 242, 233, 0.92);

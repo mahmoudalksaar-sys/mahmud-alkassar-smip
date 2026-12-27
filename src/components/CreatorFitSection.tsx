@@ -25,7 +25,7 @@ export function CreatorFitSection() {
         className="pointer-events-none absolute -top-24 left-1/3 h-72 w-72 rounded-full bg-[#DFB963]/7 blur-[110px]"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
         <Reveal className="mb-7 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#1BC48E]/32 bg-[#062018]/85 px-3.5 py-1">

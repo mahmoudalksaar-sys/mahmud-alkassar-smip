@@ -30,7 +30,7 @@ export function StoreShowcaseSection() {
         className="pointer-events-none absolute -bottom-24 left-1/4 h-96 w-96 rounded-full bg-[#DFB963]/8 blur-[120px]"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
         <Reveal className="mb-12 grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#062018]/80 px-3.5 py-1">

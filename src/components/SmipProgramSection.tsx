@@ -29,7 +29,7 @@ export function SmipProgramSection() {
         className="pointer-events-none absolute inset-0 bg-editorial-grid opacity-45"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
         <Reveal className="mb-12 max-w-3xl">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#03130E]/75 px-3.5 py-1">
             <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">

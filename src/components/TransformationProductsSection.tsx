@@ -63,7 +63,7 @@ export function TransformationProductsSection() {
         className="pointer-events-none absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-[#1BC48E]/8 blur-[120px]"
       />
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
         {/* Section Header */}
         <Reveal className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>

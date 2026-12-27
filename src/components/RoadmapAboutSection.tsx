@@ -51,7 +51,7 @@ export function RoadmapAboutSection() {
         className="pointer-events-none absolute top-1/3 right-0 h-96 w-96 rounded-full bg-[#1BC48E]/8 blur-[130px]"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
         <Reveal className="mb-12 max-w-3xl">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#062018]/80 px-3.5 py-1">
             <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
@@ -69,14 +69,14 @@ export function RoadmapAboutSection() {
           <div
             ref={roadmapCarouselRef}
             onScroll={handleRoadmapScroll}
-            className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:pb-0"
+            className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:pb-0"
           >
             {rm.phases.map((phase, idx) => {
               const Icon = PHASE_ICONS[idx % PHASE_ICONS.length];
               return (
                 <TiltCard
                   key={phase.days}
-                  className="glass-emerald w-[85vw] max-w-[340px] shrink-0 snap-center rounded-3xl p-6 lg:w-auto lg:max-w-none lg:shrink"
+                  className="glass-emerald w-[85vw] max-w-[340px] shrink-0 snap-center rounded-3xl p-6 md:w-auto md:max-w-none md:shrink"
                 >
                   <div className="mb-5 flex items-center justify-between gap-2">
                     <span className="rounded-full border border-[#DFB963]/35 bg-[#DFB963]/14 px-3.5 py-1 font-ui text-xs font-bold text-[#F4DC96]">
@@ -108,7 +108,7 @@ export function RoadmapAboutSection() {
             })}
           </div>
 
-          <div className="mt-4 flex items-center justify-center gap-2 lg:hidden">
+          <div className="mt-4 flex items-center justify-center gap-2 md:hidden">
             {rm.phases.map((phase, idx) => (
               <button
                 key={phase.days}

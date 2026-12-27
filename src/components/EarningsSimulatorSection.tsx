@@ -38,7 +38,7 @@ export function EarningsSimulatorSection() {
         className="pointer-events-none absolute inset-0 bg-editorial-grid opacity-40"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
         <Reveal className="mb-12 grid items-center gap-6 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#03130E]/80 px-3.5 py-1">

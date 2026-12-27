@@ -193,7 +193,7 @@ export function FaqApplySection() {
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(27,196,142,0.12),transparent_48%),radial-gradient(circle_at_80%_70%,rgba(223,185,99,0.1),transparent_48%)]"
         />
 
-        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
           {/* Compact Horizontal 3-Step Official Admission & Google Meet Rail */}
           <Reveal className="mb-8">
             <div className="mb-5 text-center">
@@ -542,7 +542,7 @@ export function FaqApplySection() {
                     <span className="mb-2 block font-ui text-xs font-semibold text-[#C8DBD2]">
                       {f.contactChannelLabel}
                     </span>
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2">
                       <button
                         type="button"
                         onClick={() => {
@@ -701,7 +701,7 @@ export function FaqApplySection() {
       {/* Editorial Footer */}
       <footer className="border-t border-[#DFB963]/14 bg-[#020D09] pb-24 pt-8 sm:py-8">
         <div
-          className={`mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 ${
+          className={`mx-auto flex max-w-6xl 2xl:max-w-[1380px] flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 ${
             isRtl ? 'sm:text-right' : 'sm:text-left'
           }`}
         >

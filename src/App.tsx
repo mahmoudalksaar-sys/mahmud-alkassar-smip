@@ -15,6 +15,7 @@ import { RoadmapAboutSection } from './components/RoadmapAboutSection';
 import { FaqApplySection } from './components/FaqApplySection';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { ScrollToTopRing } from './components/ScrollToTopRing';
+import { AdminInvitePage } from './components/AdminInvitePage';
 
 function hasSeenIntro(): boolean {
   try {
@@ -26,6 +27,15 @@ function hasSeenIntro(): boolean {
 
 export default function App() {
   const [introDone, setIntroDone] = useState<boolean>(() => hasSeenIntro());
+
+  // Dedicated private VIP Google Meet Invitation panel route (/invite)
+  const isInviteRoute =
+    typeof window !== 'undefined' &&
+    (window.location.pathname === '/invite' || window.location.pathname === '/invite/');
+
+  if (isInviteRoute) {
+    return <AdminInvitePage />;
+  }
 
   return (
     <LanguageProvider>

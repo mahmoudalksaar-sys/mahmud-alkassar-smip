@@ -14,6 +14,7 @@
     "binding": "ASSETS"
   },
   "vars": {
-    "RECIPIENT_EMAIL": "mk@mkdxn1.com"
+    "RECIPIENT_EMAIL": "mk@mkdxn1.com",
+    "RESEND_FROM_EMAIL": "Mahmud Alkassar | DXN SMIP <mk@mkdxn1.com>"
   }
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { Type } from 'lucide-react';
 import { BRAND_CONFIG } from '../config';
 import { triggerHaptic } from '../utils/haptics';
@@ -24,6 +24,14 @@ const FONT_PRESETS: { id: FontPresetId; label: string }[] = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [fontIdx, setFontIdx] = useState(0);
+
+  // Smooth golden reading progress hairline under the top bar
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -71,7 +79,7 @@ export function Navbar() {
     >
       <nav
         aria-label="التنقل الرئيسي"
-        className={`mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 transition-all duration-300 sm:px-5 ${
+        className={`relative mx-auto flex max-w-6xl items-center justify-between gap-2 overflow-hidden rounded-2xl px-3.5 py-2.5 transition-all duration-300 sm:px-5 ${
           scrolled
             ? 'glass-emerald-strong shadow-[0_14px_40px_rgba(0,0,0,0.45)]'
             : 'border border-[#DFB963]/14 bg-[#03130E]/55 backdrop-blur-md'
@@ -121,6 +129,13 @@ export function Navbar() {
           <Type className="h-3.5 w-3.5 text-[#28D49E]" />
           <span>{currentPreset.label}</span>
         </button>
+
+        {/* Subtle Golden Reading Progress Hairline */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: smoothProgress, transformOrigin: '100% 50%' }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-l from-[#1BC48E] via-[#DFB963] to-[#F7E5AE]"
+        />
       </nav>
     </motion.header>
   );

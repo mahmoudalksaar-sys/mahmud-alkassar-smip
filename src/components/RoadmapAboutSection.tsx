@@ -12,6 +12,7 @@ import { BRAND_CONFIG } from '../config';
 import { AnimatedCounter } from './AnimatedCounter';
 import { DxnOfficialLogo } from './DxnOfficialLogo';
 import { TiltCard } from './TiltCard';
+import { Reveal } from './Reveal';
 import { triggerHaptic } from '../utils/haptics';
 
 const ROADMAP_PHASES = [
@@ -89,7 +90,7 @@ export function RoadmapAboutSection() {
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         {/* Part 1: 90-Day Roadmap */}
-        <div className="mb-12 max-w-3xl">
+        <Reveal className="mb-12 max-w-3xl">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#062018]/80 px-3.5 py-1">
             <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
               05
@@ -103,9 +104,9 @@ export function RoadmapAboutSection() {
             خطة عملية واضحة لأول{' '}
             <span className="text-gold-gradient">30 / 60 / 90 يوماً</span>
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="mb-20">
+        <Reveal delay={0.08} className="mb-20">
           <div
             ref={roadmapCarouselRef}
             onScroll={handleRoadmapScroll}
@@ -164,10 +165,10 @@ export function RoadmapAboutSection() {
               />
             ))}
           </div>
-        </div>
+        </Reveal>
 
         {/* Part 2: About DXN (Full Official Text + Logo + ISO + Counters + Official Links) */}
-        <div className="glass-emerald-strong overflow-hidden rounded-3xl p-6 sm:p-8 md:p-10">
+        <Reveal delay={0.1} className="glass-emerald-strong overflow-hidden rounded-3xl p-6 sm:p-8 md:p-10">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#DFB963]/16 pb-6">
             <div>
               <span className="inline-flex items-center gap-1.5 font-ui text-xs font-semibold text-[#28D49E]">
@@ -276,7 +277,7 @@ export function RoadmapAboutSection() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

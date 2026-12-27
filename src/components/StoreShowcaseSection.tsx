@@ -10,6 +10,7 @@ import {
   Lock,
 } from 'lucide-react';
 import { AnimatedCounter } from './AnimatedCounter';
+import { Reveal } from './Reveal';
 
 const STORE_STEPS = [
   {
@@ -53,7 +54,7 @@ export function StoreShowcaseSection() {
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header + Animated Counters */}
-        <div className="mb-12 grid items-end gap-8 lg:grid-cols-12">
+        <Reveal className="mb-12 grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#062018]/80 px-3.5 py-1">
               <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
@@ -100,10 +101,10 @@ export function StoreShowcaseSection() {
               * الأرقام وفق عرض شركة DXN للمستثمرين للربع الثاني من السنة المالية 2027.
             </p>
           </div>
-        </div>
+        </Reveal>
 
         {/* Real Store Preview Inside Zoomable Luxury Browser Frame */}
-        <div className="glass-emerald-strong mb-14 overflow-hidden rounded-3xl p-3 sm:p-5">
+        <Reveal delay={0.08} className="glass-emerald-strong mb-14 overflow-hidden rounded-3xl p-3 sm:p-5">
           {/* Browser Chrome Header */}
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DFB963]/14 bg-[#03130E]/85 px-4 py-2.5">
             <div className="flex items-center gap-1.5">
@@ -155,30 +156,29 @@ export function StoreShowcaseSection() {
           <p className="mt-3 text-center font-body text-xs text-[#A4BCB2]">
             لقطة من سوق تركيا؛ قد تختلف الأسعار والمنتجات المتاحة حسب الدولة والوقت.
           </p>
-        </div>
+        </Reveal>
 
         {/* 4-Step Editorial Flow */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {STORE_STEPS.map((step) => {
+          {STORE_STEPS.map((step, idx) => {
             const Icon = step.icon;
             return (
-              <div
-                key={step.num}
-                className="glass-emerald relative rounded-2xl p-5 transition-colors hover:border-[#1BC48E]/40"
-              >
-                <div className="mb-4 flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E7C5B]/22 text-[#28D49E]">
-                    <Icon className="h-5 w-5" />
+              <Reveal key={step.num} delay={idx * 0.06}>
+                <div className="glass-emerald relative h-full rounded-2xl p-5 transition-colors hover:border-[#1BC48E]/40">
+                  <div className="mb-4 flex items-center justify-between">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E7C5B]/22 text-[#28D49E]">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="font-ui text-xs font-extrabold text-[#DFB963]/75" dir="ltr">
+                      {step.num}
+                    </span>
                   </div>
-                  <span className="font-ui text-xs font-extrabold text-[#DFB963]/75" dir="ltr">
-                    {step.num}
-                  </span>
+                  <h3 className="font-ui text-base font-bold text-[#F6F2E9]">{step.title}</h3>
+                  <p className="mt-2 font-body text-[14.5px] leading-[1.8] text-[#C8DBD2] sm:text-[15px]">
+                    {step.desc}
+                  </p>
                 </div>
-                <h3 className="font-ui text-base font-bold text-[#F6F2E9]">{step.title}</h3>
-                <p className="mt-2 font-body text-[14.5px] leading-[1.8] text-[#C8DBD2] sm:text-[15px]">
-                  {step.desc}
-                </p>
-              </div>
+              </Reveal>
             );
           })}
         </div>

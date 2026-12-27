@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { TiltCard } from './TiltCard';
+import { Reveal } from './Reveal';
 import { triggerHaptic } from '../utils/haptics';
 
 const PILLARS = [
@@ -60,7 +61,7 @@ export function EarningsSimulatorSection() {
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header + Highlight Card "عمولة تصل إلى 37%" */}
-        <div className="mb-12 grid items-center gap-6 lg:grid-cols-12">
+        <Reveal className="mb-12 grid items-center gap-6 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#03130E]/80 px-3.5 py-1">
               <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
@@ -96,33 +97,35 @@ export function EarningsSimulatorSection() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* 4 Pillars */}
         <div className="mb-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {PILLARS.map((pillar) => {
+          {PILLARS.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
-              <TiltCard key={pillar.title} className="glass-emerald rounded-2xl p-5">
-                <div className="mb-4 flex items-center justify-between gap-2">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DFB963]/24 bg-[#03130E]/80 text-[#F4DC96]">
-                    <Icon className="h-5 w-5" />
+              <Reveal key={pillar.title} delay={idx * 0.06}>
+                <TiltCard className="glass-emerald h-full rounded-2xl p-5">
+                  <div className="mb-4 flex items-center justify-between gap-2">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DFB963]/24 bg-[#03130E]/80 text-[#F4DC96]">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="rounded-full border border-[#1BC48E]/30 bg-[#0A3024]/80 px-2.5 py-0.5 font-ui text-[10px] font-semibold text-[#28D49E]">
+                      {pillar.badge}
+                    </span>
                   </div>
-                  <span className="rounded-full border border-[#1BC48E]/30 bg-[#0A3024]/80 px-2.5 py-0.5 font-ui text-[10px] font-semibold text-[#28D49E]">
-                    {pillar.badge}
-                  </span>
-                </div>
-                <h3 className="font-ui text-base font-bold text-[#F6F2E9]">{pillar.title}</h3>
-                <p className="mt-2 font-body text-[14.5px] leading-[1.8] text-[#D7E5DE] sm:text-[15.5px]">
-                  {pillar.desc}
-                </p>
-              </TiltCard>
+                  <h3 className="font-ui text-base font-bold text-[#F6F2E9]">{pillar.title}</h3>
+                  <p className="mt-2 font-body text-[14.5px] leading-[1.8] text-[#D7E5DE] sm:text-[15.5px]">
+                    {pillar.desc}
+                  </p>
+                </TiltCard>
+              </Reveal>
             );
           })}
         </div>
 
         {/* Interactive USD ($) Income Simulator */}
-        <div className="glass-emerald-strong rounded-3xl p-6 sm:p-8 md:p-10">
+        <Reveal delay={0.1} className="glass-emerald-strong rounded-3xl p-6 sm:p-8 md:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             {/* Slider Side */}
             <div className="lg:col-span-7">
@@ -249,7 +252,7 @@ export function EarningsSimulatorSection() {
               <strong className="text-[#E3ECE8]">تنويه رسمي:</strong> هذه الأرقام تقديرية وتوضيحية للربح بالتجزئة فقط ولا تُعد ضماناً لدخل ثابت. تختلف النتائج الفعلية حسب تفاعل الجمهور، جودة المحتوى، السوق المستهدف، والالتزام بشروط الخطة التسويقية المعتمدة من شركة DXN.
             </p>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

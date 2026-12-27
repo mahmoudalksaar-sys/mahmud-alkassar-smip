@@ -11,6 +11,7 @@ import {
   Leaf,
 } from 'lucide-react';
 import { TiltCard } from './TiltCard';
+import { Reveal } from './Reveal';
 import { triggerHaptic } from '../utils/haptics';
 
 interface ProductItem {
@@ -169,7 +170,7 @@ export function TransformationProductsSection() {
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header */}
-        <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <Reveal className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#062018]/80 px-3.5 py-1">
               <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
@@ -188,7 +189,7 @@ export function TransformationProductsSection() {
           <p className="max-w-md font-body text-[15px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
             الفارق الجوهري لا يكمن في عدد المشاهدات فقط، بل في بناء نموذج استهلاكي طبيعي يعيد جمهورك إليه شهراً بعد شهر.
           </p>
-        </div>
+        </Reveal>
 
         {/* Scroll-Linked Comparison Chart */}
         <div
@@ -310,7 +311,7 @@ export function TransformationProductsSection() {
         </div>
 
         {/* Featured Spotlight: الفطر الريشي الأحمر (Ganoderma Lucidum) with Animated Luxury Border Sheen */}
-        <div className="luxury-border-glow mb-14">
+        <Reveal delay={0.08} className="luxury-border-glow mb-14">
           <div className="luxury-border-inner overflow-hidden bg-gradient-to-bl from-[#082B20] via-[#051F17] to-[#03130E]">
             <div className="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
             <div className="lg:col-span-5">
@@ -360,10 +361,10 @@ export function TransformationProductsSection() {
             </div>
           </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* 4 Clickable DXN Product Cards (Mobile Swipe Snap Carousel + Desktop Grid) */}
-        <div className="mb-16">
+        <Reveal delay={0.06} className="mb-16">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl">
@@ -439,10 +440,10 @@ export function TransformationProductsSection() {
               />
             ))}
           </div>
-        </div>
+        </Reveal>
 
         {/* Responsive Comparison: Stacked Cards on Mobile, Table on Desktop */}
-        <div>
+        <Reveal delay={0.06}>
           <h3 className="mb-6 font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl">
             لماذا يختار المؤثرون <span className="text-gold-gradient">نموذج SMIP</span>؟
           </h3>
@@ -507,7 +508,7 @@ export function TransformationProductsSection() {
               </tbody>
             </table>
           </div>
-        </div>
+        </Reveal>
       </div>
 
       {/* Product Quick-View Modal with Ready Reel & Story Creator Ideas */}

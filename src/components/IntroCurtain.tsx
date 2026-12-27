@@ -18,6 +18,20 @@ export function IntroCurtain({ onComplete }: { onComplete: () => void }) {
   const [index, setIndex] = useState(0);
   const [exiting, setExiting] = useState(false);
 
+  const finishIntro = () => {
+    if (exiting) return;
+    setExiting(true);
+    try {
+      window.sessionStorage.setItem('mahmud-smip-intro-seen', '1');
+    } catch {
+      // Ignore storage errors
+    }
+    window.setTimeout(() => {
+      document.body.style.overflow = '';
+      onComplete();
+    }, 680);
+  };
+
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -33,16 +47,12 @@ export function IntroCurtain({ onComplete }: { onComplete: () => void }) {
       if (index < SEQUENCE.length - 1) {
         setIndex((i) => i + 1);
       } else {
-        setExiting(true);
-        window.setTimeout(() => {
-          document.body.style.overflow = '';
-          onComplete();
-        }, 720);
+        finishIntro();
       }
     }, current.duration);
 
     return () => window.clearTimeout(timer);
-  }, [index, exiting, onComplete]);
+  }, [index, exiting]);
 
   const current = SEQUENCE[index];
   const pct = ((index + 1) / SEQUENCE.length) * 100;
@@ -124,14 +134,24 @@ export function IntroCurtain({ onComplete }: { onComplete: () => void }) {
             </AnimatePresence>
           </div>
 
-          {/* Slim Gold-Emerald Progress Bar */}
-          <div className="relative z-10 mt-10 w-48 overflow-hidden rounded-full bg-[#F6F2E9]/10 p-[1px]">
-            <motion.div
-              className="h-1 rounded-full bg-gradient-to-l from-[#1BC48E] via-[#DFB963] to-[#F7E5AE]"
-              initial={{ width: '0%' }}
-              animate={{ width: `${pct}%` }}
-              transition={{ duration: 0.18, ease: 'easeOut' }}
-            />
+          {/* Slim Gold-Emerald Progress Bar + Subtle Skip Option */}
+          <div className="relative z-10 mt-10 flex flex-col items-center gap-4">
+            <div className="w-48 overflow-hidden rounded-full bg-[#F6F2E9]/10 p-[1px]">
+              <motion.div
+                className="h-1 rounded-full bg-gradient-to-l from-[#1BC48E] via-[#DFB963] to-[#F7E5AE]"
+                initial={{ width: '0%' }}
+                animate={{ width: `${pct}%` }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={finishIntro}
+              className="rounded-full border border-[#DFB963]/20 bg-[#062018]/65 px-3.5 py-1 font-ui text-[11px] font-medium text-[#A4BCB2] transition-colors hover:border-[#DFB963]/45 hover:text-[#F6F2E9] cursor-pointer"
+            >
+              تخطي المقدمة
+            </button>
           </div>
         </motion.div>
       )}

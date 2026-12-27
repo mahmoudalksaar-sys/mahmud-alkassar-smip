@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { BRAND_CONFIG } from '../config';
 import { TiltCard } from './TiltCard';
+import { Reveal } from './Reveal';
 
 const WHAT_YOU_GET = [
   {
@@ -78,7 +79,7 @@ export function SmipProgramSection() {
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header */}
-        <div className="mb-12 max-w-3xl">
+        <Reveal className="mb-12 max-w-3xl">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#03130E]/75 px-3.5 py-1">
             <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
               02
@@ -94,12 +95,12 @@ export function SmipProgramSection() {
           <p className="mt-3 font-body text-[15.5px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
             منظومة رسمية صُمّمت خصيصاً لصناع المحتوى والمؤثرين لتمكينهم من بناء أصل تجاري حقيقي دون أعباء تشغيلية.
           </p>
-        </div>
+        </Reveal>
 
         {/* Editorial Split Grid: What You Get vs Values & Markets */}
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Right Column (7 cols): ما لك */}
-          <div className="lg:col-span-7">
+          <Reveal delay={0.06} className="lg:col-span-7">
             <div className="mb-4 flex items-center gap-2 font-ui text-sm font-bold text-[#28D49E]">
               <Sparkles className="h-4 w-4" />
               <span>ما لك في المبادرة</span>
@@ -124,10 +125,10 @@ export function SmipProgramSection() {
                 );
               })}
             </div>
-          </div>
+          </Reveal>
 
           {/* Left Column (5 cols): ما عليك + الأسواق المتاحة */}
-          <div className="flex flex-col gap-6 lg:col-span-5">
+          <Reveal delay={0.14} className="flex flex-col gap-6 lg:col-span-5">
             {/* Values Card */}
             <div className="glass-emerald-strong rounded-3xl p-6">
               <div className="mb-4 flex items-center gap-2 font-ui text-sm font-bold text-[#F4DC96]">
@@ -190,7 +191,7 @@ export function SmipProgramSection() {
                 </p>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -16,6 +16,7 @@ import {
 import { BRAND_CONFIG, buildWhatsAppUrl } from '../config';
 import { DxnOfficialLogo } from './DxnOfficialLogo';
 import { MagneticButton } from './MagneticButton';
+import { Reveal } from './Reveal';
 import { triggerHaptic } from '../utils/haptics';
 
 // Exact 10 Approved Official FAQs ONLY
@@ -176,7 +177,7 @@ export function FaqApplySection() {
         className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#051C14] py-20 sm:py-28"
       >
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <div className="mb-10 text-center">
+          <Reveal className="mb-10 text-center">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#03130E]/80 px-3.5 py-1">
               <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
                 06
@@ -189,9 +190,9 @@ export function FaqApplySection() {
             <h2 className="font-display text-3xl font-bold text-[#F6F2E9] sm:text-4xl md:text-5xl">
               كل ما تحتاج معرفته <span className="text-gold-gradient">بشفافية كاملة</span>
             </h2>
-          </div>
+          </Reveal>
 
-          <div className="space-y-3">
+          <Reveal delay={0.08} className="space-y-3">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openIdx === idx;
               return (
@@ -247,7 +248,7 @@ export function FaqApplySection() {
                 </div>
               );
             })}
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -263,7 +264,7 @@ export function FaqApplySection() {
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
           {/* 3-Step Official Admission & Google Meet Flow */}
-          <div className="mb-10">
+          <Reveal className="mb-10">
             <div className="mb-6 text-center">
               <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#1BC48E]/35 bg-[#062018]/85 px-4 py-1.5">
                 <Video className="h-3.5 w-3.5 text-[#28D49E]" />
@@ -304,9 +305,9 @@ export function FaqApplySection() {
                 );
               })}
             </div>
-          </div>
+          </Reveal>
 
-          <div className="grid gap-8 lg:grid-cols-12">
+          <Reveal delay={0.1} className="grid gap-8 lg:grid-cols-12">
             {/* Owner Bio & Share Card */}
             <div className="flex flex-col justify-between gap-6 lg:col-span-5">
               <div className="glass-emerald-strong rounded-3xl p-6 sm:p-7">
@@ -613,7 +614,7 @@ export function FaqApplySection() {
               </form>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

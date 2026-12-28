@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: var(--active-font-display, "El Messiri", "Alexandria", sans-serif);
-  --font-ui: var(--active-font-ui, "Alexandria", "El Messiri", sans-serif);
+  --font-display: var(--active-font-display, "Readex Pro", "Alexandria", sans-serif);
+  --font-ui: var(--active-font-ui, "Alexandria", "Readex Pro", sans-serif);
   --font-body: var(--active-font-body, "Alexandria", sans-serif);
 
   --color-obsidian: #03130E;
@@ -17,16 +17,16 @@
   --color-sage-muted: #A4BCB2;
 }
 
-/* Royal Luxury Typography (AR: El Messiri Display + Alexandria UI/Body | EN: Playfair Display + Plus Jakarta Sans) */
+/* Luxury Typography (AR: Readex Pro Display + Alexandria UI/Body | EN: Plus Jakarta Sans) */
 :root,
 html[lang="ar"] {
-  --active-font-display: "El Messiri", "Alexandria", sans-serif;
-  --active-font-ui: "Alexandria", "El Messiri", sans-serif;
+  --active-font-display: "Readex Pro", "Alexandria", sans-serif;
+  --active-font-ui: "Alexandria", "Readex Pro", sans-serif;
   --active-font-body: "Alexandria", sans-serif;
 }
 
 html[lang="en"] {
-  --active-font-display: "Playfair Display", "Plus Jakarta Sans", serif;
+  --active-font-display: "Plus Jakarta Sans", sans-serif;
   --active-font-ui: "Plus Jakarta Sans", sans-serif;
   --active-font-body: "Plus Jakarta Sans", sans-serif;
 }

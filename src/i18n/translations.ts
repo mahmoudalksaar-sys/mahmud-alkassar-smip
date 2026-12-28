@@ -397,7 +397,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       titlePrefix: 'هل حسابي يناسب',
       titleHighlight: 'برنامج المؤثرين SMIP',
       titleSuffix: '؟',
-      lead: 'سواء تجاوزت حاجز 50,000 متابع على إحدى المنصات للتأهل لرابط ومتجر المؤثرين الرسمي (SMIP)، أو كنت صاحب حساب متفاعل صاعد تبحث عن مسارنا التدريبي الخاص — المهم هو المصداقية وجودة المحتوى.',
+      lead: 'صُمّم برنامج دعم المؤثرين (SMIP) لصنّاع المحتوى الذين يمتلكون 50,000 متابع فأكثر على إحدى منصات التواصل الاجتماعي، ممن يجمعون بين المصداقية، جودة المحتوى، والتفاعل الحقيقي مع الجمهور.',
       profiles: [
         {
           title: 'لايف ستايل ويوميات',
@@ -1032,7 +1032,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       titlePrefix: 'Is My Account Right for',
       titleHighlight: 'DXN SMIP',
       titleSuffix: '?',
-      lead: 'Whether you have 50,000+ followers on a platform to qualify for the official SMIP influencer storefront link, or you are a growing creator joining our specialized training track — authenticity and content quality come first.',
+      lead: 'The DXN Social Media Influencer Program (SMIP) is designed for content creators with at least 50,000 followers on any social media platform who combine authenticity, content quality, and genuine audience engagement.',
       profiles: [
         {
           title: 'Lifestyle & Daily Vlogs',

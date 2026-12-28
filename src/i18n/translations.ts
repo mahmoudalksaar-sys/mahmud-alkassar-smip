@@ -260,6 +260,7 @@ export interface SiteTranslations {
     fullNameLabel: string;
     fullNamePlaceholder: string;
     applicantEmailLabel: string;
+    applicantEmailHint: string;
     applicantEmailPlaceholder: string;
     countryLabel: string;
     countries: string[];
@@ -892,7 +893,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         '* تقديم الطلب هو لحجز لقاء تعريفي وشرح التفاصيل المالية المعتمدة فقط، ولا يُعدّ تسجيلاً ملزماً في العضوية (يُشترط بلوغ السن القانونية).',
       fullNameLabel: 'الاسم الكامل *',
       fullNamePlaceholder: 'مثال: أحمد العلي',
-      applicantEmailLabel: 'بريدك الإلكتروني (لاستلام رابط Google Meet) *',
+      applicantEmailLabel: 'بريدك الإلكتروني لاستلام رابط Google Meet *',
+      applicantEmailHint: 'سيصلك تأكيد فوري بالطلب ثم دعوة الاجتماع مباشرة على بريدك الإلكتروني.',
       applicantEmailPlaceholder: 'name@example.com',
       countryLabel: 'الدولة *',
       countries: [
@@ -1548,7 +1550,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         '* Submitting this form schedules an introductory briefing and official financial walkthrough only; it is not a binding membership registration (legal age required).',
       fullNameLabel: 'Full Name *',
       fullNamePlaceholder: 'e.g., Alex Morgan',
-      applicantEmailLabel: 'Your Email Address (to receive Google Meet link) *',
+      applicantEmailLabel: 'Your Email Address for the Google Meet Link *',
+      applicantEmailHint: 'You will receive instant confirmation plus your Google Meet invitation directly by email.',
       applicantEmailPlaceholder: 'name@example.com',
       countryLabel: 'Country *',
       countries: [

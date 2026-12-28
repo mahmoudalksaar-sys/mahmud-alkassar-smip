@@ -70,7 +70,7 @@ export function FaqApplySection() {
   const [isCustomTime, setIsCustomTime] = useState(false);
   const [customDate, setCustomDate] = useState('');
   const [customTime, setCustomTime] = useState('');
-  const [contactChannel, setContactChannel] = useState<'email' | 'whatsapp'>('email');
+  const [contactChannel, setContactChannel] = useState<'email' | 'whatsapp'>('whatsapp');
   const [isSendingEmail, setIsSendingEmail] = useState(false);
   const [emailError, setEmailError] = useState<string | null>(null);
   const [submittedChannel, setSubmittedChannel] = useState<'whatsapp' | 'email' | null>(null);
@@ -138,7 +138,7 @@ export function FaqApplySection() {
     f.whatsappBodyIntro,
     '',
     `• ${f.whatsappFieldName}: ${fullName.trim() || f.whatsappDefaultName}`,
-    ...(applicantEmail.trim()
+    ...(contactChannel === 'email' && applicantEmail.trim()
       ? [`• ${isRtl ? 'البريد الإلكتروني' : 'Email'}: ${applicantEmail.trim()}`]
       : []),
     `• ${f.whatsappFieldCountry}: ${selectedCountry}`,
@@ -391,13 +391,13 @@ export function FaqApplySection() {
                   </div>
 
                   {/* 3 Direct Mentorship Promises */}
-                  <ul className="space-y-2.5 pt-1">
+                  <ul className="space-y-3 pt-1">
                     {f.ownerBullets.map((bullet) => (
                       <li
                         key={bullet}
-                        className="flex items-start gap-2.5 font-body text-[13.5px] leading-[1.7] text-[#DCE7E1]"
+                        className="flex items-start gap-2.5 font-ui text-[14px] font-medium leading-[1.75] text-[#DCE7E1]"
                       >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#28D49E]" />
+                        <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#28D49E]" />
                         <span>{bullet}</span>
                       </li>
                     ))}
@@ -408,9 +408,9 @@ export function FaqApplySection() {
                 <div className="mt-6 space-y-2.5">
                   <a
                     href={buildMailtoUrl(f.directEmailSubject, f.directMessageText)}
-                    className="bento-sub-pill flex w-full items-center justify-between gap-2 rounded-xl px-4 py-2.5 font-ui text-xs font-semibold text-[#F6F2E9] transition-colors hover:border-[#DFB963]/55"
+                    className="bento-sub-pill flex w-full items-center justify-between gap-2 rounded-xl px-4 py-3 font-ui text-[13.5px] font-semibold text-[#F6F2E9] transition-colors hover:border-[#DFB963]/55"
                   >
-                    <span className="inline-flex items-center gap-2" dir="ltr">
+                    <span className="inline-flex items-center gap-2.5" dir="ltr">
                       <Mail className="h-4 w-4 shrink-0 text-[#DFB963]" />
                       <span>{BRAND_CONFIG.email}</span>
                     </span>
@@ -505,11 +505,11 @@ export function FaqApplySection() {
                     />
 
                     {/* Row 1: Full Name + Country */}
-                    <div className="grid gap-3.5 sm:grid-cols-2">
+                    <div className="grid gap-4 sm:grid-cols-2">
                       <div>
                         <label
                           htmlFor="fullName"
-                          className="mb-1.5 block font-ui text-xs font-semibold text-[#C8DBD2]"
+                          className="gateway-label mb-2 block font-ui text-[13px] font-semibold"
                         >
                           {f.fullNameLabel}
                         </label>
@@ -520,14 +520,14 @@ export function FaqApplySection() {
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
                           placeholder={f.fullNamePlaceholder}
-                          className="w-full rounded-xl border border-[#DFB963]/22 bg-[#03130E]/82 px-4 py-3 font-body text-sm text-[#F6F2E9] placeholder-[#A4BCB2]/50 outline-none transition-colors focus:border-[#DFB963]"
+                          className="gateway-field w-full rounded-xl px-4 py-3.5 font-ui text-[14.5px] font-medium outline-none transition-all"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="country"
-                          className="mb-1.5 block font-ui text-xs font-semibold text-[#C8DBD2]"
+                          className="gateway-label mb-2 block font-ui text-[13px] font-semibold"
                         >
                           {f.countryLabel}
                         </label>
@@ -535,7 +535,7 @@ export function FaqApplySection() {
                           id="country"
                           value={countryIdx}
                           onChange={(e) => setCountryIdx(Number(e.target.value))}
-                          className="w-full rounded-xl border border-[#DFB963]/22 bg-[#03130E]/82 px-4 py-3 font-body text-sm text-[#F6F2E9] outline-none transition-colors focus:border-[#DFB963]"
+                          className="gateway-field w-full rounded-xl px-4 py-3.5 font-ui text-[14.5px] font-medium outline-none transition-all"
                         >
                           {f.countries.map((c, idx) => (
                             <option key={c} value={idx} className="bg-[#03130E]">
@@ -546,31 +546,11 @@ export function FaqApplySection() {
                       </div>
                     </div>
 
-                    {/* Row 2: Always-visible Email Field for Google Meet Link */}
-                    <div>
-                      <label
-                        htmlFor="applicantEmail"
-                        className="mb-1.5 block font-ui text-xs font-semibold text-[#C8DBD2]"
-                      >
-                        {f.applicantEmailLabel}
-                      </label>
-                      <input
-                        id="applicantEmail"
-                        type="email"
-                        required
-                        dir="ltr"
-                        value={applicantEmail}
-                        onChange={(e) => setApplicantEmail(e.target.value)}
-                        placeholder={f.applicantEmailPlaceholder}
-                        className="w-full rounded-xl border border-[#DFB963]/22 bg-[#03130E]/82 px-4 py-3 text-left font-ui text-sm text-[#F6F2E9] placeholder-[#A4BCB2]/50 outline-none transition-colors focus:border-[#DFB963]"
-                      />
-                    </div>
-
-                    {/* Row 3: Main Account URL */}
+                    {/* Row 2: Main Account URL */}
                     <div>
                       <label
                         htmlFor="accountUrl"
-                        className="mb-1.5 block font-ui text-xs font-semibold text-[#C8DBD2]"
+                        className="gateway-label mb-2 block font-ui text-[13px] font-semibold"
                       >
                         {f.accountUrlLabel}
                       </label>
@@ -582,16 +562,16 @@ export function FaqApplySection() {
                         value={accountUrl}
                         onChange={(e) => setAccountUrl(e.target.value)}
                         placeholder="https://instagram.com/yourhandle"
-                        className="w-full rounded-xl border border-[#DFB963]/22 bg-[#03130E]/82 px-4 py-3 text-left font-ui text-sm text-[#F6F2E9] placeholder-[#A4BCB2]/50 outline-none transition-colors focus:border-[#DFB963]"
+                        className="gateway-field w-full rounded-xl px-4 py-3.5 text-left font-ui text-[14.5px] font-medium outline-none transition-all"
                       />
                     </div>
 
-                    {/* Row 4: Content Niche + Approximate Followers Dropdowns */}
-                    <div className="grid gap-3.5 sm:grid-cols-2">
+                    {/* Row 3: Content Niche + Approximate Followers Dropdowns */}
+                    <div className="grid gap-4 sm:grid-cols-2">
                       <div>
                         <label
                           htmlFor="niche"
-                          className="mb-1.5 block font-ui text-xs font-semibold text-[#C8DBD2]"
+                          className="gateway-label mb-2 block font-ui text-[13px] font-semibold"
                         >
                           {f.nicheLabel}
                         </label>
@@ -599,7 +579,7 @@ export function FaqApplySection() {
                           id="niche"
                           value={nicheIdx}
                           onChange={(e) => setNicheIdx(Number(e.target.value))}
-                          className="w-full rounded-xl border border-[#DFB963]/22 bg-[#03130E]/82 px-4 py-3 font-body text-sm text-[#F6F2E9] outline-none transition-colors focus:border-[#DFB963]"
+                          className="gateway-field w-full rounded-xl px-4 py-3.5 font-ui text-[14.5px] font-medium outline-none transition-all"
                         >
                           {f.niches.map((n, idx) => (
                             <option key={n} value={idx} className="bg-[#03130E]">
@@ -612,7 +592,7 @@ export function FaqApplySection() {
                       <div>
                         <label
                           htmlFor="followersTier"
-                          className="mb-1.5 block font-ui text-xs font-semibold text-[#C8DBD2]"
+                          className="gateway-label mb-2 block font-ui text-[13px] font-semibold"
                         >
                           {f.followersLabel}
                         </label>
@@ -620,7 +600,7 @@ export function FaqApplySection() {
                           id="followersTier"
                           value={followersIdx}
                           onChange={(e) => setFollowersIdx(Number(e.target.value))}
-                          className="w-full rounded-xl border border-[#DFB963]/22 bg-[#03130E]/82 px-4 py-3 font-ui text-sm text-[#F6F2E9] outline-none transition-colors focus:border-[#DFB963]"
+                          className="gateway-field w-full rounded-xl px-4 py-3.5 font-ui text-[14.5px] font-medium tabular-nums outline-none transition-all"
                         >
                           {f.followerTiers.map((tier, idx) => (
                             <option key={tier} value={idx} className="bg-[#03130E]">
@@ -631,10 +611,10 @@ export function FaqApplySection() {
                       </div>
                     </div>
 
-                    {/* Row 5: Preferred Meeting Time Pills + Optional Custom Date & Time */}
+                    {/* Row 4: Preferred Meeting Time Pills + Optional Custom Date & Time */}
                     <div>
-                      <span className="mb-2 inline-flex items-center gap-1.5 font-ui text-xs font-semibold text-[#C8DBD2]">
-                        <Clock className="h-3.5 w-3.5 text-[#DFB963]" />
+                      <span className="gateway-label mb-2 inline-flex items-center gap-1.5 font-ui text-[13px] font-semibold">
+                        <Clock className="h-4 w-4 text-[#DFB963]" />
                         <span>{f.meetTimeLabel}</span>
                       </span>
                       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -649,7 +629,7 @@ export function FaqApplySection() {
                                 setIsCustomTime(false);
                                 setMeetTimeIdx(idx);
                               }}
-                              className={`rounded-xl px-2 py-2.5 font-ui text-[11.5px] font-bold transition-all cursor-pointer ${
+                              className={`rounded-xl px-2 py-2.5 font-ui text-[12px] font-bold transition-all cursor-pointer ${
                                 active ? 'gateway-pill-active-gold' : 'gateway-pill-idle'
                               }`}
                             >
@@ -665,7 +645,7 @@ export function FaqApplySection() {
                             setIsCustomTime(true);
                           }}
                           aria-expanded={isCustomTime}
-                          className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 font-ui text-[11.5px] font-bold transition-all cursor-pointer ${
+                          className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 font-ui text-[12px] font-bold transition-all cursor-pointer ${
                             isCustomTime ? 'gateway-pill-active-emerald' : 'gateway-pill-idle'
                           }`}
                         >
@@ -683,26 +663,26 @@ export function FaqApplySection() {
                             transition={{ duration: 0.22 }}
                             className="overflow-hidden"
                           >
-                            <div className="gateway-inset-box mt-2.5 rounded-2xl p-3.5">
-                              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-                                <span className="font-ui text-[11.5px] font-bold text-[#F4DC96]">
+                            <div className="gateway-inset-box mt-3 rounded-2xl p-4">
+                              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                                <span className="font-ui text-[13px] font-bold text-[#F4DC96]">
                                   {f.customTimeHeading}
                                 </span>
                                 {localTimezone && (
                                   <span
                                     dir="ltr"
-                                    className="rounded-full border border-[#1BC48E]/30 bg-[#1BC48E]/10 px-2.5 py-0.5 font-ui text-[10px] font-semibold text-[#28D49E]"
+                                    className="rounded-full border border-[#1BC48E]/30 bg-[#1BC48E]/10 px-2.5 py-0.5 font-ui text-[11px] font-semibold text-[#28D49E]"
                                   >
                                     {localTimezone}
                                   </span>
                                 )}
                               </div>
 
-                              <div className="grid gap-2.5 sm:grid-cols-2">
+                              <div className="grid gap-3 sm:grid-cols-2">
                                 <div>
                                   <label
                                     htmlFor="customMeetDate"
-                                    className="mb-1 block font-ui text-[11px] font-semibold text-[#C8DBD2]"
+                                    className="gateway-label mb-1.5 block font-ui text-[12px] font-semibold"
                                   >
                                     {f.customDateLabel}
                                   </label>
@@ -713,14 +693,14 @@ export function FaqApplySection() {
                                     dir="ltr"
                                     value={customDate}
                                     onChange={(e) => setCustomDate(e.target.value)}
-                                    className="gateway-datetime-input w-full rounded-xl border border-[#DFB963]/28 bg-[#03130E]/85 px-3 py-2 font-ui text-xs text-[#F6F2E9] outline-none transition-colors focus:border-[#DFB963]"
+                                    className="gateway-field gateway-datetime-input w-full rounded-xl px-3.5 py-2.5 font-ui text-[14px] font-medium tabular-nums outline-none transition-all"
                                   />
                                 </div>
 
                                 <div>
                                   <label
                                     htmlFor="customMeetHour"
-                                    className="mb-1 block font-ui text-[11px] font-semibold text-[#C8DBD2]"
+                                    className="gateway-label mb-1.5 block font-ui text-[12px] font-semibold"
                                   >
                                     {f.customHourLabel}
                                   </label>
@@ -730,7 +710,7 @@ export function FaqApplySection() {
                                     dir="ltr"
                                     value={customTime}
                                     onChange={(e) => setCustomTime(e.target.value)}
-                                    className="gateway-datetime-input w-full rounded-xl border border-[#DFB963]/28 bg-[#03130E]/85 px-3 py-2 font-ui text-xs text-[#F6F2E9] outline-none transition-colors focus:border-[#DFB963]"
+                                    className="gateway-field gateway-datetime-input w-full rounded-xl px-3.5 py-2.5 font-ui text-[14px] font-medium tabular-nums outline-none transition-all"
                                   />
                                 </div>
                               </div>
@@ -740,9 +720,9 @@ export function FaqApplySection() {
                       </AnimatePresence>
                     </div>
 
-                    {/* Row 6: Delivery Method Toggle (Direct In-Site Email vs WhatsApp) */}
+                    {/* Row 5: Delivery Method Toggle (WhatsApp vs Direct In-Site Email) */}
                     <div>
-                      <span className="mb-2 block font-ui text-xs font-semibold text-[#C8DBD2]">
+                      <span className="gateway-label mb-2 block font-ui text-[13px] font-semibold">
                         {f.contactChannelLabel}
                       </span>
                       <div className="grid grid-cols-1 gap-2.5 min-[440px]:grid-cols-2">
@@ -752,7 +732,8 @@ export function FaqApplySection() {
                             triggerHaptic(8);
                             setContactChannel('email');
                           }}
-                          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-ui text-xs font-bold transition-all cursor-pointer ${
+                          aria-expanded={contactChannel === 'email'}
+                          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-ui text-[13px] font-bold transition-all cursor-pointer ${
                             contactChannel === 'email'
                               ? 'gateway-pill-active-gold'
                               : 'gateway-pill-idle'
@@ -768,7 +749,7 @@ export function FaqApplySection() {
                             triggerHaptic(8);
                             setContactChannel('whatsapp');
                           }}
-                          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-ui text-xs font-bold transition-all cursor-pointer ${
+                          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-ui text-[13px] font-bold transition-all cursor-pointer ${
                             contactChannel === 'whatsapp'
                               ? 'gateway-pill-active-emerald'
                               : 'gateway-pill-idle'
@@ -778,6 +759,52 @@ export function FaqApplySection() {
                           <span>{f.channelPhoneLabel}</span>
                         </button>
                       </div>
+
+                      {/* Conditional Creator Email Field — Reveals Smoothly Directly BELOW the Two Buttons */}
+                      <AnimatePresence initial={false}>
+                        {contactChannel === 'email' && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                            className="overflow-hidden"
+                          >
+                            <div className="gateway-email-reveal mt-3 rounded-2xl p-4">
+                              <div className="mb-2.5 flex items-start gap-2.5">
+                                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#DFB963]/35 bg-[#DFB963]/14 text-[#F4DC96]">
+                                  <Mail className="h-4 w-4" />
+                                </div>
+                                <div className="min-w-0">
+                                  <label
+                                    htmlFor="applicantEmail"
+                                    className="gateway-label block font-display text-[13.5px] font-bold leading-snug"
+                                  >
+                                    {f.applicantEmailLabel}
+                                  </label>
+                                  <p className="mt-0.5 font-ui text-[12px] leading-relaxed text-[#A4BCB2]">
+                                    {f.applicantEmailHint}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="relative">
+                                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#DFB963]" />
+                                <input
+                                  id="applicantEmail"
+                                  type="email"
+                                  required={contactChannel === 'email'}
+                                  dir="ltr"
+                                  value={applicantEmail}
+                                  onChange={(e) => setApplicantEmail(e.target.value)}
+                                  placeholder={f.applicantEmailPlaceholder}
+                                  className="gateway-field w-full rounded-xl py-3.5 pl-10 pr-4 text-left font-ui text-[15px] font-medium outline-none transition-all"
+                                />
+                              </div>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
 
                     {/* Official Note */}

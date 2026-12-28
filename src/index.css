@@ -187,6 +187,33 @@ html[lang="en"] {
   color-scheme: dark;
 }
 
+/* Harmonious Concierge Typography & Crisp Luxury Fields */
+.gateway-label {
+  color: #E3DED2;
+}
+
+.gateway-field {
+  background-color: rgba(3, 19, 14, 0.86);
+  border: 1px solid rgba(223, 185, 99, 0.24);
+  color: #F6F2E9;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.gateway-field::placeholder {
+  color: rgba(164, 188, 178, 0.56);
+}
+
+.gateway-field:focus {
+  border-color: #DFB963;
+  box-shadow: 0 0 0 3px rgba(223, 185, 99, 0.16);
+}
+
+.gateway-email-reveal {
+  background: linear-gradient(155deg, rgba(16, 46, 35, 0.88) 0%, rgba(4, 21, 16, 0.94) 100%);
+  border: 1px solid rgba(223, 185, 99, 0.38);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.26);
+}
+
 /* Zero-Flicker Luxury 3D Tilt Card Surface + Specular Spotlight Sheen (transform-style: flat, GPU-safe) */
 .luxury-card-surface {
   --sheen-x: 50%;
@@ -646,6 +673,32 @@ html[data-theme="light"] #main-content-sheet .gateway-pill-active-emerald {
 
 html[data-theme="light"] #main-content-sheet .gateway-datetime-input {
   color-scheme: light;
+}
+
+html[data-theme="light"] #main-content-sheet .gateway-label {
+  color: #133629 !important;
+}
+
+html[data-theme="light"] #main-content-sheet .gateway-field {
+  background-color: #FFFFFF !important;
+  border-color: rgba(154, 114, 34, 0.28) !important;
+  color: #08241B !important;
+  box-shadow: 0 2px 6px rgba(8, 36, 27, 0.04) !important;
+}
+
+html[data-theme="light"] #main-content-sheet .gateway-field::placeholder {
+  color: #6E887E !important;
+}
+
+html[data-theme="light"] #main-content-sheet .gateway-field:focus {
+  border-color: #B4801E !important;
+  box-shadow: 0 0 0 3px rgba(180, 128, 30, 0.14) !important;
+}
+
+html[data-theme="light"] #main-content-sheet .gateway-email-reveal {
+  background: linear-gradient(155deg, #FFFFFF 0%, #FAF3E2 100%) !important;
+  border-color: rgba(180, 128, 30, 0.4) !important;
+  box-shadow: 0 10px 26px rgba(8, 36, 27, 0.06) !important;
 }
 
 html[data-theme="light"] #main-content-sheet .luxury-border-inner {

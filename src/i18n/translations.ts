@@ -648,7 +648,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       supportTitle: 'دعم متكامل وتوجيه مباشر',
       supportPoints: [
         'لوحة تحكم فورية لتتبع الزيارات والنقرات ومعدلات التحويل والمبيعات والأرباح.',
-        'فرص التأهل للرحلات الدولية التحفيزية والرتب القيادية حتى رتبة السفير الملكي (Royal Ambassador).',
+        'فرص التأهل للرحلات الدولية التحفيزية والرتب القيادية حتى رتبة السفير الملكي (Crown Ambassador).',
         'تدريب وتوجيه مباشر خطوة بخطوة مع محمود الكسار.',
       ],
       valuesTitle: 'الصدق، الشفافية، والمسؤولية',
@@ -744,7 +744,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           desc: 'عمولات الخطة التسويقية المعتمدة عند تحقيق التأهيل الشهري (100 PV)، والذي يمكن تحقيقه من مشتريات جمهورك المؤهلة عبر رابطك دون شراء شخصي.',
         },
         {
-          badge: 'حتى Royal Ambassador',
+          badge: 'حتى Crown Ambassador',
           title: 'المكافآت والحوافز',
           desc: 'ترقيات قيادية، حوافز نقدية، ورحلات دولية تحفيزية وفق شروط الخطة المعتمدة وصولاً إلى رتبة السفير الملكي.',
         },
@@ -860,7 +860,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         },
         {
           q: 'هل يمكن للمؤثر التأهل للرحلات الدولية والوصول إلى رتبة السفير الملكي؟',
-          a: 'نعم. يتمتع المؤثر بجميع الفرص والمزايا المتاحة لأعضاء DXN وفق شروط الخطة التسويقية المعتمدة، بما في ذلك بناء شبكة أعمال، والعمولات والمكافآت، والترقيات والرتب القيادية، والرحلات الدولية التحفيزية، وإمكانية الوصول إلى رتبة السفير الملكي Royal Ambassador عند استيفاء شروط التأهل.',
+          a: 'نعم. يتمتع المؤثر بجميع الفرص والمزايا المتاحة لأعضاء DXN وفق شروط الخطة التسويقية المعتمدة، بما في ذلك بناء شبكة أعمال، والعمولات والمكافآت، والترقيات والرتب القيادية، والرحلات الدولية التحفيزية، وإمكانية الوصول إلى رتبة السفير الملكي Crown Ambassador عند استيفاء شروط التأهل.',
         },
         {
           q: 'هل يمكن للمؤثر الحصول على عينات مجانية من المنتجات؟',
@@ -1049,7 +1049,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'متجر شخصي جاهز (Link in Bio) حتى 12 منتجاً مختاراً دون مخزون أو شحن.',
         'لوحة تحكم فورية لمتابعة النقرات والطلبات والعمولات، وحرية تامة بلا شروط جزائية.',
         'الربح بالتجزئة لا يشترط 100 PV؛ وعمولات الخطة التسويقية تخضع لتأهيل 100 PV الشهري.',
-        'فرص الرحلات الدولية والترقيات القيادية حتى رتبة السفير الملكي (Royal Ambassador).',
+        'فرص الرحلات الدولية والترقيات القيادية حتى رتبة السفير الملكي (Crown Ambassador).',
       ],
       marketsHeading: 'الأسواق المفعّلة حالياً',
       marketsLine: 'الإمارات • السعودية • الكويت • قطر • البحرين • عُمان • الأردن (وباقي الدول قريباً).',
@@ -1368,7 +1368,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       supportTitle: 'Full Support & Direct Mentorship',
       supportPoints: [
         'Real-time dashboard tracking visits, clicks, conversion rates, sales, and earnings.',
-        'Qualification pathways for international incentive trips and leadership ranks up to Royal Ambassador.',
+        'Qualification pathways for international incentive trips and leadership ranks up to Crown Ambassador.',
         'Step-by-step direct training and personal guidance with Mahmud Alkassar.',
       ],
       valuesTitle: 'Honesty, Transparency & Responsibility',
@@ -1464,9 +1464,9 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           desc: 'Standard marketing plan bonuses require 100 PV monthly qualification — which influencers can fulfill via qualifying audience purchases through their link with no personal purchase required.',
         },
         {
-          badge: 'Up to Royal Ambassador',
+          badge: 'Up to Crown Ambassador',
           title: 'Incentives & Awards',
-          desc: 'Leadership promotions, cash bonuses, and international travel incentives under official plan terms up to Royal Ambassador.',
+          desc: 'Leadership promotions, cash bonuses, and international travel incentives under official plan terms up to Crown Ambassador.',
         },
         {
           badge: 'Long-Term Value',
@@ -1579,8 +1579,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           a: 'DXN is currently developing an AI-powered member distribution system. Its mechanics and official details will be announced upon formal launch. This feature is currently in development with no fixed release date.',
         },
         {
-          q: 'Can influencers qualify for international trips and reach Royal Ambassador?',
-          a: 'Yes. Influencers enjoy all opportunities and benefits available to DXN members under the approved marketing plan — including team building, commissions, bonuses, leadership promotions, international incentive trips, and eligibility to reach Royal Ambassador upon meeting qualification criteria.',
+          q: 'Can influencers qualify for international trips and reach Crown Ambassador?',
+          a: 'Yes. Influencers enjoy all opportunities and benefits available to DXN members under the approved marketing plan — including team building, commissions, bonuses, leadership promotions, international incentive trips, and eligibility to reach Crown Ambassador upon meeting qualification criteria.',
         },
         {
           q: 'Can influencers receive complimentary product samples?',
@@ -1769,7 +1769,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'Ready personal storefront (Link in Bio) with up to 12 curated products — zero inventory or shipping.',
         'Live analytics dashboard, 100% voluntary participation, zero cancellation penalties.',
         'Retail profit has no 100 PV requirement; marketing plan bonuses follow standard 100 PV qualification.',
-        'Access to international incentive travel and ranks up to Royal Ambassador.',
+        'Access to international incentive travel and ranks up to Crown Ambassador.',
       ],
       marketsHeading: 'Active Launch Markets',
       marketsLine: 'UAE • Saudi Arabia • Kuwait • Qatar • Bahrain • Oman • Jordan (More countries soon).',

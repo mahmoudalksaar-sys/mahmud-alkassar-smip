@@ -36,7 +36,7 @@ export function ScrollToTopRing() {
           exit={{ opacity: 0, scale: 0.75, y: 14 }}
           transition={{ duration: 0.25 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-6 left-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#062018]/90 text-[#F4DC96] shadow-[0_12px_30px_rgba(0,0,0,0.45)] backdrop-blur-md transition-transform hover:scale-105 cursor-pointer"
+          className="no-print fixed bottom-6 left-5 z-50 hidden h-12 w-12 items-center justify-center rounded-full bg-[#062018]/90 text-[#F4DC96] shadow-[0_12px_30px_rgba(0,0,0,0.45)] backdrop-blur-md transition-transform hover:scale-105 cursor-pointer md:flex"
         >
           <svg className="absolute inset-0 -rotate-90" viewBox="0 0 48 48">
             <circle

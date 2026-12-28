@@ -179,6 +179,11 @@ export function TiltCard({
           className="luxury-card-sheen pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
           style={{ opacity: hovered ? 1 : 0 }}
         />
+        <div
+          aria-hidden="true"
+          className="luxury-card-border-spotlight pointer-events-none absolute inset-0 z-30 rounded-[inherit] transition-opacity duration-300"
+          style={{ opacity: hovered ? 1 : 0 }}
+        />
         <div className="relative z-20 h-full">{children}</div>
       </div>
     </div>

@@ -18,6 +18,7 @@ import {
   CalendarClock,
   UserPlus,
   ExternalLink,
+  FileText,
 } from 'lucide-react';
 import { BRAND_CONFIG, buildMailtoUrl, buildWhatsAppUrl } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -54,7 +55,11 @@ function formatClockTime(hhmm: string, isRtl: boolean): string {
   return `${String(h12).padStart(2, '0')}:${mStr} ${suffix}`;
 }
 
-export function FaqApplySection() {
+interface FaqApplySectionProps {
+  onOpenBrief: () => void;
+}
+
+export function FaqApplySection({ onOpenBrief }: FaqApplySectionProps) {
   const { t, lang, isRtl } = useLanguage();
   const f = t.faqApply;
 
@@ -346,12 +351,24 @@ export function FaqApplySection() {
             <div className="order-2 lg:order-1 lg:col-span-5">
               <div className="bento-gold-card flex h-full flex-col justify-between rounded-3xl p-6 sm:p-7">
                 <div className="space-y-4">
-                  {/* Top Badge */}
-                  <div>
+                  {/* Top Badge + Quick 30s Executive Brief Trigger */}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="bento-sub-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-ui text-xs font-bold text-[#F4DC96]">
                       <Sparkles className="h-3.5 w-3.5 text-[#DFB963]" />
                       <span>{f.gatewayBadge}</span>
                     </span>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        triggerHaptic(10);
+                        onOpenBrief();
+                      }}
+                      className="bento-sub-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-ui text-[11px] font-bold text-[#28D49E] transition-colors hover:border-[#1BC48E]/60 cursor-pointer"
+                    >
+                      <FileText className="h-3.5 w-3.5" />
+                      <span>{t.floating.briefTriggerShort} • PDF</span>
+                    </button>
                   </div>
 
                   {/* Nested Owner + DXN Identity Card */}

@@ -11,6 +11,7 @@ import {
 import { useLanguage } from '../i18n/LanguageContext';
 import { TiltCard } from './TiltCard';
 import { Reveal } from './Reveal';
+import { RollingNumber } from './RollingNumber';
 import { triggerHaptic } from '../utils/haptics';
 
 const PILLAR_ICONS = [ShoppingBag, Network, Crown, Handshake];
@@ -134,12 +135,11 @@ export function EarningsSimulatorSection() {
                     {er.audienceLabel}
                   </span>
                   <div className="flex items-baseline gap-1.5">
-                    <span
-                      className="font-ui text-2xl font-extrabold text-gold-gradient tabular-nums sm:text-3xl"
-                      dir="ltr"
-                    >
-                      {followers.toLocaleString('en-US')}
-                    </span>
+                    <RollingNumber
+                      value={followers}
+                      className="font-ui text-2xl font-extrabold sm:text-3xl"
+                      digitClassName="text-gold-gradient"
+                    />
                     <span className="font-ui text-xs font-medium text-[#A4BCB2]">
                       {er.followersUnit}
                     </span>
@@ -199,32 +199,37 @@ export function EarningsSimulatorSection() {
               <div className="rounded-2xl border border-[#DFB963]/28 bg-gradient-to-b from-[#082B20]/90 to-[#03130E]/95 p-6">
                 <div className="border-b border-[#DFB963]/14 pb-4">
                   <p className="font-ui text-xs text-[#A4BCB2]">{er.monthlyEstimateLabel}</p>
-                  <p
-                    className="mt-1 font-ui text-4xl font-extrabold text-gold-gradient tabular-nums sm:text-5xl"
-                    dir="ltr"
-                  >
-                    ${monthlyUsd.toLocaleString('en-US')}
-                  </p>
+                  <div className="mt-1">
+                    <RollingNumber
+                      value={monthlyUsd}
+                      prefix="$"
+                      className="font-ui text-4xl font-extrabold sm:text-5xl"
+                      digitClassName="text-gold-gradient"
+                    />
+                  </div>
                 </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   <div className="rounded-xl border border-[#DFB963]/14 bg-[#03130E]/75 p-3.5">
                     <p className="font-ui text-[11px] text-[#A4BCB2]">{er.monthlyBuyersLabel}</p>
-                    <p
-                      className="mt-1 font-ui text-lg font-bold text-[#28D49E] tabular-nums"
-                      dir="ltr"
-                    >
-                      {estimatedBuyers.toLocaleString('en-US')}
-                    </p>
+                    <div className="mt-1">
+                      <RollingNumber
+                        value={estimatedBuyers}
+                        className="font-ui text-lg font-bold"
+                        digitClassName="text-[#28D49E]"
+                      />
+                    </div>
                   </div>
                   <div className="rounded-xl border border-[#DFB963]/14 bg-[#03130E]/75 p-3.5">
                     <p className="font-ui text-[11px] text-[#A4BCB2]">{er.annualEstimateLabel}</p>
-                    <p
-                      className="mt-1 font-ui text-lg font-bold text-[#F6F2E9] tabular-nums"
-                      dir="ltr"
-                    >
-                      ${annualUsd.toLocaleString('en-US')}
-                    </p>
+                    <div className="mt-1">
+                      <RollingNumber
+                        value={annualUsd}
+                        prefix="$"
+                        className="font-ui text-lg font-bold"
+                        digitClassName="text-[#F6F2E9]"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Globe, Sun, Moon } from 'lucide-react';
 import { BRAND_CONFIG } from '../config';
@@ -30,9 +30,13 @@ export function Navbar() {
     toggleLang();
   };
 
-  const handleToggleTheme = () => {
+  const handleToggleTheme = (e: MouseEvent<HTMLButtonElement>) => {
     triggerHaptic(10);
-    toggleTheme();
+    const rect = e.currentTarget.getBoundingClientRect();
+    toggleTheme({
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    });
   };
 
   const useLightNavbar = isLight;

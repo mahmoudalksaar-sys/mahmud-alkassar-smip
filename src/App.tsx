@@ -16,6 +16,9 @@ import { RoadmapAboutSection } from './components/RoadmapAboutSection';
 import { FaqApplySection } from './components/FaqApplySection';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { ScrollToTopRing } from './components/ScrollToTopRing';
+import { FloatingChapterRail } from './components/FloatingChapterRail';
+import { MobileBottomDock } from './components/MobileBottomDock';
+import { ExecutiveBriefModal } from './components/ExecutiveBriefModal';
 import { AdminInvitePage } from './components/AdminInvitePage';
 
 function hasSeenIntro(): boolean {
@@ -28,6 +31,7 @@ function hasSeenIntro(): boolean {
 
 export default function App() {
   const [introDone, setIntroDone] = useState<boolean>(() => hasSeenIntro());
+  const [briefOpen, setBriefOpen] = useState(false);
 
   // Dedicated private VIP Google Meet Invitation panel route (/invite)
   const isInviteRoute =
@@ -42,38 +46,41 @@ export default function App() {
     <ThemeProvider>
       <LanguageProvider>
         <div className="site-root relative min-h-screen bg-[#03130E] text-[#F6F2E9]">
-        {!introDone && <IntroCurtain onComplete={() => setIntroDone(true)} />}
+          {!introDone && <IntroCurtain onComplete={() => setIntroDone(true)} />}
 
-        <BrandCursor />
-        <Navbar />
+          <BrandCursor />
+          <Navbar />
+          <FloatingChapterRail onOpenBrief={() => setBriefOpen(true)} />
 
-        <main>
-          <ScrollytellingStage />
-          {/* Elevated Velvet Content Sheet: glides smoothly UP over the receding cinema video,
-              and peels smoothly back DOWN when scrolling up so the video emerges cleanly in reverse! */}
-          <div
-            id="main-content-sheet"
-            className="relative z-30 -mt-[100dvh] overflow-x-clip rounded-t-[28px] border-t border-[#DFB963]/32 bg-[#03130E] shadow-[0_-32px_96px_rgba(2,12,9,0.96)] sm:rounded-t-[40px]"
-          >
-            <LuxuryMarquee />
-            <CreatorFitSection />
-            <LuxuryDivider />
-            <TransformationProductsSection />
-            <LuxuryDivider />
-            <SmipProgramSection />
-            <LuxuryDivider />
-            <StoreShowcaseSection />
-            <LuxuryDivider />
-            <EarningsSimulatorSection />
-            <LuxuryDivider />
-            <RoadmapAboutSection />
-            <LuxuryDivider />
-            <FaqApplySection />
-          </div>
-        </main>
+          <main className="main-site-flow">
+            <ScrollytellingStage />
+            {/* Elevated Velvet Content Sheet: glides smoothly UP over the receding cinema video,
+                and peels smoothly back DOWN when scrolling up so the video emerges cleanly in reverse! */}
+            <div
+              id="main-content-sheet"
+              className="relative z-30 -mt-[100dvh] overflow-x-clip rounded-t-[28px] border-t border-[#DFB963]/32 bg-[#03130E] shadow-[0_-32px_96px_rgba(2,12,9,0.96)] sm:rounded-t-[40px]"
+            >
+              <LuxuryMarquee />
+              <CreatorFitSection onOpenBrief={() => setBriefOpen(true)} />
+              <LuxuryDivider />
+              <TransformationProductsSection />
+              <LuxuryDivider />
+              <SmipProgramSection />
+              <LuxuryDivider />
+              <StoreShowcaseSection />
+              <LuxuryDivider />
+              <EarningsSimulatorSection />
+              <LuxuryDivider />
+              <RoadmapAboutSection />
+              <LuxuryDivider />
+              <FaqApplySection onOpenBrief={() => setBriefOpen(true)} />
+            </div>
+          </main>
 
-        <FloatingWhatsApp />
-        <ScrollToTopRing />
+          <FloatingWhatsApp />
+          <ScrollToTopRing />
+          <MobileBottomDock />
+          <ExecutiveBriefModal open={briefOpen} onClose={() => setBriefOpen(false)} />
         </div>
       </LanguageProvider>
     </ThemeProvider>

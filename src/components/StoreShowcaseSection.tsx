@@ -8,17 +8,36 @@ import {
   ZoomIn,
   X,
   Lock,
+  Sparkles,
+  BadgeCheck,
+  RotateCcw,
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { AnimatedCounter } from './AnimatedCounter';
 import { Reveal } from './Reveal';
+import { triggerHaptic } from '../utils/haptics';
 
 const STEP_ICONS = [Share2, MousePointerClick, ShoppingBag, Wallet];
+
+function toCleanStoreSlug(raw: string, fallback: string): string {
+  const cleaned = raw
+    .trim()
+    .replace(/^@+/, '')
+    .toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[^a-z0-9\u0600-\u06FF._-]/g, '');
+  return cleaned || fallback;
+}
 
 export function StoreShowcaseSection() {
   const { t, isRtl } = useLanguage();
   const st = t.store;
   const [zoomed, setZoomed] = useState(false);
+  const [creatorInput, setCreatorInput] = useState('');
+
+  const displayName = creatorInput.trim().replace(/^@+/, '');
+  const slug = toCleanStoreSlug(creatorInput, st.previewDefaultSlug);
+  const isPersonalized = displayName.length > 0;
 
   return (
     <section
@@ -78,6 +97,50 @@ export function StoreShowcaseSection() {
           delay={0.08}
           className="glass-emerald-strong mb-10 overflow-hidden rounded-3xl p-3 sm:p-5"
         >
+          {/* Feature #5: Interactive Personal Storefront Name Preview Bar */}
+          <div className="store-personalize-bar mb-3.5 flex flex-col gap-3 rounded-2xl p-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-4">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#DFB963]/35 bg-[#DFB963]/14 text-[#F4DC96]">
+                <Sparkles className="h-4 w-4" />
+              </div>
+              <div>
+                <label
+                  htmlFor="storePreviewHandle"
+                  className="block font-ui text-xs font-bold text-[#F6F2E9] sm:text-[13px]"
+                >
+                  {st.previewLabel}
+                </label>
+                <span className="font-ui text-[11px] text-[#28D49E]">{st.previewBadge}</span>
+              </div>
+            </div>
+
+            <div className="relative flex w-full items-center sm:w-72 md:w-80">
+              <input
+                id="storePreviewHandle"
+                type="text"
+                maxLength={28}
+                value={creatorInput}
+                onChange={(e) => setCreatorInput(e.target.value)}
+                placeholder={st.previewPlaceholder}
+                className="gateway-field w-full rounded-xl py-2.5 pl-9 pr-3.5 font-ui text-[13.5px] font-medium outline-none transition-all"
+              />
+              {isPersonalized && (
+                <button
+                  type="button"
+                  aria-label={st.previewResetAria}
+                  onClick={() => {
+                    triggerHaptic(8);
+                    setCreatorInput('');
+                  }}
+                  className="absolute left-2.5 flex h-6 w-6 items-center justify-center rounded-full text-[#A4BCB2] transition-colors hover:bg-[#DFB963]/15 hover:text-[#F4DC96] cursor-pointer"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Browser Chrome with Live Dynamic URL */}
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DFB963]/14 bg-[#03130E]/85 px-4 py-2.5">
             <div className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-rose-400/70" />
@@ -86,11 +149,20 @@ export function StoreShowcaseSection() {
             </div>
 
             <div
-              className="flex items-center gap-2 rounded-full border border-[#DFB963]/18 bg-[#062018] px-3.5 py-1 font-ui text-[11px] text-[#C8DBD2]"
+              className={`flex max-w-full items-center gap-2 overflow-hidden rounded-full border px-3.5 py-1 font-ui text-[11px] transition-colors ${
+                isPersonalized
+                  ? 'border-[#1BC48E]/50 bg-[#0A3024]/90 text-[#F6F2E9] shadow-[0_0_18px_rgba(27,196,142,0.18)]'
+                  : 'border-[#DFB963]/18 bg-[#062018] text-[#C8DBD2]'
+              }`}
               dir="ltr"
             >
-              <Lock className="h-3 w-3 text-[#28D49E]" />
-              <span>eworld.dxn2u.com / your-personal-store</span>
+              <Lock className="h-3 w-3 shrink-0 text-[#28D49E]" />
+              <span className="truncate">
+                eworld.dxn2u.com /{' '}
+                <strong className={isPersonalized ? 'text-[#F4DC96]' : 'font-medium'}>
+                  {slug}
+                </strong>
+              </span>
             </div>
 
             <button
@@ -102,6 +174,44 @@ export function StoreShowcaseSection() {
               <span>{st.zoomBtn}</span>
             </button>
           </div>
+
+          {/* Live Personalized Storefront Header Banner when Creator Types Their Name */}
+          <AnimatePresence initial={false}>
+            {isPersonalized && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden"
+              >
+                <div className="store-preview-ribbon mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#DFB963] to-[#0E7C5B] font-display text-sm font-extrabold text-[#03130E]">
+                      {displayName.charAt(0).toUpperCase()}
+                    </div>
+                    <div>
+                      <p className="flex items-center gap-1.5 font-display text-sm font-bold text-[#F6F2E9] sm:text-base">
+                        <span>
+                          {st.previewRibbonPrefix}{' '}
+                          <span className="text-gold-gradient">{displayName}</span>{' '}
+                          {st.previewRibbonSuffix}
+                        </span>
+                        <BadgeCheck className="h-4 w-4 shrink-0 text-[#28D49E]" />
+                      </p>
+                      <p className="font-ui text-[11.5px] text-[#C8DBD2]">{st.previewRibbonSub}</p>
+                    </div>
+                  </div>
+                  <span
+                    dir="ltr"
+                    className="rounded-full border border-[#1BC48E]/35 bg-[#1BC48E]/14 px-3 py-1 font-ui text-[11px] font-bold text-[#28D49E]"
+                  >
+                    @{slug}
+                  </span>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           <div
             onClick={() => setZoomed(true)}

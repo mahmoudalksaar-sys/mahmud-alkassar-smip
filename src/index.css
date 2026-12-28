@@ -244,6 +244,110 @@ html[lang="en"] {
   );
 }
 
+/* Feature #1: Cursor-Illuminated Metallic Gold-Emerald Specular Border (GPU-Safe) */
+.luxury-card-border-spotlight {
+  padding: 1.5px;
+  background: radial-gradient(
+    260px circle at var(--sheen-x) var(--sheen-y),
+    rgba(247, 229, 174, 0.96) 0%,
+    rgba(40, 212, 158, 0.72) 42%,
+    transparent 74%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+html[data-theme="light"] .luxury-card-border-spotlight {
+  background: radial-gradient(
+    260px circle at var(--sheen-x) var(--sheen-y),
+    rgba(180, 128, 30, 0.94) 0%,
+    rgba(10, 110, 79, 0.68) 44%,
+    transparent 74%
+  );
+}
+
+/* Feature #3: Circular View Transition Iris Sweep on Night/Day Mode Switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Feature #2: Floating Luxury Chapter Rail */
+.chapter-rail-shell {
+  background: rgba(5, 25, 18, 0.84);
+  border: 1px solid rgba(223, 185, 99, 0.24);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.chapter-rail-tooltip {
+  background: rgba(4, 21, 16, 0.95);
+  border: 1px solid rgba(223, 185, 99, 0.34);
+  color: #F6F2E9;
+}
+
+html[data-theme="light"] .chapter-rail-shell {
+  background: rgba(255, 253, 248, 0.9) !important;
+  border-color: rgba(154, 114, 34, 0.28) !important;
+  box-shadow: 0 12px 30px rgba(8, 36, 27, 0.1) !important;
+}
+
+html[data-theme="light"] .chapter-rail-tooltip {
+  background: #08241B !important;
+  border-color: rgba(223, 185, 99, 0.45) !important;
+  color: #FAF6EE !important;
+}
+
+/* Feature #5: Live Personalized Storefront Bar & Verified Ribbon */
+.store-personalize-bar {
+  background: linear-gradient(155deg, rgba(16, 48, 36, 0.85) 0%, rgba(4, 21, 16, 0.92) 100%);
+  border: 1px solid rgba(223, 185, 99, 0.28);
+}
+
+.store-preview-ribbon {
+  background: linear-gradient(135deg, rgba(14, 124, 91, 0.24) 0%, rgba(223, 185, 99, 0.14) 55%, rgba(4, 21, 16, 0.9) 100%);
+  border: 1px solid rgba(27, 196, 142, 0.36);
+}
+
+/* Feature #6: Smart Unified Mobile Glass Dock */
+.mobile-glass-dock {
+  background: rgba(4, 22, 16, 0.9);
+  border: 1px solid rgba(223, 185, 99, 0.3);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.mobile-dock-top-btn {
+  background: rgba(3, 19, 14, 0.85);
+  color: #F4DC96;
+}
+
+html[data-theme="light"] .mobile-glass-dock {
+  background: rgba(255, 253, 248, 0.94) !important;
+  border-color: rgba(154, 114, 34, 0.34) !important;
+  box-shadow: 0 14px 36px rgba(8, 36, 27, 0.16) !important;
+}
+
+html[data-theme="light"] .mobile-dock-top-btn {
+  background: #F4EFE3 !important;
+  color: #7A520B !important;
+}
+
 html[data-theme="light"] .luxury-card-surface[data-hovered="true"] {
   border-color: rgba(154, 114, 34, 0.55) !important;
   box-shadow:
@@ -699,6 +803,107 @@ html[data-theme="light"] #main-content-sheet .gateway-email-reveal {
   background: linear-gradient(155deg, #FFFFFF 0%, #FAF3E2 100%) !important;
   border-color: rgba(180, 128, 30, 0.4) !important;
   box-shadow: 0 10px 26px rgba(8, 36, 27, 0.06) !important;
+}
+
+html[data-theme="light"] #main-content-sheet .store-personalize-bar {
+  background: linear-gradient(155deg, #FCF8EC 0%, #F5ECDA 100%) !important;
+  border-color: rgba(180, 128, 30, 0.32) !important;
+}
+
+html[data-theme="light"] #main-content-sheet .store-preview-ribbon {
+  background: linear-gradient(135deg, #E8F6EF 0%, #FAF3E2 100%) !important;
+  border-color: rgba(10, 110, 79, 0.32) !important;
+}
+
+/* Feature #8: Executive Brief Day Mode Styling & Clean 1-Page Print-to-PDF Stylesheet */
+html[data-theme="light"] .executive-brief-card {
+  background: linear-gradient(155deg, #FFFEF9 0%, #F5EFE2 100%) !important;
+  color: #08241B !important;
+  border-color: rgba(154, 114, 34, 0.36) !important;
+}
+
+html[data-theme="light"] .executive-brief-card .text-\[\#F6F2E9\] {
+  color: #08241B !important;
+}
+
+html[data-theme="light"] .executive-brief-card .text-\[\#C8DBD2\],
+html[data-theme="light"] .executive-brief-card .text-\[\#DCE7E1\] {
+  color: #244337 !important;
+}
+
+html[data-theme="light"] .executive-brief-card .text-\[\#A4BCB2\] {
+  color: #4A695D !important;
+}
+
+html[data-theme="light"] .executive-brief-card .text-\[\#F4DC96\],
+html[data-theme="light"] .executive-brief-card .text-\[\#DFB963\] {
+  color: #7A520B !important;
+}
+
+html[data-theme="light"] .executive-brief-card .text-\[\#28D49E\] {
+  color: #0A6E4F !important;
+}
+
+html[data-theme="light"] .executive-brief-card .text-gold-gradient {
+  background: linear-gradient(135deg, #7B5209 0%, #B4801E 48%, #694406 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+html[data-theme="light"] .executive-brief-card .brief-metric-tile,
+html[data-theme="light"] .executive-brief-card .brief-section-box {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(154, 114, 34, 0.24) !important;
+}
+
+html[data-theme="light"] .executive-brief-card [class*="bg-[#062018]"],
+html[data-theme="light"] .executive-brief-card [class*="bg-[#03130E]"] {
+  background-color: #EFE9DC !important;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  .no-print,
+  header,
+  .main-site-flow {
+    display: none !important;
+  }
+
+  .executive-brief-backdrop {
+    position: static !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  #executive-brief-sheet {
+    position: static !important;
+    max-height: none !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    color: #08241B !important;
+    border: 1.5px solid #B4801E !important;
+    box-shadow: none !important;
+    padding: 20px !important;
+  }
+
+  #executive-brief-sheet * {
+    color: #08241B !important;
+    background-image: none !important;
+    -webkit-text-fill-color: initial !important;
+  }
+
+  #executive-brief-sheet .brief-metric-tile,
+  #executive-brief-sheet .brief-section-box {
+    background: #FAF6EE !important;
+    border: 1px solid #D8C28B !important;
+  }
 }
 
 html[data-theme="light"] #main-content-sheet .luxury-border-inner {

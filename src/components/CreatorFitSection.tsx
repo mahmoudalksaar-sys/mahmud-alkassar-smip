@@ -6,13 +6,19 @@ import {
   BookOpen,
   Film,
   Briefcase,
+  FileText,
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Reveal } from './Reveal';
+import { triggerHaptic } from '../utils/haptics';
 
 const PROFILE_ICONS = [Sun, HeartPulse, Wand2, BookOpen, Film, Briefcase];
 
-export function CreatorFitSection() {
+interface CreatorFitSectionProps {
+  onOpenBrief: () => void;
+}
+
+export function CreatorFitSection({ onOpenBrief }: CreatorFitSectionProps) {
   const { t } = useLanguage();
 
   return (
@@ -27,13 +33,27 @@ export function CreatorFitSection() {
 
       <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
         <Reveal className="mb-7 flex flex-col gap-3">
-          <div>
-            <div className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#1BC48E]/32 bg-[#062018]/85 px-3.5 py-1">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#1BC48E]/32 bg-[#062018]/85 px-3.5 py-1">
               <Sparkles className="h-3.5 w-3.5 text-[#28D49E]" />
               <span className="font-ui text-xs font-semibold text-[#F4DC96]">
                 {t.creatorFit.badge}
               </span>
             </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                triggerHaptic(10);
+                onOpenBrief();
+              }}
+              className="bento-sub-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-ui text-xs font-bold text-[#F4DC96] transition-all hover:border-[#DFB963]/60 hover:brightness-110 cursor-pointer"
+            >
+              <FileText className="h-3.5 w-3.5 text-[#28D49E]" />
+              <span>{t.floating.briefTriggerBtn}</span>
+            </button>
+          </div>
+          <div>
             <h2 className="font-display text-2xl font-bold leading-tight text-[#F6F2E9] sm:text-3xl lg:text-[40px]">
               {t.creatorFit.titlePrefix}{' '}
               <span className="text-gold-gradient">{t.creatorFit.titleHighlight}</span>

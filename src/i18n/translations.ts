@@ -155,6 +155,14 @@ export interface SiteTranslations {
     storeZoomAlt: string;
     closeZoomAria: string;
     turkeyNote: string;
+    previewLabel: string;
+    previewPlaceholder: string;
+    previewBadge: string;
+    previewRibbonPrefix: string;
+    previewRibbonSuffix: string;
+    previewRibbonSub: string;
+    previewDefaultSlug: string;
+    previewResetAria: string;
     steps: { num: string; title: string; desc: string }[];
   };
   earnings: {
@@ -308,6 +316,36 @@ export interface SiteTranslations {
     whatsappDefaultMsg: string;
     scrollTopAria: string;
     dxnLogoAlt: string;
+    mobileBookBtn: string;
+    briefTriggerBtn: string;
+    briefTriggerShort: string;
+    chaptersAria: string;
+    chapters: { id: string; num: string; label: string }[];
+  };
+  executiveBrief: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    closeAria: string;
+    metrics: { value: string; label: string; sub: string }[];
+    tracksHeading: string;
+    track1Title: string;
+    track1Desc: string;
+    track2Title: string;
+    track2Desc: string;
+    guaranteesHeading: string;
+    guarantees: string[];
+    marketsHeading: string;
+    marketsLine: string;
+    stepsHeading: string;
+    steps: { num: string; title: string }[];
+    contactHeading: string;
+    registerLinkLabel: string;
+    printPdfBtn: string;
+    copySummaryBtn: string;
+    copiedSummaryBtn: string;
+    bookNowBtn: string;
+    disclaimer: string;
   };
 }
 
@@ -654,6 +692,14 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       storeZoomAlt: 'معاينة مكبّرة لمتجر DXN',
       closeZoomAria: 'إغلاق التكبير',
       turkeyNote: 'لقطة من سوق تركيا؛ قد تختلف الأسعار والمنتجات المتاحة حسب الدولة والوقت.',
+      previewLabel: 'جرّب كيف يظهر متجرك باسمك الشخصي',
+      previewPlaceholder: 'اكتب اسمك أو اسم حسابك (@username)',
+      previewBadge: 'معاينة تفاعلية',
+      previewRibbonPrefix: 'متجر',
+      previewRibbonSuffix: 'الرسمي — شريك DXN SMIP',
+      previewRibbonSub: 'واجهة معتمدة حتى 12 منتجاً • 0 مخزون وشحن',
+      previewDefaultSlug: 'your-personal-store',
+      previewResetAria: 'إعادة ضبط الاسم',
       steps: [
         {
           num: '01',
@@ -966,6 +1012,61 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'السلام عليكم أستاذ محمود الكسار، أرغب بالاستفسار عن برنامج دعم المؤثرين من DXN (SMIP).',
       scrollTopAria: 'العودة إلى الأعلى',
       dxnLogoAlt: 'شعار شركة DXN الرسمي',
+      mobileBookBtn: 'احجز لقاء Google Meet',
+      briefTriggerBtn: 'ملخص البرنامج في 30 ثانية (PDF)',
+      briefTriggerShort: 'ملخص 30ث',
+      chaptersAria: 'فصول الصفحة',
+      chapters: [
+        { id: 'transformation', num: '01', label: 'التحول والمنتجات' },
+        { id: 'smip-program', num: '02', label: 'مبادرة SMIP' },
+        { id: 'store-showcase', num: '03', label: 'متجرك الإلكتروني' },
+        { id: 'earnings', num: '04', label: 'نموذج الأرباح' },
+        { id: 'roadmap', num: '05', label: 'خارطة 90 يوماً وDXN' },
+        { id: 'faq', num: '06', label: 'الأسئلة الشائعة' },
+        { id: 'apply-gateway', num: '07', label: 'احجز لقاءك' },
+      ],
+    },
+    executiveBrief: {
+      badge: 'ملخص تنفيذي سريع • 30 ثانية',
+      title: 'برنامج دعم المؤثرين من DXN (SMIP)',
+      subtitle: 'بإشراف وتوجيه مباشر من محمود الكسار — خلاصة الأرقام والشروط وخطوات الانطلاق في صفحة واحدة.',
+      closeAria: 'إغلاق الملخص التنفيذي',
+      metrics: [
+        { value: '0$', label: 'رسوم التأسيس', sub: 'وصفر شراء إجباري' },
+        { value: '37%', label: 'عمولة تصل إلى', sub: 'مع ربح تجزئة متراكم' },
+        { value: '743 / 192', label: 'صنف عالمي وصحي', sub: 'عرض مستثمري Q2 FY27' },
+        { value: '+180 / +23M', label: 'دولة وعضو عالمياً', sub: 'منذ تأسيس 1993' },
+      ],
+      tracksHeading: 'شروط القبول ومسارات الانضمام',
+      track1Title: '1) برنامج المؤثرين الرسمي (SMIP): +50,000 متابع',
+      track1Desc:
+        'يُشترط للقبول الرسمي والحصول على رابط ومتجر المؤثرين المخصّص امتلاك 50,000 متابع على الأقل على إحدى المنصات، بعد موافقة الإدارة العليا.',
+      track2Title: '2) مسار التدريب والتأهيل الخاص (أقل من 50,000 متابع)',
+      track2Desc:
+        'لصنّاع المحتوى ذوي التفاعل القوي أقل من 50 ألف متابع، تتوفر تدريبات ومرافقة عملية مباشرة مع محمود الكسار لتأسيس المشروع بغض النظر عن رابط المؤثرين.',
+      guaranteesHeading: 'أبرز الضمانات والمزايا',
+      guarantees: [
+        'متجر شخصي جاهز (Link in Bio) حتى 12 منتجاً مختاراً دون مخزون أو شحن.',
+        'لوحة تحكم فورية لمتابعة النقرات والطلبات والعمولات، وحرية تامة بلا شروط جزائية.',
+        'الربح بالتجزئة لا يشترط 100 PV؛ وعمولات الخطة التسويقية تخضع لتأهيل 100 PV الشهري.',
+        'فرص الرحلات الدولية والترقيات القيادية حتى رتبة السفير الملكي (Royal Ambassador).',
+      ],
+      marketsHeading: 'الأسواق المفعّلة حالياً',
+      marketsLine: 'الإمارات • السعودية • الكويت • قطر • البحرين • عُمان • الأردن (وباقي الدول قريباً).',
+      stepsHeading: 'خطوات البدء الثلاث',
+      steps: [
+        { num: '01', title: 'حجز لقاء تعريفي عبر Google Meet' },
+        { num: '02', title: 'رفع الطلب لمراجعة الإدارة العليا' },
+        { num: '03', title: 'القبول الرسمي وتفعيل متجرك' },
+      ],
+      contactHeading: 'التواصل المباشر والتسجيل الرسمي',
+      registerLinkLabel: 'رابط التسجيل المباشر في DXN',
+      printPdfBtn: 'حفظ كملف PDF / طباعة',
+      copySummaryBtn: 'نسخ الملخص للمشاركة',
+      copiedSummaryBtn: 'تم نسخ الملخص',
+      bookNowBtn: 'احجز لقاء Google Meet الآن',
+      disclaimer:
+        '* الأرقام والنسب التوضيحية لأغراض التعريف فقط ولا تُعد ضماناً لدخل محدد؛ تُرسل التفاصيل المالية الرسمية بعد القبول المبدئي.',
     },
   },
 
@@ -1311,6 +1412,14 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       storeZoomAlt: 'Enlarged preview of the DXN e-store',
       closeZoomAria: 'Close enlarged view',
       turkeyNote: 'Screenshot from the Turkey market; product availability and pricing vary by country and time.',
+      previewLabel: 'Preview how your personal storefront looks with your name',
+      previewPlaceholder: 'Type your name or handle (@username)',
+      previewBadge: 'Live Interactive Preview',
+      previewRibbonPrefix: 'Official Store of',
+      previewRibbonSuffix: '• DXN SMIP Partner',
+      previewRibbonSub: 'Curate up to 12 products • 0 inventory & shipping',
+      previewDefaultSlug: 'your-personal-store',
+      previewResetAria: 'Reset preview name',
       steps: [
         {
           num: '01',
@@ -1623,6 +1732,61 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'Hello Mahmud Alkassar, I would like to inquire about the DXN Social Media Influencer Program (SMIP).',
       scrollTopAria: 'Back to top',
       dxnLogoAlt: 'Official DXN Company Logo',
+      mobileBookBtn: 'Book Google Meet',
+      briefTriggerBtn: '30-Second Executive Brief (PDF)',
+      briefTriggerShort: '30s Brief',
+      chaptersAria: 'Page Chapters',
+      chapters: [
+        { id: 'transformation', num: '01', label: 'Shift & Products' },
+        { id: 'smip-program', num: '02', label: 'SMIP Program' },
+        { id: 'store-showcase', num: '03', label: 'Personal Store' },
+        { id: 'earnings', num: '04', label: 'Earnings Model' },
+        { id: 'roadmap', num: '05', label: '90-Day & DXN' },
+        { id: 'faq', num: '06', label: 'Official FAQ' },
+        { id: 'apply-gateway', num: '07', label: 'Book Briefing' },
+      ],
+    },
+    executiveBrief: {
+      badge: 'Executive Summary • 30 Seconds',
+      title: 'DXN Social Media Influencer Program (SMIP)',
+      subtitle: 'Directly mentored by Mahmud Alkassar — verified figures, eligibility rules, and onboarding steps in one clean sheet.',
+      closeAria: 'Close Executive Brief',
+      metrics: [
+        { value: '$0', label: 'Setup Cost', sub: '0 mandatory purchase' },
+        { value: '37%', label: 'Commission Up To', sub: 'Plus retail margin' },
+        { value: '743 / 192', label: 'Global & Health SKUs', sub: 'FY27 Q2 Investor Deck' },
+        { value: '180+ / 23M+', label: 'Countries & Members', sub: 'Established 1993' },
+      ],
+      tracksHeading: 'Eligibility & Admission Tracks',
+      track1Title: '1) Official SMIP Influencer Track: 50,000+ Followers',
+      track1Desc:
+        'Official admission to the Influencer Program and dedicated personal storefront link requires at least 50,000 followers on any social platform, subject to senior management review.',
+      track2Title: '2) Dedicated Mentorship Track (Under 50,000 Followers)',
+      track2Desc:
+        'High-engagement creators under 50K followers qualify for specialized hands-on training and business onboarding mentored directly by Mahmud Alkassar (independent of the SMIP link).',
+      guaranteesHeading: 'Key Benefits & Safeguards',
+      guarantees: [
+        'Ready personal storefront (Link in Bio) with up to 12 curated products — zero inventory or shipping.',
+        'Live analytics dashboard, 100% voluntary participation, zero cancellation penalties.',
+        'Retail profit has no 100 PV requirement; marketing plan bonuses follow standard 100 PV qualification.',
+        'Access to international incentive travel and ranks up to Royal Ambassador.',
+      ],
+      marketsHeading: 'Active Launch Markets',
+      marketsLine: 'UAE • Saudi Arabia • Kuwait • Qatar • Bahrain • Oman • Jordan (More countries soon).',
+      stepsHeading: 'Three Steps to Launch',
+      steps: [
+        { num: '01', title: 'Book a 1-on-1 Google Meet Briefing' },
+        { num: '02', title: 'Formal Account Submission to Management' },
+        { num: '03', title: 'Official Approval & Store Activation' },
+      ],
+      contactHeading: 'Direct Contact & Official Registration',
+      registerLinkLabel: 'Official DXN Registration Link',
+      printPdfBtn: 'Save as PDF / Print',
+      copySummaryBtn: 'Copy Brief to Share',
+      copiedSummaryBtn: 'Brief Copied',
+      bookNowBtn: 'Book Google Meet Now',
+      disclaimer:
+        '* Illustrative figures are for educational clarity only and do not guarantee fixed earnings; official plan terms are shared upon initial approval.',
     },
   },
 };

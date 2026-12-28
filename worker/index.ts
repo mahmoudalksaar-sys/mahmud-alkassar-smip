@@ -74,7 +74,7 @@ function getFontStack(isAr: boolean): string {
 }
 
 /**
- * Email #1: Admin Notification sent to Mahmud Alkassar (mk@mkdxn1.com)
+ * Email #1: Admin Notification sent to Coach Mahmud Alkassar (mk@mkdxn1.com)
  * Includes a 1-tap golden button to open the pre-filled VIP /invite panel!
  */
 function buildAdminNotificationHtml(data: {
@@ -187,7 +187,7 @@ function buildAdminNotificationHtml(data: {
         <tr>
           <td dir="${dir}" align="${align}" style="padding:28px 26px 22px 26px;background-color:#07261c;border-bottom:1px solid #174434;direction:${dir};text-align:${align};font-family:${fontStack};">
             <div dir="${dir}" style="display:inline-block;padding:5px 14px;border-radius:999px;background-color:#0d3a2b;border:1px solid #2b6852;color:#f4dc96;font-size:12px;font-weight:700;margin:0 0 14px 0;">
-              ${isAr ? 'محمود الكسار • برنامج دعم المؤثرين DXN SMIP' : 'MAHMUD ALKASSAR • DXN SMIP'}
+              ${isAr ? 'المدرب محمود الكسار • برنامج دعم المؤثرين DXN SMIP' : 'COACH MAHMUD ALKASSAR • DXN SMIP'}
             </div>
             <h1 dir="${dir}" style="margin:0 0 10px 0;font-size:23px;line-height:1.5;color:#f6f2e9;font-weight:700;direction:${dir};text-align:${align};">
               ${isAr ? 'طلب حجز لقاء تعريفي جديد عبر Google Meet' : 'New Google Meet Briefing Request'}
@@ -243,8 +243,8 @@ function buildAdminNotificationHtml(data: {
             <p dir="${dir}" style="margin:0;font-size:12px;line-height:1.8;color:#8faea1;direction:${dir};text-align:${align};">
               ${
                 isAr
-                  ? 'بوابة محمود الكسار الرسمية لبرنامج دعم المؤثرين (DXN SMIP).'
-                  : 'Mahmud Alkassar’s Official DXN SMIP Portal.'
+                  ? 'بوابة المدرب محمود الكسار الرسمية لبرنامج دعم المؤثرين (DXN SMIP).'
+                  : 'Coach Mahmud Alkassar’s Official DXN SMIP Portal.'
               }
             </p>
           </td>
@@ -281,7 +281,7 @@ function buildCreatorAutoConfirmHtml(data: {
         <tr>
           <td dir="${dir}" align="${align}" style="padding:30px 26px 24px 26px;background-color:#07261c;border-bottom:1px solid #174434;direction:${dir};text-align:${align};font-family:${fontStack};">
             <div dir="${dir}" style="display:inline-block;padding:5px 14px;border-radius:999px;background-color:#0d3a2b;border:1px solid #2b6852;color:#f4dc96;font-size:12px;font-weight:700;margin:0 0 14px 0;">
-              ${isAr ? 'محمود الكسار • برنامج دعم المؤثرين DXN SMIP' : 'MAHMUD ALKASSAR • DXN SMIP'}
+              ${isAr ? 'المدرب محمود الكسار • برنامج دعم المؤثرين DXN SMIP' : 'COACH MAHMUD ALKASSAR • DXN SMIP'}
             </div>
             <h1 dir="${dir}" style="margin:0 0 12px 0;font-size:24px;line-height:1.5;color:#f6f2e9;font-weight:700;direction:${dir};text-align:${align};">
               ${isAr ? `أهلاً بك ${escapeHtml(data.fullName)} — تم استلام طلبك بنجاح` : `Welcome, ${escapeHtml(data.fullName)} — Request Received`}
@@ -339,7 +339,7 @@ function buildCreatorAutoConfirmHtml(data: {
         <tr>
           <td dir="${dir}" align="${align}" style="padding:16px 26px;background-color:#03130e;border-top:1px solid #163b2d;direction:${dir};text-align:${align};font-family:${fontStack};">
             <p dir="${dir}" style="margin:0;font-size:13px;line-height:1.8;color:#c8dbd2;font-weight:700;">
-              ${isAr ? 'مع خالص التحية، محمود الكسار' : 'Warm regards, Mahmud Alkassar'}
+              ${isAr ? 'مع خالص التحية، المدرب محمود الكسار' : 'Warm regards, Coach Mahmud Alkassar'}
             </p>
             <p dir="${dir}" style="margin:4px 0 0 0;font-size:12px;color:#8faea1;">
               ${isAr ? 'ريادة الأعمال وتوجيه المؤثرين • mk@mkdxn1.com' : 'Entrepreneurship & Creator Mentorship • mk@mkdxn1.com'}
@@ -353,7 +353,7 @@ function buildCreatorAutoConfirmHtml(data: {
 }
 
 /**
- * Email #3: Luxury VIP Google Meet Invitation Card sent by Mahmud Alkassar via /invite!
+ * Email #3: Luxury VIP Google Meet Invitation Card sent by Coach Mahmud Alkassar via /invite!
  */
 function buildVipMeetInviteHtml(data: {
   creatorName: string;
@@ -381,7 +381,7 @@ function buildVipMeetInviteHtml(data: {
               <tr>
                 <td dir="${dir}" align="${align}" style="padding:14px 18px;direction:${dir};text-align:${align};font-family:${fontStack};">
                   <div dir="${dir}" style="font-size:12px;color:#dfb963;font-weight:700;margin:0 0 6px 0;">
-                    ${isAr ? 'رسالة شخصية من محمود الكسار' : 'Personal Note from Mahmud Alkassar'}
+                    ${isAr ? 'رسالة شخصية من المدرب محمود الكسار' : 'Personal Note from Coach Mahmud Alkassar'}
                   </div>
                   <div dir="${dir}" style="font-size:15px;line-height:1.85;color:#f6f2e9;white-space:pre-line;margin:0;">
                     ${escapeHtml(data.personalNote)}
@@ -487,7 +487,7 @@ function buildVipMeetInviteHtml(data: {
         <tr>
           <td dir="${dir}" align="${align}" style="padding:20px 26px;background-color:#03130e;border-top:1px solid #163b2d;direction:${dir};text-align:${align};font-family:${fontStack};">
             <p dir="${dir}" style="margin:0 0 6px 0;font-size:15px;color:#f4dc96;font-weight:700;">
-              ${isAr ? 'بانتظار لقائك بكل ترحيب — محمود الكسار' : 'Looking forward to meeting you — Mahmud Alkassar'}
+              ${isAr ? 'بانتظار لقائك بكل ترحيب — المدرب محمود الكسار' : 'Looking forward to meeting you — Coach Mahmud Alkassar'}
             </p>
             <p dir="${dir}" style="margin:0 0 14px 0;font-size:13px;line-height:1.8;color:#a4bcb2;">
               ${
@@ -546,7 +546,7 @@ export default {
       const resendApiKey = env.RESEND_API_KEY?.trim();
       const web3formsKey = env.WEB3FORMS_ACCESS_KEY?.trim();
       const fromAddress =
-        env.RESEND_FROM_EMAIL?.trim() || 'Mahmud Alkassar | DXN SMIP <mk@mkdxn1.com>';
+        env.RESEND_FROM_EMAIL?.trim() || 'Coach Mahmud Alkassar | DXN SMIP <mk@mkdxn1.com>';
 
       const subject =
         lang === 'ar'
@@ -607,8 +607,8 @@ export default {
         if (applicantEmail.toLowerCase() !== recipientEmail.toLowerCase()) {
           const confirmSubject =
             lang === 'ar'
-              ? 'تم استلام طلب لقائك التعريفي — محمود الكسار | DXN SMIP'
-              : 'Your Google Meet Request Was Received — Mahmud Alkassar | DXN SMIP';
+              ? 'تم استلام طلب لقائك التعريفي — المدرب محمود الكسار | DXN SMIP'
+              : 'Your Google Meet Request Was Received — Coach Mahmud Alkassar | DXN SMIP';
           const confirmHtml = buildCreatorAutoConfirmHtml({
             fullName,
             meetDay,
@@ -617,8 +617,8 @@ export default {
           });
           const confirmText =
             lang === 'ar'
-              ? `أهلاً بك ${fullName}، تم استلام طلبك بنجاح لبرنامج دعم المؤثرين من DXN (SMIP) بموعد مبدئي (${meetDay} — ${meetTime}). سنرسل لك بطاقة دعوة Google Meet الرسمية قريباً. — محمود الكسار`
-              : `Welcome ${fullName}, we received your DXN SMIP briefing request (${meetDay} — ${meetTime}) and will send your official Google Meet VIP invitation shortly. — Mahmud Alkassar`;
+              ? `أهلاً بك ${fullName}، تم استلام طلبك بنجاح لبرنامج دعم المؤثرين من DXN (SMIP) بموعد مبدئي (${meetDay} — ${meetTime}). سنرسل لك بطاقة دعوة Google Meet الرسمية قريباً. — المدرب محمود الكسار`
+              : `Welcome ${fullName}, we received your DXN SMIP briefing request (${meetDay} — ${meetTime}) and will send your official Google Meet VIP invitation shortly. — Coach Mahmud Alkassar`;
 
           const confirmRes = await fetch('https://api.resend.com/emails', {
             method: 'POST',
@@ -709,12 +709,12 @@ export default {
 
       const recipientEmail = env.RECIPIENT_EMAIL?.trim() || 'mk@mkdxn1.com';
       const fromAddress =
-        env.RESEND_FROM_EMAIL?.trim() || 'Mahmud Alkassar | DXN SMIP <mk@mkdxn1.com>';
+        env.RESEND_FROM_EMAIL?.trim() || 'Coach Mahmud Alkassar | DXN SMIP <mk@mkdxn1.com>';
 
       const subject =
         lang === 'ar'
-          ? `دعوة لقاء خاص عبر Google Meet — محمود الكسار | DXN SMIP`
-          : `Private Google Meet VIP Invitation — Mahmud Alkassar | DXN SMIP`;
+          ? `دعوة لقاء خاص عبر Google Meet — المدرب محمود الكسار | DXN SMIP`
+          : `Private Google Meet VIP Invitation — Coach Mahmud Alkassar | DXN SMIP`;
 
       const html = buildVipMeetInviteHtml({
         creatorName,
@@ -736,7 +736,7 @@ export default {
               ...(personalNote ? ['', personalNote] : []),
               '',
               'بانتظار لقائك بكل ترحيب،',
-              'محمود الكسار',
+              'المدرب محمود الكسار',
             ].join('\n')
           : [
               `Welcome ${creatorName},`,
@@ -746,7 +746,7 @@ export default {
               ...(personalNote ? ['', personalNote] : []),
               '',
               'Looking forward to meeting you,',
-              'Mahmud Alkassar',
+              'Coach Mahmud Alkassar',
             ].join('\n');
 
       const bodyObj: Record<string, unknown> = {

@@ -1,6 +1,6 @@
 export const BRAND_CONFIG = {
-  ownerNameAr: 'محمود الكسار',
-  ownerNameEn: 'Mahmud Alkassar',
+  ownerNameAr: 'المدرب محمود الكسار',
+  ownerNameEn: 'Coach Mahmud Alkassar',
   taglineEn: 'ENTREPRENEURSHIP',
   programNameAr: 'برنامج دعم المؤثرين من DXN (SMIP)',
   // رقم واتساب محمود الكسار (مع رمز الدولة بدون 00 أو + لرابط wa.me)

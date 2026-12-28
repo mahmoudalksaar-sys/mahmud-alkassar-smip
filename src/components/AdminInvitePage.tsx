@@ -35,7 +35,7 @@ export function AdminInvitePage() {
   useEffect(() => {
     document.documentElement.lang = 'ar';
     document.documentElement.dir = 'rtl';
-    document.title = 'لوحة إرسال دعوة Google Meet الفخمة | محمود الكسار';
+    document.title = 'لوحة إرسال دعوة Google Meet الفخمة | المدرب محمود الكسار';
 
     const params = new URLSearchParams(window.location.search);
     if (params.get('name')) setCreatorName(params.get('name') || '');
@@ -463,8 +463,8 @@ export function AdminInvitePage() {
                   >
                     <p className="font-ui text-[10px] font-bold text-[#DFB963]">
                       {isPreviewAr
-                        ? 'رسالة شخصية من محمود الكسار'
-                        : 'Personal Note from Mahmud Alkassar'}
+                        ? 'رسالة شخصية من المدرب محمود الكسار'
+                        : 'Personal Note from Coach Mahmud Alkassar'}
                     </p>
                     <p className="mt-1 whitespace-pre-line font-body text-xs text-[#F6F2E9]">
                       {personalNote.trim()}
@@ -497,8 +497,8 @@ export function AdminInvitePage() {
               <div className="border-t border-[#163B2D] bg-[#03130E] px-5 py-3.5">
                 <p className="font-ui text-xs font-bold text-[#F4DC96]">
                   {isPreviewAr
-                    ? 'بانتظار لقائك بكل ترحيب — محمود الكسار'
-                    : 'Looking forward to meeting you — Mahmud Alkassar'}
+                    ? 'بانتظار لقائك بكل ترحيب — المدرب محمود الكسار'
+                    : 'Looking forward to meeting you — Coach Mahmud Alkassar'}
                 </p>
                 <p className="mt-0.5 font-ui text-[10px] text-[#8FAEA1]" dir="ltr">
                   mk@mkdxn1.com • WhatsApp

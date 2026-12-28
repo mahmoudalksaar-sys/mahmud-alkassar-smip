@@ -356,9 +356,9 @@ export interface SiteTranslations {
 export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
   ar: {
     meta: {
-      pageTitle: 'محمود الكسار | برنامج دعم المؤثرين من DXN (SMIP)',
-      ownerName: 'محمود الكسار',
-      ownerSubtitle: 'Mahmud Alkassar • DXN SMIP',
+      pageTitle: 'المدرب محمود الكسار | برنامج دعم المؤثرين من DXN (SMIP)',
+      ownerName: 'المدرب محمود الكسار',
+      ownerSubtitle: 'Coach Mahmud Alkassar • DXN SMIP',
       programName: 'برنامج دعم المؤثرين من DXN (SMIP)',
       brandTagline: 'ENTREPRENEURSHIP',
     },
@@ -653,7 +653,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       supportPoints: [
         'لوحة تحكم فورية لتتبع الزيارات والنقرات ومعدلات التحويل والمبيعات والأرباح.',
         'فرص التأهل للرحلات الدولية التحفيزية والرتب القيادية حتى رتبة السفير الملكي (Crown Ambassador).',
-        'تدريب وتوجيه مباشر خطوة بخطوة مع محمود الكسار.',
+        'تدريب وتوجيه مباشر خطوة بخطوة مع المدرب محمود الكسار.',
       ],
       valuesTitle: 'الصدق، الشفافية، والمسؤولية',
       values: [
@@ -676,9 +676,9 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'يُشترط للقبول الرسمي في برنامج المؤثرين والحصول على رابط المتجر وجود 50,000 متابع على الأقل على إحدى المنصات.',
       comingSoonBadge: 'باقي الدول قريباً',
       markets: ['الإمارات', 'السعودية', 'الكويت', 'قطر', 'البحرين', 'عُمان', 'الأردن'],
-      activeAccountsTitle: 'مسار خاص بإشراف محمود الكسار',
+      activeAccountsTitle: 'مسار خاص بإشراف المدرب محمود الكسار',
       activeAccountsDesc:
-        'عدد متابعيك أقل من 50 ألفاً لكن تفاعلك قوي؟ يتوفر مسار خاص للانضمام والتدريبات والتأهيل العملي لأصحاب الحسابات المتفاعلة بإشراف مباشر من محمود الكسار (بغض النظر عن رابط المؤثرين).',
+        'عدد متابعيك أقل من 50 ألفاً لكن تفاعلك قوي؟ يتوفر مسار خاص للانضمام والتدريبات والتأهيل العملي لأصحاب الحسابات المتفاعلة بإشراف مباشر من المدرب محمود الكسار (بغض النظر عن رابط المؤثرين).',
     },
     store: {
       sectionLabel: 'متجرك الإلكتروني الجاهز',
@@ -790,7 +790,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           title: 'تجهيز المتجر والهوية',
           points: [
             'تفعيل متجرك المجاني وترتيب واجهتك بالمنتجات الأنسب لهويتك.',
-            'بناء خطة إطلاق أولية بإشراف وتوجيه مباشر من محمود الكسار.',
+            'بناء خطة إطلاق أولية بإشراف وتوجيه مباشر من المدرب محمود الكسار.',
           ],
         },
         {
@@ -916,16 +916,16 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'تواصل مباشر وسريع عبر واتساب والبريد الإلكتروني دون وسطاء.',
       ],
       dxnRegisterTitle: 'سجّل عضويتك الآن فوراً في DXN',
-      dxnRegisterSub: 'رابط التسجيل الرسمي المباشر تحت إشراف محمود الكسار',
+      dxnRegisterSub: 'رابط التسجيل الرسمي المباشر تحت إشراف المدرب محمود الكسار',
       directWhatsappBtn: 'تواصل مباشر عبر واتساب',
       directMessageBtn: 'واتساب / هاتف',
       directEmailBtn: 'البريد الإلكتروني',
-      directMessageText: 'السلام عليكم أستاذ محمود الكسار، أود الاستفسار عن برنامج دعم المؤثرين DXN (SMIP).',
+      directMessageText: 'السلام عليكم المدرب محمود الكسار، أود الاستفسار عن برنامج دعم المؤثرين DXN (SMIP).',
       directEmailSubject: 'استفسار حول برنامج دعم المؤثرين من DXN (SMIP)',
       shareBtn: 'شارك الفرصة مع صديق مؤثر',
       copiedBtn: 'تم نسخ رابط الصفحة',
-      shareTitle: 'محمود الكسار | برنامج دعم المؤثرين من DXN (SMIP)',
-      shareText: 'حوّل تأثيرك الرقمي إلى أصل تجاري عالمي مستدام بصفر تكلفة تأسيس مع محمود الكسار.',
+      shareTitle: 'المدرب محمود الكسار | برنامج دعم المؤثرين من DXN (SMIP)',
+      shareText: 'حوّل تأثيرك الرقمي إلى أصل تجاري عالمي مستدام بصفر تكلفة تأسيس مع المدرب محمود الكسار.',
       contactChannelLabel: 'اختر طريقة إرسال الطلب *',
       channelPhoneLabel: 'عبر الهاتف',
       channelPhoneSub: '+90 535 016 7355',
@@ -936,7 +936,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       previewToggleShow: 'معاينة رسالة الواتساب قبل الإرسال',
       previewToggleShowEmail: 'معاينة رسالة البريد الإلكتروني قبل الإرسال',
       previewToggleHide: 'إخفاء معاينة الرسالة',
-      previewReadyPrefix: 'جاهزة للإرسال عبر واتساب إلى محمود الكسار',
+      previewReadyPrefix: 'جاهزة للإرسال عبر واتساب إلى المدرب محمود الكسار',
       previewReadyEmailPrefix: 'جاهزة للإرسال إلى mk@mkdxn1.com',
       formBadge: 'Google Meet • لقاء مرئي مباشر',
       formTitlePrefix: 'احجز لقاءك عبر',
@@ -994,14 +994,14 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       submittingEmailBtn: 'جاري إرسال طلبك مباشرة...',
       emailSubjectBooking: 'طلب حجز لقاء تعريفي Google Meet — برنامج المؤثرين DXN (SMIP)',
       submittedNotice:
-        'تم تجهيز رسالة حجز لقاء Google Meet وفتح واتساب بنجاح! سيتواصل معك الأستاذ محمود الكسار لتأكيد الموعد وإرسال الرابط.',
+        'تم تجهيز رسالة حجز لقاء Google Meet وفتح واتساب بنجاح! سيتواصل معك المدرب محمود الكسار لتأكيد الموعد وإرسال الرابط.',
       submittedEmailNotice:
-        'تم استلام طلبك وإرساله بنجاح مباشرة إلى بريد الأستاذ محمود الكسار (mk@mkdxn1.com)! سيتم الرد على بريدك الإلكتروني لتأكيد موعد Google Meet.',
+        'تم استلام طلبك وإرساله بنجاح مباشرة إلى بريد المدرب محمود الكسار (mk@mkdxn1.com)! سيتم الرد على بريدك الإلكتروني لتأكيد موعد Google Meet.',
       emailErrorNotice:
         'حدث خطأ مؤقت أثناء الإرسال المباشر. يرجى المحاولة مرة أخرى أو اختيار التواصل عبر واتساب.',
       emailNotConfiguredNotice:
         'جاري استكمال ربط مفتاح الإرسال المباشر على السيرفر — يمكنك مؤقتاً الإرسال عبر واتساب أو النقر على mk@mkdxn1.com.',
-      whatsappGreetingPrefix: 'السلام عليكم أستاذ محمود الكسار،',
+      whatsappGreetingPrefix: 'السلام عليكم المدرب محمود الكسار،',
       whatsappBodyIntro:
         'أرغب بحجز موعد عبر Google Meet للقاء تعريفي كامل وشرح تفصيلي لبرنامج دعم المؤثرين من DXN (SMIP)، تمهيداً لرفع الطلب إلى الإدارة العليا لمراجعة الحساب:',
       whatsappFieldName: 'الاسم الكامل',
@@ -1016,10 +1016,10 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       footerRights: 'جميع الحقوق محفوظة.',
     },
     floating: {
-      whatsappAria: 'تواصل عبر واتساب مع محمود الكسار',
+      whatsappAria: 'تواصل عبر واتساب مع المدرب محمود الكسار',
       whatsappLabel: 'تواصل مباشر',
       whatsappDefaultMsg:
-        'السلام عليكم أستاذ محمود الكسار، أرغب بالاستفسار عن برنامج دعم المؤثرين من DXN (SMIP).',
+        'السلام عليكم المدرب محمود الكسار، أرغب بالاستفسار عن برنامج دعم المؤثرين من DXN (SMIP).',
       scrollTopAria: 'العودة إلى الأعلى',
       dxnLogoAlt: 'شعار شركة DXN الرسمي',
       mobileBookBtn: 'احجز لقاء Google Meet',
@@ -1039,7 +1039,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
     executiveBrief: {
       badge: 'ملخص تنفيذي سريع • 30 ثانية',
       title: 'برنامج دعم المؤثرين من DXN (SMIP)',
-      subtitle: 'بإشراف وتوجيه مباشر من محمود الكسار — خلاصة الأرقام والشروط وخطوات الانطلاق في صفحة واحدة.',
+      subtitle: 'بإشراف وتوجيه مباشر من المدرب محمود الكسار — خلاصة الأرقام والشروط وخطوات الانطلاق في صفحة واحدة.',
       closeAria: 'إغلاق الملخص التنفيذي',
       metrics: [
         { value: '0$', label: 'رسوم التأسيس', sub: 'وصفر شراء إجباري' },
@@ -1053,7 +1053,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'يُشترط للقبول الرسمي والحصول على رابط ومتجر المؤثرين المخصّص امتلاك 50,000 متابع على الأقل على إحدى المنصات، بعد موافقة الإدارة العليا.',
       track2Title: '2) مسار التدريب والتأهيل الخاص (أقل من 50,000 متابع)',
       track2Desc:
-        'لصنّاع المحتوى ذوي التفاعل القوي أقل من 50 ألف متابع، تتوفر تدريبات ومرافقة عملية مباشرة مع محمود الكسار لتأسيس المشروع بغض النظر عن رابط المؤثرين.',
+        'لصنّاع المحتوى ذوي التفاعل القوي أقل من 50 ألف متابع، تتوفر تدريبات ومرافقة عملية مباشرة مع المدرب محمود الكسار لتأسيس المشروع بغض النظر عن رابط المؤثرين.',
       guaranteesHeading: 'أبرز الضمانات والمزايا',
       guarantees: [
         'متجر شخصي جاهز (Link in Bio) حتى 12 منتجاً مختاراً دون مخزون أو شحن.',
@@ -1082,8 +1082,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
 
   en: {
     meta: {
-      pageTitle: 'Mahmud Alkassar | DXN Social Media Influencer Program (SMIP)',
-      ownerName: 'Mahmud Alkassar',
+      pageTitle: 'Coach Mahmud Alkassar | DXN Social Media Influencer Program (SMIP)',
+      ownerName: 'Coach Mahmud Alkassar',
       ownerSubtitle: 'ENTREPRENEURSHIP • DXN SMIP',
       programName: 'DXN Social Media Influencer Program (SMIP)',
       brandTagline: 'ENTREPRENEURSHIP',
@@ -1379,7 +1379,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       supportPoints: [
         'Real-time dashboard tracking visits, clicks, conversion rates, sales, and earnings.',
         'Qualification pathways for international incentive trips and leadership ranks up to Crown Ambassador.',
-        'Step-by-step direct training and personal guidance with Mahmud Alkassar.',
+        'Step-by-step direct training and personal guidance with Coach Mahmud Alkassar.',
       ],
       valuesTitle: 'Honesty, Transparency & Responsibility',
       values: [
@@ -1402,9 +1402,9 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'Official admission to the Influencer Program and dedicated storefront link requires at least 50,000 followers on any social platform.',
       comingSoonBadge: 'More Countries Soon',
       markets: ['UAE', 'Saudi Arabia', 'Kuwait', 'Qatar', 'Bahrain', 'Oman', 'Jordan'],
-      activeAccountsTitle: 'Dedicated Track Mentored by Mahmud Alkassar',
+      activeAccountsTitle: 'Dedicated Track Mentored by Coach Mahmud Alkassar',
       activeAccountsDesc:
-        'Under 50K followers but strong authentic engagement? A specialized onboarding and hands-on training pathway is available under direct mentorship from Mahmud Alkassar (independent of the SMIP storefront link).',
+        'Under 50K followers but strong authentic engagement? A specialized onboarding and hands-on training pathway is available under direct mentorship from Coach Mahmud Alkassar (independent of the SMIP storefront link).',
     },
     store: {
       sectionLabel: 'Your Turnkey E-Store',
@@ -1516,7 +1516,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           title: 'Storefront & Positioning',
           points: [
             'Activate your free storefront and curate products aligned with your niche.',
-            'Craft your launch content blueprint with direct guidance from Mahmud Alkassar.',
+            'Craft your launch content blueprint with direct guidance from Coach Mahmud Alkassar.',
           ],
         },
         {
@@ -1642,16 +1642,16 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'Fast, direct WhatsApp & email support with zero middlemen.',
       ],
       dxnRegisterTitle: 'Register Your DXN Membership Instantly',
-      dxnRegisterSub: 'Official direct registration link mentored by Mahmud Alkassar',
+      dxnRegisterSub: 'Official direct registration link mentored by Coach Mahmud Alkassar',
       directWhatsappBtn: 'Direct Chat on WhatsApp',
       directMessageBtn: 'WhatsApp / Phone',
       directEmailBtn: 'Email Us',
-      directMessageText: 'Hello Mahmud Alkassar, I would like to inquire about the DXN Social Media Influencer Program (SMIP).',
+      directMessageText: 'Hello Coach Mahmud Alkassar, I would like to inquire about the DXN Social Media Influencer Program (SMIP).',
       directEmailSubject: 'Inquiry: DXN Social Media Influencer Program (SMIP)',
       shareBtn: 'Share Opportunity with a Creator Friend',
       copiedBtn: 'Page Link Copied',
-      shareTitle: 'Mahmud Alkassar | DXN Social Media Influencer Program (SMIP)',
-      shareText: 'Turn your digital influence into a sustainable global business asset with $0 setup cost alongside Mahmud Alkassar.',
+      shareTitle: 'Coach Mahmud Alkassar | DXN Social Media Influencer Program (SMIP)',
+      shareText: 'Turn your digital influence into a sustainable global business asset with $0 setup cost alongside Coach Mahmud Alkassar.',
       contactChannelLabel: 'Choose How to Send Your Request *',
       channelPhoneLabel: 'Via Phone',
       channelPhoneSub: '+90 535 016 7355',
@@ -1662,7 +1662,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       previewToggleShow: 'Preview WhatsApp Message Before Sending',
       previewToggleShowEmail: 'Preview Email Message Before Sending',
       previewToggleHide: 'Hide Message Preview',
-      previewReadyPrefix: 'Ready to send via WhatsApp to Mahmud Alkassar',
+      previewReadyPrefix: 'Ready to send via WhatsApp to Coach Mahmud Alkassar',
       previewReadyEmailPrefix: 'Ready to send to mk@mkdxn1.com',
       formBadge: 'Google Meet • Live Video Call',
       formTitlePrefix: 'Book Your',
@@ -1720,14 +1720,14 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       submittingEmailBtn: 'Sending your request directly...',
       emailSubjectBooking: 'Google Meet Briefing Request — DXN SMIP Influencer Program',
       submittedNotice:
-        'Your Google Meet booking message is ready and WhatsApp has opened! Mahmud Alkassar will confirm your slot and send the link shortly.',
+        'Your Google Meet booking message is ready and WhatsApp has opened! Coach Mahmud Alkassar will confirm your slot and send the link shortly.',
       submittedEmailNotice:
-        'Your request has been sent directly to Mahmud Alkassar (mk@mkdxn1.com)! We will reply to your email with your Google Meet link.',
+        'Your request has been sent directly to Coach Mahmud Alkassar (mk@mkdxn1.com)! We will reply to your email with your Google Meet link.',
       emailErrorNotice:
         'A temporary delivery issue occurred. Please try again or use WhatsApp for instant contact.',
       emailNotConfiguredNotice:
         'Direct email key activation is in progress — you can reach us immediately via WhatsApp or mk@mkdxn1.com.',
-      whatsappGreetingPrefix: 'Hello Mahmud Alkassar,',
+      whatsappGreetingPrefix: 'Hello Coach Mahmud Alkassar,',
       whatsappBodyIntro:
         'I would like to book a Google Meet session for a complete briefing on the DXN Social Media Influencer Program (SMIP), ahead of submitting my account for senior management review:',
       whatsappFieldName: 'Full Name',
@@ -1742,10 +1742,10 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       footerRights: 'All rights reserved.',
     },
     floating: {
-      whatsappAria: 'Message Mahmud Alkassar on WhatsApp',
+      whatsappAria: 'Message Coach Mahmud Alkassar on WhatsApp',
       whatsappLabel: 'Direct Chat',
       whatsappDefaultMsg:
-        'Hello Mahmud Alkassar, I would like to inquire about the DXN Social Media Influencer Program (SMIP).',
+        'Hello Coach Mahmud Alkassar, I would like to inquire about the DXN Social Media Influencer Program (SMIP).',
       scrollTopAria: 'Back to top',
       dxnLogoAlt: 'Official DXN Company Logo',
       mobileBookBtn: 'Book Google Meet',
@@ -1765,7 +1765,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
     executiveBrief: {
       badge: 'Executive Summary • 30 Seconds',
       title: 'DXN Social Media Influencer Program (SMIP)',
-      subtitle: 'Directly mentored by Mahmud Alkassar — verified figures, eligibility rules, and onboarding steps in one clean sheet.',
+      subtitle: 'Directly mentored by Coach Mahmud Alkassar — verified figures, eligibility rules, and onboarding steps in one clean sheet.',
       closeAria: 'Close Executive Brief',
       metrics: [
         { value: '$0', label: 'Setup Cost', sub: '0 mandatory purchase' },
@@ -1779,7 +1779,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'Official admission to the Influencer Program and dedicated personal storefront link requires at least 50,000 followers on any social platform, subject to senior management review.',
       track2Title: '2) Dedicated Mentorship Track (Under 50,000 Followers)',
       track2Desc:
-        'High-engagement creators under 50K followers qualify for specialized hands-on training and business onboarding mentored directly by Mahmud Alkassar (independent of the SMIP link).',
+        'High-engagement creators under 50K followers qualify for specialized hands-on training and business onboarding mentored directly by Coach Mahmud Alkassar (independent of the SMIP link).',
       guaranteesHeading: 'Key Benefits & Safeguards',
       guarantees: [
         'Ready personal storefront (Link in Bio) with up to 12 curated products — zero inventory or shipping.',

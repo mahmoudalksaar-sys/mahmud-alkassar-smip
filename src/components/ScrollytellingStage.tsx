@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useMotionValueEvent, useTransform } from 'framer-motion';
-import { ArrowDownLeft, ArrowDownRight, Sparkles, ChevronDown } from 'lucide-react';
+import { ArrowDownLeft, ArrowDownRight, Sparkles, ChevronsDown } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { MagneticButton } from './MagneticButton';
 
@@ -407,9 +407,37 @@ export function ScrollytellingStage() {
               </div>
             </div>
 
-            <div className="hero-scroll-hint mt-3 flex items-center justify-center gap-1.5 text-[#C8DBD2]">
-              <span className="font-ui text-[11px]">{t.hero.scrollHint}</span>
-              <ChevronDown className="h-3.5 w-3.5 animate-bounce text-[#DFB963]" />
+            {/* Prominent Animated Scroll-Down Guide Pill (Crystal-Clear on Mobile & Desktop) */}
+            <div className="hero-scroll-hint mt-3.5 flex justify-center">
+              <button
+                type="button"
+                onClick={() => {
+                  window.scrollBy({ top: window.innerHeight * 0.95, behavior: 'smooth' });
+                }}
+                className="group inline-flex items-center gap-2.5 rounded-full border border-[#DFB963]/55 bg-[#041A13]/85 px-4 py-2 text-[#F7E5AE] shadow-[0_8px_28px_rgba(3,19,14,0.65),0_0_20px_rgba(223,185,99,0.2)] backdrop-blur-md transition-all hover:border-[#F4DC96] hover:bg-[#082B20] cursor-pointer sm:px-5 sm:py-2"
+              >
+                {/* Animated Scroll Wheel / Touch Capsule */}
+                <span
+                  aria-hidden="true"
+                  className="flex h-5 w-3.5 items-start justify-center rounded-full border border-[#F4DC96]/80 p-0.5"
+                >
+                  <motion.span
+                    animate={{ y: [0, 7, 0], opacity: [1, 0.35, 1] }}
+                    transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+                    className="h-1.5 w-1 rounded-full bg-[#28D49E]"
+                  />
+                </span>
+                <span className="font-ui text-xs font-bold tracking-normal text-[#F7E5AE] sm:text-[13px]">
+                  {t.hero.scrollHint}
+                </span>
+                <motion.span
+                  animate={{ y: [0, 4, 0] }}
+                  transition={{ duration: 1.3, repeat: Infinity, ease: 'easeInOut' }}
+                  className="inline-flex text-[#28D49E]"
+                >
+                  <ChevronsDown className="h-4 w-4" />
+                </motion.span>
+              </button>
             </div>
           </div>
         </motion.div>
@@ -526,6 +554,30 @@ export function ScrollytellingStage() {
                   ))}
                 </div>
               </div>
+            </div>
+
+            {/* Clear Persistent Keep-Scrolling Indicator + Direct Jump Option During the 4 Video Stages */}
+            <div className="stage-scroll-cue pointer-events-auto mt-5 flex flex-wrap items-center justify-center gap-2.5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#DFB963]/45 bg-[#041A13]/82 px-4 py-1.5 shadow-[0_10px_28px_rgba(0,0,0,0.45)] backdrop-blur-md">
+                <motion.span
+                  animate={{ y: [0, 3.5, 0] }}
+                  transition={{ duration: 1.25, repeat: Infinity, ease: 'easeInOut' }}
+                  className="inline-flex text-[#28D49E]"
+                >
+                  <ChevronsDown className="h-4 w-4" />
+                </motion.span>
+                <span className="font-ui text-[11.5px] font-bold text-[#F4DC96] sm:text-xs">
+                  {t.hero.keepScrollingHint}
+                </span>
+              </div>
+
+              <a
+                href="#main-content-sheet"
+                className="inline-flex items-center gap-1 rounded-full border border-[#F6F2E9]/22 bg-[#03130E]/75 px-3.5 py-1.5 font-ui text-[11px] font-semibold text-[#C8DBD2] backdrop-blur-md transition-colors hover:border-[#28D49E]/60 hover:text-[#F6F2E9]"
+              >
+                <span>{t.hero.jumpToContent}</span>
+                <ChevronsDown className="h-3.5 w-3.5 text-[#DFB963]" />
+              </a>
             </div>
           </div>
         </div>

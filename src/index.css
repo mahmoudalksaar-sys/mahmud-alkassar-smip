@@ -376,6 +376,9 @@ html[lang="en"] {
     font-size: 0.82rem !important;
     line-height: 1.55 !important;
   }
+  .stage-scroll-cue {
+    display: none !important;
+  }
 }
 
 /* Ultrawide, 4K & Large Wall Displays (2000px+) */

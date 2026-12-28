@@ -52,6 +52,8 @@ export interface SiteTranslations {
       minutesLabel: string;
     };
     scrollHint: string;
+    keepScrollingHint: string;
+    jumpToContent: string;
     stages: {
       id: string;
       indexLabel: string;
@@ -335,7 +337,9 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         minutesValue: '3 دقائق',
         minutesLabel: 'للتسجيل والتقديم',
       },
-      scrollHint: 'مرّر لاكتشاف الرحلة',
+      scrollHint: 'مرّر للأسفل لاستكشاف محتوى الموقع',
+      keepScrollingHint: 'استمر بالتمرير للأسفل للوصول لمحتوى الموقع',
+      jumpToContent: 'الانتقال مباشرة للمحتوى',
       stages: [
         {
           id: 'influence',
@@ -970,7 +974,9 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         minutesValue: '3 Mins',
         minutesLabel: 'To Apply',
       },
-      scrollHint: 'Scroll to explore the journey',
+      scrollHint: 'Scroll Down to Explore the Full Site',
+      keepScrollingHint: 'Keep Scrolling Down for Full Website Content',
+      jumpToContent: 'Skip to Content',
       stages: [
         {
           id: 'influence',

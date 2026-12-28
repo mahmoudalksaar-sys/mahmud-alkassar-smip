@@ -132,6 +132,57 @@ html[lang="en"] {
   border: 1px solid rgba(27, 196, 142, 0.34);
 }
 
+/* Section 07 Symmetrical Gateway Surfaces & Action Controls (Night Mode) */
+.gateway-inset-box {
+  background-color: rgba(3, 19, 14, 0.58);
+  border: 1px solid rgba(223, 185, 99, 0.16);
+}
+
+.gateway-dxn-cta {
+  background: linear-gradient(270deg, #0E7C5B 0%, #095C42 100%);
+  border: 1px solid rgba(40, 212, 158, 0.45);
+  color: #FFFFFF;
+}
+
+.gateway-dxn-cta-sub {
+  color: rgba(235, 250, 243, 0.9);
+}
+
+.gateway-whatsapp-btn {
+  background-color: rgba(14, 124, 91, 0.2);
+  border: 1px solid rgba(27, 196, 142, 0.36);
+  color: #28D49E;
+}
+
+.gateway-share-btn {
+  background-color: rgba(223, 185, 99, 0.12);
+  border: 1px solid rgba(223, 185, 99, 0.34);
+  color: #F4DC96;
+}
+
+.gateway-pill-idle {
+  background-color: rgba(3, 19, 14, 0.72);
+  border: 1px solid rgba(223, 185, 99, 0.18);
+  color: #C8DBD2;
+}
+
+.gateway-pill-idle:hover {
+  border-color: rgba(223, 185, 99, 0.44);
+  color: #F6F2E9;
+}
+
+.gateway-pill-active-gold {
+  background-color: rgba(223, 185, 99, 0.22);
+  border: 1px solid #DFB963;
+  color: #F4DC96;
+}
+
+.gateway-pill-active-emerald {
+  background-color: rgba(27, 196, 142, 0.2);
+  border: 1px solid #1BC48E;
+  color: #F6F2E9;
+}
+
 /* Zero-Flicker Luxury 3D Tilt Card Surface + Specular Spotlight Sheen (transform-style: flat, GPU-safe) */
 .luxury-card-surface {
   --sheen-x: 50%;
@@ -536,6 +587,57 @@ html[data-theme="light"] #main-content-sheet .bento-sub-pill {
 html[data-theme="light"] #main-content-sheet .bento-emerald-inset {
   background: linear-gradient(155deg, #EBF7F1 0%, #DFEFE7 100%) !important;
   border-color: rgba(10, 110, 79, 0.28) !important;
+}
+
+/* Section 07 Symmetrical Gateway Surfaces & Action Controls (Day Mode) */
+html[data-theme="light"] #main-content-sheet .gateway-inset-box {
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  border-color: rgba(154, 114, 34, 0.18) !important;
+}
+
+html[data-theme="light"] #main-content-sheet .gateway-dxn-cta {
+  background: linear-gradient(270deg, #0E7C5B 0%, #095C42 100%) !important;
+  border-color: #095C42 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="light"] #main-content-sheet .gateway-dxn-cta span,
+html[data-theme="light"] #main-content-sheet .gateway-dxn-cta svg {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="light"] #main-content-sheet .gateway-dxn-cta-sub {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-theme="light"] #main-content-sheet .gateway-whatsapp-btn {
+  background-color: #E4F5ED !important;
+  border-color: rgba(10, 110, 79, 0.32) !important;
+  color: #08593F !important;
+}
+
+html[data-theme="light"] #main-content-sheet .gateway-share-btn {
+  background-color: #F6EBD0 !important;
+  border-color: rgba(154, 114, 34, 0.32) !important;
+  color: #7A520B !important;
+}
+
+html[data-theme="light"] #main-content-sheet .gateway-pill-idle {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(154, 114, 34, 0.22) !important;
+  color: #244337 !important;
+}
+
+html[data-theme="light"] #main-content-sheet .gateway-pill-active-gold {
+  background-color: #F4E4B9 !important;
+  border-color: #B4801E !important;
+  color: #6B4606 !important;
+}
+
+html[data-theme="light"] #main-content-sheet .gateway-pill-active-emerald {
+  background-color: #E0F4EA !important;
+  border-color: #0A6E4F !important;
+  color: #074E38 !important;
 }
 
 html[data-theme="light"] #main-content-sheet .luxury-border-inner {

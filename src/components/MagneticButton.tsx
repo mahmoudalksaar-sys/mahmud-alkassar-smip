@@ -49,7 +49,7 @@ export function MagneticButton({
       style={{ x: springX, y: springY }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="inline-block"
+      className={className.includes('w-full') ? 'block w-full' : 'inline-block'}
     >
       {href ? (
         <a href={href} target={target} rel={rel} onClick={onClick} className={className}>

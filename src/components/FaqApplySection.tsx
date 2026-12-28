@@ -14,9 +14,11 @@ import {
   Video,
   ClipboardCheck,
   BadgeCheck,
-  CalendarClock,
+  Clock,
+  UserPlus,
+  ExternalLink,
 } from 'lucide-react';
-import { BRAND_CONFIG, buildWhatsAppUrl } from '../config';
+import { BRAND_CONFIG, buildMailtoUrl, buildWhatsAppUrl } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
 import { DxnOfficialLogo } from './DxnOfficialLogo';
 import { MagneticButton } from './MagneticButton';
@@ -37,10 +39,8 @@ export function FaqApplySection() {
   const [accountUrl, setAccountUrl] = useState('');
   const [nicheIdx, setNicheIdx] = useState(0);
   const [followersIdx, setFollowersIdx] = useState(1);
-  const [meetDayIdx, setMeetDayIdx] = useState(0);
   const [meetTimeIdx, setMeetTimeIdx] = useState(2);
-  const [contactChannel, setContactChannel] = useState<'whatsapp' | 'email'>('whatsapp');
-  const [showPreview, setShowPreview] = useState(false);
+  const [contactChannel, setContactChannel] = useState<'email' | 'whatsapp'>('email');
   const [isSendingEmail, setIsSendingEmail] = useState(false);
   const [emailError, setEmailError] = useState<string | null>(null);
   const [submittedChannel, setSubmittedChannel] = useState<'whatsapp' | 'email' | null>(null);
@@ -49,10 +49,11 @@ export function FaqApplySection() {
   const selectedCountry = f.countries[countryIdx] ?? f.countries[0];
   const selectedNiche = f.niches[nicheIdx] ?? f.niches[0];
   const selectedFollowers = f.followerTiers[followersIdx] ?? f.followerTiers[1];
-  const selectedMeetDay = f.meetDays[meetDayIdx] ?? f.meetDays[0];
   const selectedMeetTime = f.meetTimes[meetTimeIdx] ?? f.meetTimes[2];
+  const defaultMeetDay = isRtl ? 'أقرب وقت مناسب' : 'Earliest convenient day';
 
   const handleShare = async () => {
+    triggerHaptic(10);
     const shareData = {
       title: f.shareTitle,
       text: f.shareText,
@@ -77,19 +78,19 @@ export function FaqApplySection() {
     }
   };
 
-  const formattedPreviewMessage = [
+  const formattedMessage = [
     f.whatsappGreetingPrefix,
     f.whatsappBodyIntro,
     '',
     `• ${f.whatsappFieldName}: ${fullName.trim() || f.whatsappDefaultName}`,
-    ...(contactChannel === 'email' && applicantEmail.trim()
+    ...(applicantEmail.trim()
       ? [`• ${isRtl ? 'البريد الإلكتروني' : 'Email'}: ${applicantEmail.trim()}`]
       : []),
     `• ${f.whatsappFieldCountry}: ${selectedCountry}`,
     `• ${f.whatsappFieldAccount}: ${accountUrl.trim() || 'https://instagram.com/yourhandle'}`,
     `• ${f.whatsappFieldNiche}: ${selectedNiche}`,
     `• ${f.whatsappFieldFollowers}: ${selectedFollowers}`,
-    `• ${f.whatsappFieldMeet}: ${selectedMeetDay} — ${selectedMeetTime}`,
+    `• ${f.whatsappFieldMeet}: ${selectedMeetTime}`,
     '',
     f.whatsappClosing,
   ].join('\n');
@@ -101,11 +102,11 @@ export function FaqApplySection() {
 
     if (contactChannel === 'whatsapp') {
       setSubmittedChannel('whatsapp');
-      window.open(buildWhatsAppUrl(formattedPreviewMessage), '_blank', 'noopener,noreferrer');
+      window.open(buildWhatsAppUrl(formattedMessage), '_blank', 'noopener,noreferrer');
       return;
     }
 
-    // Direct server-side email submission via Cloudflare Worker (/api/contact) — NEVER opens Gmail/Mail app!
+    // Direct server-side email submission via Cloudflare Worker (/api/contact)
     setIsSendingEmail(true);
     setSubmittedChannel(null);
     try {
@@ -119,10 +120,10 @@ export function FaqApplySection() {
           accountUrl: accountUrl.trim(),
           niche: selectedNiche,
           followers: selectedFollowers,
-          meetDay: selectedMeetDay,
+          meetDay: defaultMeetDay,
           meetTime: selectedMeetTime,
           lang,
-          formattedMessage: formattedPreviewMessage,
+          formattedMessage,
           website_hp: honeypot,
         }),
       });
@@ -228,14 +229,14 @@ export function FaqApplySection() {
         </div>
       </section>
 
-      {/* SECTION 07: GOOGLE MEET + SMART WHATSAPP GATEWAY */}
+      {/* SECTION 07: SYMMETRICAL GOOGLE MEET + DIRECT MENTORSHIP & REGISTRATION GATEWAY */}
       <section
         id="apply-gateway"
         className="relative overflow-x-clip border-t border-[#DFB963]/16 bg-[#03130E] py-14 sm:py-20"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(27,196,142,0.12),transparent_48%),radial-gradient(circle_at_80%_70%,rgba(223,185,99,0.1),transparent_48%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(27,196,142,0.11),transparent_48%),radial-gradient(circle_at_80%_70%,rgba(223,185,99,0.09),transparent_48%)]"
         />
 
         <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
@@ -284,498 +285,413 @@ export function FaqApplySection() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.08} className="grid gap-7 lg:grid-cols-12 lg:items-start">
-            {/* Owner Bio Card — appears BELOW form on mobile so booking is immediate! */}
-            <div className="order-2 flex flex-col gap-5 lg:order-1 lg:col-span-5">
-              {/* Quiet Luxury #4: Private Black-Card Framed Bio Card with Subtle Crest Watermark */}
-              <div className="glass-emerald-strong relative overflow-hidden rounded-3xl p-6 shadow-[0_24px_60px_rgba(0,0,0,0.5)] sm:p-8">
-                {/* Inner Double Gold Hairline Frame */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-[#DFB963]/18"
-                />
-                {/* Whisper-Soft Brand Crest Watermark */}
-                <img
-                  src={BRAND_CONFIG.logoPath}
-                  alt=""
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute -bottom-8 h-44 w-44 rounded-full object-cover opacity-[0.055] mix-blend-luminosity ${
-                    isRtl ? '-left-8' : '-right-8'
-                  }`}
-                />
-
-                <div className="relative z-10">
-                  <div className="mb-5 flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/38 bg-[#03130E]/82 px-3 py-1 font-ui text-[11px] font-bold text-[#F4DC96]">
+          {/* Equal-Height Symmetrical 2-Card Gateway (Zero Empty Space) */}
+          <Reveal delay={0.08} className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+            {/* RIGHT CARD (RTL) / LEFT CARD (LTR): Direct Guidance, Owner Identity & Direct DXN Registration */}
+            <div className="order-2 lg:order-1 lg:col-span-5">
+              <div className="bento-gold-card flex h-full flex-col justify-between rounded-3xl p-6 sm:p-7">
+                <div className="space-y-4">
+                  {/* Top Badge */}
+                  <div>
+                    <span className="bento-sub-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-ui text-xs font-bold text-[#F4DC96]">
                       <Sparkles className="h-3.5 w-3.5 text-[#DFB963]" />
-                      {f.gatewayBadge}
+                      <span>{f.gatewayBadge}</span>
                     </span>
-                    <DxnOfficialLogo className="h-8 w-auto" />
                   </div>
 
-                  <div className="flex items-center gap-4">
-                    <img
-                      src={BRAND_CONFIG.logoPath}
-                      alt={t.meta.ownerName}
-                      className="h-20 w-20 shrink-0 rounded-2xl border-2 border-[#DFB963]/60 object-cover shadow-[0_12px_32px_rgba(0,0,0,0.55)]"
-                    />
-                    <div>
-                      <h2 className="font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl">
-                        {t.meta.ownerName}
-                      </h2>
-                      <p className="latin-tracking mt-0.5 font-ui text-[11px] font-semibold uppercase text-[#DFB963]">
-                        {BRAND_CONFIG.ownerNameEn}
-                      </p>
-                      <p className="mt-1 font-ui text-xs text-[#28D49E]">{f.ownerRole}</p>
+                  {/* Nested Owner + DXN Identity Card */}
+                  <div className="gateway-inset-box rounded-2xl p-4 sm:p-5">
+                    <div className="flex items-center gap-3.5">
+                      <img
+                        src={BRAND_CONFIG.logoPath}
+                        alt={t.meta.ownerName}
+                        className="h-16 w-16 shrink-0 rounded-full border-2 border-[#DFB963]/65 object-cover shadow-[0_8px_22px_rgba(0,0,0,0.4)]"
+                      />
+                      <div className="min-w-0">
+                        <h2 className="font-display text-xl font-bold text-gold-gradient sm:text-2xl">
+                          {t.meta.ownerName}
+                        </h2>
+                        <p
+                          className="mt-0.5 truncate font-ui text-[11px] font-semibold text-[#C8DBD2]"
+                          dir="ltr"
+                        >
+                          {BRAND_CONFIG.ownerNameEn} • {BRAND_CONFIG.taglineEn}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-4 flex items-center gap-3 border-t border-[#DFB963]/14 pt-3.5">
+                      <DxnOfficialLogo className="h-9 w-auto" />
+                      <span className="font-ui text-xs font-bold text-[#F4DC96]">
+                        {f.dxnPartnerBadge}
+                      </span>
                     </div>
                   </div>
 
-                  <p className="mt-5 font-body text-[15px] leading-[1.85] text-[#DCE7E1] sm:text-[16px]">
-                    {f.ownerBio}
-                  </p>
+                  {/* Nested Personal Quote Card */}
+                  <div className="gateway-inset-box rounded-2xl p-4 sm:p-5">
+                    <p className="font-body text-[14.5px] leading-[1.85] text-[#E3ECE8]">
+                      {f.ownerBio}
+                    </p>
+                  </div>
 
-                  {/* Clean Email Display & Share Bar (No Direct Bypass Buttons — Exclusive Google Meet Flow) */}
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[#DFB963]/18 bg-[#03130E]/65 px-4 py-3 text-xs font-ui text-[#C8DBD2]">
-                    <span
-                      dir="ltr"
-                      className="inline-flex items-center gap-2 font-medium text-[#F4DC96] select-all"
-                    >
-                      <Mail className="h-3.5 w-3.5 text-[#DFB963]" />
+                  {/* 3 Direct Mentorship Promises */}
+                  <ul className="space-y-2.5 pt-1">
+                    {f.ownerBullets.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className="flex items-start gap-2.5 font-body text-[13.5px] leading-[1.7] text-[#DCE7E1]"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#28D49E]" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Stacked Bottom Action Suite: Email Pill + Direct DXN Registration CTA + WhatsApp + Share */}
+                <div className="mt-6 space-y-2.5">
+                  <a
+                    href={buildMailtoUrl(f.directEmailSubject, f.directMessageText)}
+                    className="bento-sub-pill flex w-full items-center justify-between gap-2 rounded-xl px-4 py-2.5 font-ui text-xs font-semibold text-[#F6F2E9] transition-colors hover:border-[#DFB963]/55"
+                  >
+                    <span className="inline-flex items-center gap-2" dir="ltr">
+                      <Mail className="h-4 w-4 shrink-0 text-[#DFB963]" />
                       <span>{BRAND_CONFIG.email}</span>
                     </span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#A4BCB2]" />
+                  </a>
 
-                    <button
-                      type="button"
-                      onClick={handleShare}
-                      className="inline-flex items-center gap-1.5 font-semibold text-[#28D49E] transition-colors hover:text-[#F6F2E9] cursor-pointer"
-                    >
-                      {copied ? (
-                        <>
-                          <Check className="h-3.5 w-3.5" />
-                          <span>{f.copiedBtn}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Share2 className="h-3.5 w-3.5" />
-                          <span>{f.shareBtn}</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
+                  {/* Official Direct DXN Registration CTA */}
+                  <a
+                    href={BRAND_CONFIG.dxnRegistrationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => triggerHaptic(12)}
+                    className="gateway-dxn-cta flex w-full flex-col items-center justify-center rounded-2xl px-4 py-3.5 text-center shadow-[0_12px_28px_rgba(14,124,91,0.34)] transition-all hover:brightness-110"
+                  >
+                    <span className="inline-flex items-center gap-2 font-ui text-sm font-extrabold">
+                      <UserPlus className="h-4 w-4 shrink-0" />
+                      <span>{f.dxnRegisterTitle}</span>
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-90" />
+                    </span>
+                    <span className="gateway-dxn-cta-sub mt-0.5 font-body text-[11px] font-medium">
+                      {f.dxnRegisterSub}
+                    </span>
+                  </a>
+
+                  {/* Direct WhatsApp Button */}
+                  <a
+                    href={buildWhatsAppUrl(f.directMessageText)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => triggerHaptic(10)}
+                    className="gateway-whatsapp-btn flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-ui text-xs font-bold transition-all hover:brightness-105"
+                  >
+                    <MessageCircle className="h-4 w-4 shrink-0" />
+                    <span>{f.directWhatsappBtn}</span>
+                  </a>
+
+                  {/* Share Opportunity Button */}
+                  <button
+                    type="button"
+                    onClick={handleShare}
+                    className="gateway-share-btn flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-ui text-xs font-bold transition-all hover:brightness-105 cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-4 w-4 shrink-0" />
+                        <span>{f.copiedBtn}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Share2 className="h-4 w-4 shrink-0" />
+                        <span>{f.shareBtn}</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
             </div>
 
-            {/* Smart Google Meet Application Form — FIRST on mobile for faster conversion */}
-            <div className="luxury-border-glow order-1 lg:order-2 lg:col-span-7">
-              <div className="luxury-border-inner glass-emerald-strong p-6 sm:p-8">
-                <div className="mb-6">
-                  <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[#1BC48E]/30 bg-[#03130E]/75 px-3 py-1 font-ui text-[11px] font-semibold text-[#28D49E]">
-                    <CalendarClock className="h-3.5 w-3.5" />
-                    <span>{f.formBadge}</span>
+            {/* LEFT CARD (RTL) / RIGHT CARD (LTR): Streamlined Google Meet & Application Form */}
+            <div className="order-1 lg:order-2 lg:col-span-7">
+              <div className="bento-gold-card flex h-full flex-col justify-between rounded-3xl p-6 sm:p-7">
+                <div>
+                  {/* Header */}
+                  <div className="mb-5">
+                    <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#1BC48E]/38 bg-[#1BC48E]/14 px-3.5 py-1 font-ui text-xs font-bold text-[#28D49E]">
+                      <Video className="h-3.5 w-3.5" />
+                      <span>{f.formBadge}</span>
+                    </div>
+                    <h3 className="font-display text-2xl font-bold leading-snug text-[#F6F2E9] sm:text-3xl">
+                      {f.formTitlePrefix}{' '}
+                      <span className="text-gold-gradient" dir="ltr">
+                        {f.formTitleHighlight}
+                      </span>{' '}
+                      {f.formTitleSuffix}
+                    </h3>
+                    <p className="mt-1.5 font-body text-[14px] leading-[1.75] text-[#C8DBD2] sm:text-[15px]">
+                      {f.formSubtitle}
+                    </p>
                   </div>
-                  <h3 className="font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl">
-                    {f.formTitle}
-                  </h3>
-                  <p className="mt-1.5 font-body text-[15px] leading-[1.85] text-[#C8DBD2] sm:text-[16px]">
-                    {f.formSubtitle}
-                  </p>
-                </div>
 
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  {/* Silent anti-spam honeypot field */}
-                  <input
-                    type="text"
-                    name="website_hp"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={honeypot}
-                    onChange={(e) => setHoneypot(e.target.value)}
-                    aria-hidden="true"
-                    className="hidden"
-                  />
+                  <form onSubmit={handleSubmit} className="space-y-4">
+                    {/* Silent anti-spam honeypot field */}
+                    <input
+                      type="text"
+                      name="website_hp"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      aria-hidden="true"
+                      className="hidden"
+                    />
 
-                  <div className="grid gap-4 sm:grid-cols-2">
+                    {/* Row 1: Full Name + Country */}
+                    <div className="grid gap-3.5 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="fullName"
+                          className="mb-1.5 block font-ui text-xs font-semibold text-[#C8DBD2]"
+                        >
+                          {f.fullNameLabel}
+                        </label>
+                        <input
+                          id="fullName"
+                          type="text"
+                          required
+                          value={fullName}
+                          onChange={(e) => setFullName(e.target.value)}
+                          placeholder={f.fullNamePlaceholder}
+                          className="w-full rounded-xl border border-[#DFB963]/22 bg-[#03130E]/82 px-4 py-3 font-body text-sm text-[#F6F2E9] placeholder-[#A4BCB2]/50 outline-none transition-colors focus:border-[#DFB963]"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="country"
+                          className="mb-1.5 block font-ui text-xs font-semibold text-[#C8DBD2]"
+                        >
+                          {f.countryLabel}
+                        </label>
+                        <select
+                          id="country"
+                          value={countryIdx}
+                          onChange={(e) => setCountryIdx(Number(e.target.value))}
+                          className="w-full rounded-xl border border-[#DFB963]/22 bg-[#03130E]/82 px-4 py-3 font-body text-sm text-[#F6F2E9] outline-none transition-colors focus:border-[#DFB963]"
+                        >
+                          {f.countries.map((c, idx) => (
+                            <option key={c} value={idx} className="bg-[#03130E]">
+                              {c}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    {/* Row 2: Always-visible Email Field for Google Meet Link */}
                     <div>
                       <label
-                        htmlFor="fullName"
+                        htmlFor="applicantEmail"
                         className="mb-1.5 block font-ui text-xs font-semibold text-[#C8DBD2]"
                       >
-                        {f.fullNameLabel}
+                        {f.applicantEmailLabel}
                       </label>
                       <input
-                        id="fullName"
-                        type="text"
+                        id="applicantEmail"
+                        type="email"
                         required
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        placeholder={f.fullNamePlaceholder}
-                        className="w-full rounded-xl border border-[#DFB963]/22 bg-[#03130E]/85 px-4 py-3 font-body text-sm text-[#F6F2E9] placeholder-[#A4BCB2]/50 outline-none transition-colors focus:border-[#DFB963]"
+                        dir="ltr"
+                        value={applicantEmail}
+                        onChange={(e) => setApplicantEmail(e.target.value)}
+                        placeholder={f.applicantEmailPlaceholder}
+                        className="w-full rounded-xl border border-[#DFB963]/22 bg-[#03130E]/82 px-4 py-3 text-left font-ui text-sm text-[#F6F2E9] placeholder-[#A4BCB2]/50 outline-none transition-colors focus:border-[#DFB963]"
                       />
                     </div>
 
+                    {/* Row 3: Main Account URL */}
                     <div>
                       <label
-                        htmlFor="country"
+                        htmlFor="accountUrl"
                         className="mb-1.5 block font-ui text-xs font-semibold text-[#C8DBD2]"
                       >
-                        {f.countryLabel}
+                        {f.accountUrlLabel}
                       </label>
-                      <select
-                        id="country"
-                        value={countryIdx}
-                        onChange={(e) => setCountryIdx(Number(e.target.value))}
-                        className="w-full rounded-xl border border-[#DFB963]/22 bg-[#03130E]/85 px-4 py-3 font-body text-sm text-[#F6F2E9] outline-none transition-colors focus:border-[#DFB963]"
-                      >
-                        {f.countries.map((c, idx) => (
-                          <option key={c} value={idx} className="bg-[#03130E]">
-                            {c}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="accountUrl"
-                      className="mb-1.5 block font-ui text-xs font-semibold text-[#C8DBD2]"
-                    >
-                      {f.accountUrlLabel}
-                    </label>
-                    <input
-                      id="accountUrl"
-                      type="text"
-                      required
-                      dir="ltr"
-                      value={accountUrl}
-                      onChange={(e) => setAccountUrl(e.target.value)}
-                      placeholder="https://instagram.com/username"
-                      className="w-full rounded-xl border border-[#DFB963]/22 bg-[#03130E]/85 px-4 py-3 text-left font-ui text-sm text-[#F6F2E9] placeholder-[#A4BCB2]/50 outline-none transition-colors focus:border-[#DFB963]"
-                    />
-                  </div>
-
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="niche"
-                        className="mb-1.5 block font-ui text-xs font-semibold text-[#C8DBD2]"
-                      >
-                        {f.nicheLabel}
-                      </label>
-                      <select
-                        id="niche"
-                        value={nicheIdx}
-                        onChange={(e) => setNicheIdx(Number(e.target.value))}
-                        className="w-full rounded-xl border border-[#DFB963]/22 bg-[#03130E]/85 px-4 py-3 font-body text-sm text-[#F6F2E9] outline-none transition-colors focus:border-[#DFB963]"
-                      >
-                        {f.niches.map((n, idx) => (
-                          <option key={n} value={idx} className="bg-[#03130E]">
-                            {n}
-                          </option>
-                        ))}
-                      </select>
+                      <input
+                        id="accountUrl"
+                        type="text"
+                        required
+                        dir="ltr"
+                        value={accountUrl}
+                        onChange={(e) => setAccountUrl(e.target.value)}
+                        placeholder="https://instagram.com/yourhandle"
+                        className="w-full rounded-xl border border-[#DFB963]/22 bg-[#03130E]/82 px-4 py-3 text-left font-ui text-sm text-[#F6F2E9] placeholder-[#A4BCB2]/50 outline-none transition-colors focus:border-[#DFB963]"
+                      />
                     </div>
 
+                    {/* Row 4: Content Niche + Approximate Followers Dropdowns */}
+                    <div className="grid gap-3.5 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="niche"
+                          className="mb-1.5 block font-ui text-xs font-semibold text-[#C8DBD2]"
+                        >
+                          {f.nicheLabel}
+                        </label>
+                        <select
+                          id="niche"
+                          value={nicheIdx}
+                          onChange={(e) => setNicheIdx(Number(e.target.value))}
+                          className="w-full rounded-xl border border-[#DFB963]/22 bg-[#03130E]/82 px-4 py-3 font-body text-sm text-[#F6F2E9] outline-none transition-colors focus:border-[#DFB963]"
+                        >
+                          {f.niches.map((n, idx) => (
+                            <option key={n} value={idx} className="bg-[#03130E]">
+                              {n}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="followersTier"
+                          className="mb-1.5 block font-ui text-xs font-semibold text-[#C8DBD2]"
+                        >
+                          {f.followersLabel}
+                        </label>
+                        <select
+                          id="followersTier"
+                          value={followersIdx}
+                          onChange={(e) => setFollowersIdx(Number(e.target.value))}
+                          className="w-full rounded-xl border border-[#DFB963]/22 bg-[#03130E]/82 px-4 py-3 font-ui text-sm text-[#F6F2E9] outline-none transition-colors focus:border-[#DFB963]"
+                        >
+                          {f.followerTiers.map((tier, idx) => (
+                            <option key={tier} value={idx} className="bg-[#03130E]">
+                              {tier}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    {/* Row 5: Preferred Meeting Time Pills */}
                     <div>
-                      <span className="mb-1.5 block font-ui text-xs font-semibold text-[#C8DBD2]">
-                        {f.followersLabel}
+                      <span className="mb-2 inline-flex items-center gap-1.5 font-ui text-xs font-semibold text-[#C8DBD2]">
+                        <Clock className="h-3.5 w-3.5 text-[#DFB963]" />
+                        <span>{f.meetTimeLabel}</span>
                       </span>
-                      <div className="grid grid-cols-2 gap-2">
-                        {f.followerTiers.map((tier, idx) => {
-                          const active = followersIdx === idx;
+                      <div className="grid grid-cols-3 gap-2.5">
+                        {f.meetTimes.map((time, idx) => {
+                          const active = meetTimeIdx === idx;
                           return (
                             <button
-                              key={tier}
+                              key={time}
                               type="button"
                               onClick={() => {
                                 triggerHaptic(8);
-                                setFollowersIdx(idx);
+                                setMeetTimeIdx(idx);
                               }}
-                              className={`rounded-xl border px-2.5 py-2.5 font-ui text-xs font-semibold transition-all cursor-pointer ${
-                                active
-                                  ? 'border-[#DFB963] bg-[#DFB963]/18 text-[#F4DC96]'
-                                  : 'border-[#DFB963]/18 bg-[#03130E]/75 text-[#A4BCB2] hover:border-[#DFB963]/40'
+                              className={`rounded-xl px-2.5 py-2.5 font-ui text-xs font-bold transition-all cursor-pointer ${
+                                active ? 'gateway-pill-active-gold' : 'gateway-pill-idle'
                               }`}
                             >
-                              {tier}
+                              {time}
                             </button>
                           );
                         })}
                       </div>
                     </div>
-                  </div>
 
-                  {/* Google Meet Preferred Day & Time */}
-                  <div className="rounded-2xl border border-[#1BC48E]/22 bg-[#03130E]/65 p-4">
-                    <div className="mb-3 flex items-center gap-2 font-ui text-xs font-bold text-[#28D49E]">
-                      <Video className="h-4 w-4" />
-                      <span>{f.meetSectionTitle}</span>
-                    </div>
+                    {/* Row 6: Delivery Method Toggle (Direct In-Site Email vs WhatsApp) */}
+                    <div>
+                      <span className="mb-2 block font-ui text-xs font-semibold text-[#C8DBD2]">
+                        {f.contactChannelLabel}
+                      </span>
+                      <div className="grid grid-cols-1 gap-2.5 min-[440px]:grid-cols-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            triggerHaptic(8);
+                            setContactChannel('email');
+                          }}
+                          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-ui text-xs font-bold transition-all cursor-pointer ${
+                            contactChannel === 'email'
+                              ? 'gateway-pill-active-gold'
+                              : 'gateway-pill-idle'
+                          }`}
+                        >
+                          <Mail className="h-4 w-4 shrink-0" />
+                          <span>{f.channelEmailLabel}</span>
+                        </button>
 
-                    <div className="space-y-3">
-                      <div>
-                        <span className="mb-1.5 block font-ui text-[11px] text-[#A4BCB2]">
-                          {f.meetDayLabel}
-                        </span>
-                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                          {f.meetDays.map((day, idx) => {
-                            const active = meetDayIdx === idx;
-                            return (
-                              <button
-                                key={day}
-                                type="button"
-                                onClick={() => {
-                                  triggerHaptic(8);
-                                  setMeetDayIdx(idx);
-                                }}
-                                className={`rounded-xl border px-2.5 py-2 font-ui text-xs font-semibold transition-all cursor-pointer ${
-                                  active
-                                    ? 'border-[#1BC48E] bg-[#1BC48E]/18 text-[#F6F2E9]'
-                                    : 'border-[#DFB963]/16 bg-[#062018]/75 text-[#A4BCB2] hover:border-[#1BC48E]/40'
-                                }`}
-                              >
-                                {day}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-
-                      <div>
-                        <span className="mb-1.5 block font-ui text-[11px] text-[#A4BCB2]">
-                          {f.meetTimeLabel}
-                        </span>
-                        <div className="grid gap-2 sm:grid-cols-3">
-                          {f.meetTimes.map((time, idx) => {
-                            const active = meetTimeIdx === idx;
-                            return (
-                              <button
-                                key={time}
-                                type="button"
-                                onClick={() => {
-                                  triggerHaptic(8);
-                                  setMeetTimeIdx(idx);
-                                }}
-                                className={`rounded-xl border px-2.5 py-2 font-ui text-xs font-semibold transition-all cursor-pointer ${
-                                  active
-                                    ? 'border-[#DFB963] bg-[#DFB963]/18 text-[#F4DC96]'
-                                    : 'border-[#DFB963]/16 bg-[#062018]/75 text-[#A4BCB2] hover:border-[#DFB963]/40'
-                                }`}
-                              >
-                                {time}
-                              </button>
-                            );
-                          })}
-                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            triggerHaptic(8);
+                            setContactChannel('whatsapp');
+                          }}
+                          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-ui text-xs font-bold transition-all cursor-pointer ${
+                            contactChannel === 'whatsapp'
+                              ? 'gateway-pill-active-emerald'
+                              : 'gateway-pill-idle'
+                          }`}
+                        >
+                          <MessageCircle className="h-4 w-4 shrink-0" />
+                          <span>{f.channelPhoneLabel}</span>
+                        </button>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Preferred Contact Channel Selector: WhatsApp/Phone vs Email */}
-                  <div>
-                    <span className="mb-2 block font-ui text-xs font-semibold text-[#C8DBD2]">
-                      {f.contactChannelLabel}
-                    </span>
-                    <div className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          triggerHaptic(8);
-                          setContactChannel('whatsapp');
-                        }}
-                        className={`flex items-center gap-3 rounded-2xl border p-3 transition-all cursor-pointer ${
-                          isRtl ? 'text-right' : 'text-left'
-                        } ${
-                          contactChannel === 'whatsapp'
-                            ? 'border-[#1BC48E] bg-[#0E7C5B]/25 shadow-[0_0_20px_rgba(27,196,142,0.16)]'
-                            : 'border-[#DFB963]/18 bg-[#03130E]/70 hover:border-[#1BC48E]/45'
+                    {/* Official Note */}
+                    <p className="font-body text-[11.5px] leading-relaxed text-[#A4BCB2]">
+                      {f.formDisclaimer}
+                    </p>
+
+                    {/* Primary Gold Submit CTA */}
+                    <div className="pt-0.5">
+                      <MagneticButton
+                        type="submit"
+                        strength={0.06}
+                        className={`gold-shimmer-sweep flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-3.5 font-ui text-sm font-extrabold text-[#03130E] shadow-[0_14px_34px_rgba(223,185,99,0.28)] transition-all hover:brightness-105 cursor-pointer sm:text-base ${
+                          isSendingEmail ? 'pointer-events-none opacity-80' : ''
                         }`}
                       >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1BC48E]/18 text-[#28D49E]">
-                          <MessageCircle className="h-4 w-4" />
-                        </div>
-                        <div className="min-w-0">
-                          <span className="block truncate font-ui text-xs font-bold text-[#F6F2E9]">
-                            {f.channelPhoneLabel}
-                          </span>
-                          <span
-                            className="block truncate font-ui text-[10px] text-[#A4BCB2]"
-                            dir="ltr"
-                          >
-                            {f.channelPhoneSub}
-                          </span>
-                        </div>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          triggerHaptic(8);
-                          setContactChannel('email');
-                        }}
-                        className={`flex items-center gap-3 rounded-2xl border p-3 transition-all cursor-pointer ${
-                          isRtl ? 'text-right' : 'text-left'
-                        } ${
-                          contactChannel === 'email'
-                            ? 'border-[#DFB963] bg-[#DFB963]/18 shadow-[0_0_20px_rgba(223,185,99,0.16)]'
-                            : 'border-[#DFB963]/18 bg-[#03130E]/70 hover:border-[#DFB963]/45'
-                        }`}
-                      >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#DFB963]/18 text-[#F4DC96]">
-                          <Mail className="h-4 w-4" />
-                        </div>
-                        <div className="min-w-0">
-                          <span className="block truncate font-ui text-xs font-bold text-[#F6F2E9]">
-                            {f.channelEmailLabel}
-                          </span>
-                          <span
-                            className="block truncate font-ui text-[11px] font-semibold text-[#DFB963]"
-                            dir="ltr"
-                          >
-                            {f.channelEmailSub}
-                          </span>
-                        </div>
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Conditional Creator Email Field when Email channel is selected */}
-                  <AnimatePresence initial={false}>
-                    {contactChannel === 'email' && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.22 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="pt-0.5">
-                          <label
-                            htmlFor="applicantEmail"
-                            className="mb-1.5 block font-ui text-xs font-semibold text-[#F4DC96]"
-                          >
-                            {f.applicantEmailLabel}
-                          </label>
-                          <input
-                            id="applicantEmail"
-                            type="email"
-                            required={contactChannel === 'email'}
-                            dir="ltr"
-                            value={applicantEmail}
-                            onChange={(e) => setApplicantEmail(e.target.value)}
-                            placeholder={f.applicantEmailPlaceholder}
-                            className="w-full rounded-xl border border-[#DFB963]/38 bg-[#03130E]/90 px-4 py-3 text-left font-ui text-sm text-[#F6F2E9] placeholder-[#A4BCB2]/50 outline-none transition-colors focus:border-[#F4DC96]"
-                          />
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
-                  {/* Collapsible Live Message Preview */}
-                  <div className="overflow-hidden rounded-2xl border border-[#1BC48E]/22 bg-[#03130E]/60">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        triggerHaptic(8);
-                        setShowPreview((v) => !v);
-                      }}
-                      aria-expanded={showPreview}
-                      className="flex w-full items-center justify-between gap-2 px-4 py-3 font-ui text-xs font-semibold text-[#28D49E] transition-colors hover:bg-[#0A3024]/45 cursor-pointer"
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        {contactChannel === 'email' ? (
-                          <Mail className="h-4 w-4 text-[#DFB963]" />
+                        {isSendingEmail ? (
+                          <Loader2 className="h-4 w-4 animate-spin" />
                         ) : (
-                          <MessageCircle className="h-4 w-4" />
+                          <Send className="h-4 w-4" />
                         )}
                         <span>
-                          {showPreview
-                            ? f.previewToggleHide
+                          {isSendingEmail
+                            ? f.submittingEmailBtn
                             : contactChannel === 'email'
-                              ? f.previewToggleShowEmail
-                              : f.previewToggleShow}
+                              ? f.submitEmailBtn
+                              : f.submitBtn}
                         </span>
-                      </span>
-                      <ChevronDown
-                        className={`h-4 w-4 text-[#DFB963] transition-transform duration-200 ${
-                          showPreview ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-
-                    <AnimatePresence initial={false}>
-                      {showPreview && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.22 }}
-                        >
-                          <div className="border-t border-[#1BC48E]/16 p-4">
-                            <div
-                              className={`rounded-2xl border border-[#1BC48E]/28 bg-gradient-to-bl from-[#0B3B2B]/90 to-[#06241A]/95 p-4 shadow-inner ${
-                                isRtl ? 'rounded-tr-sm' : 'rounded-tl-sm'
-                              }`}
-                            >
-                              <pre className="whitespace-pre-wrap font-body text-[12px] leading-relaxed text-[#E7F0EC]">
-                                {formattedPreviewMessage}
-                              </pre>
-                              <div className="mt-2.5 flex items-center justify-end gap-1 font-ui text-[10px] text-[#28D49E]/85">
-                                <span>
-                                  {contactChannel === 'email'
-                                    ? f.previewReadyEmailPrefix
-                                    : f.previewReadyPrefix}
-                                </span>
-                                <Check className="h-3 w-3" />
-                              </div>
-                            </div>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-
-                  <div className="pt-1">
-                    <MagneticButton
-                      type="submit"
-                      className={`gold-shimmer-sweep flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-4 font-ui text-sm font-extrabold text-[#03130E] shadow-[0_14px_34px_rgba(223,185,99,0.3)] transition-all hover:brightness-105 cursor-pointer sm:text-base ${
-                        isSendingEmail ? 'pointer-events-none opacity-80' : ''
-                      }`}
-                    >
-                      {isSendingEmail ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      ) : contactChannel === 'email' ? (
-                        <Mail className="h-4 w-4" />
-                      ) : (
-                        <Send className="h-4 w-4" />
-                      )}
-                      <span>
-                        {isSendingEmail
-                          ? f.submittingEmailBtn
-                          : contactChannel === 'email'
-                            ? f.submitEmailBtn
-                            : f.submitBtn}
-                      </span>
-                    </MagneticButton>
-                  </div>
-
-                  {emailError && (
-                    <div className="flex items-start gap-2 rounded-xl border border-amber-400/40 bg-amber-500/12 px-4 py-3 font-body text-xs text-amber-100">
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
-                      <span>{emailError}</span>
+                      </MagneticButton>
                     </div>
-                  )}
 
-                  {submittedChannel && (
-                    <div className="flex items-center gap-2 rounded-xl border border-[#1BC48E]/40 bg-[#0E7C5B]/20 px-4 py-3 font-body text-xs text-[#E3ECE8]">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#28D49E]" />
-                      <span>
-                        {submittedChannel === 'email' ? f.submittedEmailNotice : f.submittedNotice}
-                      </span>
-                    </div>
-                  )}
-                </form>
+                    {emailError && (
+                      <div className="flex items-start gap-2 rounded-xl border border-amber-400/40 bg-amber-500/12 px-4 py-3 font-body text-xs text-amber-100">
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                        <span>{emailError}</span>
+                      </div>
+                    )}
+
+                    {submittedChannel && (
+                      <div className="flex items-center gap-2 rounded-xl border border-[#1BC48E]/40 bg-[#0E7C5B]/20 px-4 py-3 font-body text-xs text-[#E3ECE8]">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#28D49E]" />
+                        <span>
+                          {submittedChannel === 'email'
+                            ? f.submittedEmailNotice
+                            : f.submittedNotice}
+                        </span>
+                      </div>
+                    )}
+                  </form>
+                </div>
               </div>
             </div>
           </Reveal>
@@ -799,24 +715,15 @@ export function FaqApplySection() {
               <p className="font-display text-sm font-bold text-[#F6F2E9]">
                 {isRtl
                   ? `${t.meta.ownerName} — ${BRAND_CONFIG.ownerNameEn}`
-                  : `${BRAND_CONFIG.ownerNameEn} — ${BRAND_CONFIG.taglineEn}`}
+                  : `${BRAND_CONFIG.ownerNameEn} — ${BRAND_CONFIG.ownerNameAr}`}
               </p>
-              <p className="font-body text-[11px] text-[#A4BCB2]">{f.footerTagline}</p>
+              <p className="font-ui text-[11px] text-[#A4BCB2]">{f.footerTagline}</p>
             </div>
           </div>
 
-          <div className="flex flex-col items-center gap-1 sm:items-end">
-            <a
-              href={`mailto:${BRAND_CONFIG.email}`}
-              dir="ltr"
-              className="font-ui text-xs font-medium text-[#DFB963] transition-colors hover:text-[#F4DC96]"
-            >
-              {BRAND_CONFIG.email}
-            </a>
-            <p className="font-ui text-[11px] text-[#A4BCB2]/80">
-              © {new Date().getFullYear()} {t.meta.ownerName}. {f.footerRights}
-            </p>
-          </div>
+          <p className="font-ui text-xs text-[#A4BCB2]">
+            © {new Date().getFullYear()} {t.meta.ownerName}. {f.footerRights}
+          </p>
         </div>
       </footer>
     </>

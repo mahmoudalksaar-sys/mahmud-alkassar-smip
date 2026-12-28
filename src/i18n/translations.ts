@@ -224,7 +224,12 @@ export interface SiteTranslations {
     admissionSteps: { num: string; title: string; desc: string }[];
     gatewayBadge: string;
     ownerRole: string;
+    dxnPartnerBadge: string;
     ownerBio: string;
+    ownerBullets: string[];
+    dxnRegisterTitle: string;
+    dxnRegisterSub: string;
+    directWhatsappBtn: string;
     directMessageBtn: string;
     directEmailBtn: string;
     directMessageText: string;
@@ -246,8 +251,12 @@ export interface SiteTranslations {
     previewReadyPrefix: string;
     previewReadyEmailPrefix: string;
     formBadge: string;
+    formTitlePrefix: string;
+    formTitleHighlight: string;
+    formTitleSuffix: string;
     formTitle: string;
     formSubtitle: string;
+    formDisclaimer: string;
     fullNameLabel: string;
     fullNamePlaceholder: string;
     applicantEmailLabel: string;
@@ -832,22 +841,31 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           desc: 'عند مناسبة الحساب لمعايير البرنامج يتم القبول الرسمي وتفعيل متجرك الشخصي للانطلاق.',
         },
       ],
-      gatewayBadge: 'بوابة الانضمام الذكية',
+      gatewayBadge: 'إشراف وتوجيه مباشر',
       ownerRole: 'ريادة الأعمال وتوجيه المؤثرين • DXN SMIP',
+      dxnPartnerBadge: 'شريك برنامج SMIP',
       ownerBio:
-        'أرافقك شخصياً منذ لحظة تقديم الطلب وحتى إطلاق متجرك الإلكتروني واختيار منتجاتك وتصميم خطة المحتوى الأنسب لهويتك وجمهورك.',
+        '«أرافقك خطوة بخطوة لتحويل تأثيرك الرقمي إلى مشروع حقيقي ومستدام. قرارك في الوقت الذي يناسبك.. ابدأ رحلتك اليوم بخطوة بسيطة.»',
+      ownerBullets: [
+        'جلسة توجيه أولية لتحديد المسار الأنسب لحسابك.',
+        'مرافقة عملية في أول 90 يوماً لتحقيق نتائج ملموسة.',
+        'تواصل مباشر وسريع عبر واتساب والبريد الإلكتروني دون وسطاء.',
+      ],
+      dxnRegisterTitle: 'سجّل عضويتك الآن فوراً في DXN',
+      dxnRegisterSub: 'رابط التسجيل الرسمي المباشر تحت إشراف محمود الكسار',
+      directWhatsappBtn: 'تواصل مباشر عبر واتساب',
       directMessageBtn: 'واتساب / هاتف',
       directEmailBtn: 'البريد الإلكتروني',
       directMessageText: 'السلام عليكم أستاذ محمود الكسار، أود الاستفسار عن برنامج دعم المؤثرين DXN (SMIP).',
       directEmailSubject: 'استفسار حول برنامج دعم المؤثرين من DXN (SMIP)',
-      shareBtn: 'مشاركة الصفحة',
-      copiedBtn: 'تم نسخ الرابط',
+      shareBtn: 'شارك الفرصة مع صديق مؤثر',
+      copiedBtn: 'تم نسخ رابط الصفحة',
       shareTitle: 'محمود الكسار | برنامج دعم المؤثرين من DXN (SMIP)',
       shareText: 'حوّل تأثيرك الرقمي إلى أصل تجاري عالمي مستدام بصفر تكلفة تأسيس مع محمود الكسار.',
-      contactChannelLabel: 'اختر وسيلة التواصل المفضّلة *',
-      channelPhoneLabel: 'واتساب / رقم الهاتف',
+      contactChannelLabel: 'اختر طريقة إرسال الطلب *',
+      channelPhoneLabel: 'عبر واتساب مباشرة',
       channelPhoneSub: '+90 535 016 7355',
-      channelEmailLabel: 'البريد الإلكتروني',
+      channelEmailLabel: 'عبر الإيميل (من داخل الموقع)',
       channelEmailSub: 'mk@mkdxn1.com',
       previewTitle: 'معاينة حيّة لرسالة الواتساب',
       previewBadge: 'تتحدّث تلقائياً',
@@ -856,13 +874,18 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       previewToggleHide: 'إخفاء معاينة الرسالة',
       previewReadyPrefix: 'جاهزة للإرسال عبر واتساب إلى محمود الكسار',
       previewReadyEmailPrefix: 'جاهزة للإرسال إلى mk@mkdxn1.com',
-      formBadge: 'دعوة لقاء خاص — Google Meet',
-      formTitle: 'احجز موعد لقائك التعريفي الكامل',
+      formBadge: 'Google Meet • لقاء مرئي مباشر',
+      formTitlePrefix: 'احجز لقاءك عبر',
+      formTitleHighlight: 'Google Meet',
+      formTitleSuffix: 'أو قدّم طلبك',
+      formTitle: 'احجز لقاءك عبر Google Meet أو قدّم طلبك',
       formSubtitle:
-        'أكمل بياناتك واختر الوقت المناسب للقاء Google Meet؛ وبعد الشرح الكامل يتم رفع طلبك إلى الإدارة العليا لمراجعة الحساب والقبول في حال كان مناسباً.',
+        'عبّئ بياناتك واختر الفترة المناسبة للقاء ثم حدّد طريقة الإرسال المفضلة (واتساب أو إيميل) بضغطة زر واحدة.',
+      formDisclaimer:
+        '* تقديم الطلب هو لحجز لقاء تعريفي وشرح التفاصيل المالية المعتمدة فقط، ولا يُعدّ تسجيلاً ملزماً في العضوية (يُشترط بلوغ السن القانونية).',
       fullNameLabel: 'الاسم الكامل *',
       fullNamePlaceholder: 'مثال: أحمد العلي',
-      applicantEmailLabel: 'بريدك الإلكتروني (للرد عليك وإرسال رابط Google Meet) *',
+      applicantEmailLabel: 'بريدك الإلكتروني (لاستلام رابط Google Meet) *',
       applicantEmailPlaceholder: 'name@example.com',
       countryLabel: 'الدولة *',
       countries: [
@@ -876,7 +899,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'تركيا',
         'دولة أخرى',
       ],
-      accountUrlLabel: 'رابط الحساب الرئيسي (إنستغرام / تيك توك / يوتيوب / سناب شات) *',
+      accountUrlLabel: 'رابط الحساب الرئيسي (Instagram / TikTok / YouTube) *',
       nicheLabel: 'مجال المحتوى *',
       niches: [
         'لايف ستايل ويوميات',
@@ -889,13 +912,13 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       ],
       followersLabel: 'عدد المتابعين التقريبي *',
       followerTiers: ['أقل من 10K', '10K - 50K', '50K - 150K', '+150K'],
-      meetSectionTitle: 'تفضيل موعد اللقاء عبر Google Meet',
+      meetSectionTitle: 'الفترة المفضلة للقاء',
       meetDayLabel: 'اليوم المفضّل',
       meetDays: ['غداً', 'بعد غد', 'خلال هذا الأسبوع', 'أي يوم مناسب'],
-      meetTimeLabel: 'الفترة الزمنية المناسبة',
-      meetTimes: ['صباحاً (10ص - 1ظ)', 'عصراً (2م - 6م)', 'مساءً (7م - 10م)'],
-      submitBtn: 'تأكيد حجز موعد Google Meet عبر واتساب',
-      submitEmailBtn: 'إرسال طلب حجز Google Meet مباشرة للبريد',
+      meetTimeLabel: 'الفترة المفضلة للقاء',
+      meetTimes: ['صباحاً (10ص - 1م)', 'عصراً (2م - 6م)', 'مساءً (7م - 10م)'],
+      submitBtn: 'إرسال الطلب الآن',
+      submitEmailBtn: 'إرسال الطلب الآن',
       submittingEmailBtn: 'جاري إرسال طلبك مباشرة...',
       emailSubjectBooking: 'طلب حجز لقاء تعريفي Google Meet — برنامج المؤثرين DXN (SMIP)',
       submittedNotice:
@@ -1467,22 +1490,31 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           desc: 'Once your account is approved as a fit for program standards, your personal storefront is activated.',
         },
       ],
-      gatewayBadge: 'Smart Onboarding Gateway',
+      gatewayBadge: 'Direct Guidance & Mentorship',
       ownerRole: 'Entrepreneurship & Creator Mentorship • DXN SMIP',
+      dxnPartnerBadge: 'SMIP Program Partner',
       ownerBio:
-        'I guide you personally from your initial Google Meet briefing through account submission, store setup, product curation, and launching your creator strategy.',
+        '“I walk with you step by step to turn your digital influence into a real, sustainable business. Your decision, on your own timeline — start today with one simple step.”',
+      ownerBullets: [
+        'Initial strategy call to identify the best track for your account.',
+        'Hands-on guidance through your first 90 days for real results.',
+        'Fast, direct WhatsApp & email support with zero middlemen.',
+      ],
+      dxnRegisterTitle: 'Register Your DXN Membership Instantly',
+      dxnRegisterSub: 'Official direct registration link mentored by Mahmud Alkassar',
+      directWhatsappBtn: 'Direct Chat on WhatsApp',
       directMessageBtn: 'WhatsApp / Phone',
       directEmailBtn: 'Email Us',
       directMessageText: 'Hello Mahmud Alkassar, I would like to inquire about the DXN Social Media Influencer Program (SMIP).',
       directEmailSubject: 'Inquiry: DXN Social Media Influencer Program (SMIP)',
-      shareBtn: 'Share Page',
-      copiedBtn: 'Link Copied',
+      shareBtn: 'Share Opportunity with a Creator Friend',
+      copiedBtn: 'Page Link Copied',
       shareTitle: 'Mahmud Alkassar | DXN Social Media Influencer Program (SMIP)',
       shareText: 'Turn your digital influence into a sustainable global business asset with $0 setup cost alongside Mahmud Alkassar.',
-      contactChannelLabel: 'Preferred Contact Method *',
-      channelPhoneLabel: 'WhatsApp / Phone',
+      contactChannelLabel: 'Choose How to Send Your Request *',
+      channelPhoneLabel: 'Directly via WhatsApp',
       channelPhoneSub: '+90 535 016 7355',
-      channelEmailLabel: 'Email',
+      channelEmailLabel: 'Via Email (Inside Website)',
       channelEmailSub: 'mk@mkdxn1.com',
       previewTitle: 'Live WhatsApp Message Preview',
       previewBadge: 'Updates Live',
@@ -1491,14 +1523,19 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       previewToggleHide: 'Hide Message Preview',
       previewReadyPrefix: 'Ready to send via WhatsApp to Mahmud Alkassar',
       previewReadyEmailPrefix: 'Ready to send to mk@mkdxn1.com',
-      formBadge: 'Private VIP Invitation — Google Meet',
-      formTitle: 'Book Your Comprehensive Briefing',
+      formBadge: 'Google Meet • Live Video Call',
+      formTitlePrefix: 'Book Your',
+      formTitleHighlight: 'Google Meet',
+      formTitleSuffix: 'or Apply Now',
+      formTitle: 'Book Your Google Meet or Apply Now',
       formSubtitle:
-        'Fill in your details and choose a convenient Google Meet slot. After our full walkthrough, your application is submitted to senior management for official account review.',
+        'Fill in your details, pick your preferred time slot, and choose how to submit (WhatsApp or direct Email) in one click.',
+      formDisclaimer:
+        '* Submitting this form schedules an introductory briefing and official financial walkthrough only; it is not a binding membership registration (legal age required).',
       fullNameLabel: 'Full Name *',
       fullNamePlaceholder: 'e.g., Alex Morgan',
-      applicantEmailLabel: 'Your Email Address (so we can send your Google Meet link) *',
-      applicantEmailPlaceholder: 'you@example.com',
+      applicantEmailLabel: 'Your Email Address (to receive Google Meet link) *',
+      applicantEmailPlaceholder: 'name@example.com',
       countryLabel: 'Country *',
       countries: [
         'United Arab Emirates',
@@ -1511,7 +1548,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'Turkey',
         'Other Country',
       ],
-      accountUrlLabel: 'Main Social Account URL (Instagram / TikTok / YouTube / Snapchat) *',
+      accountUrlLabel: 'Main Account URL (Instagram / TikTok / YouTube) *',
       nicheLabel: 'Content Niche *',
       niches: [
         'Lifestyle & Daily Vlogs',
@@ -1524,13 +1561,13 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       ],
       followersLabel: 'Approximate Followers *',
       followerTiers: ['Under 10K', '10K - 50K', '50K - 150K', '150K+'],
-      meetSectionTitle: 'Preferred Google Meet Schedule',
+      meetSectionTitle: 'Preferred Meeting Time',
       meetDayLabel: 'Preferred Day',
       meetDays: ['Tomorrow', 'In 2 Days', 'This Week', 'Flexible'],
-      meetTimeLabel: 'Preferred Time Slot',
+      meetTimeLabel: 'Preferred Meeting Time',
       meetTimes: ['Morning (10AM - 1PM)', 'Afternoon (2PM - 6PM)', 'Evening (7PM - 10PM)'],
-      submitBtn: 'Confirm Google Meet Booking via WhatsApp',
-      submitEmailBtn: 'Send Google Meet Request Directly by Email',
+      submitBtn: 'Submit Request Now',
+      submitEmailBtn: 'Submit Request Now',
       submittingEmailBtn: 'Sending your request directly...',
       emailSubjectBooking: 'Google Meet Briefing Request — DXN SMIP Influencer Program',
       submittedNotice:

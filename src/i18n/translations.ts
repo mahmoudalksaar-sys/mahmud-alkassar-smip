@@ -883,7 +883,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       submittingEmailBtn: 'جاري إرسال طلبك مباشرة...',
       emailSubjectBooking: 'طلب حجز لقاء تعريفي Google Meet — برنامج المؤثرين DXN (SMIP)',
       submittedNotice:
-        'تم تجهيز رسالتك وفتح واتساب بنجاح! في حال لم تفتح النافذة تلقائياً، يمكنك استخدام زر «واتساب / هاتف».',
+        'تم تجهيز رسالة حجز لقاء Google Meet وفتح واتساب بنجاح! سيتواصل معك الأستاذ محمود الكسار لتأكيد الموعد وإرسال الرابط.',
       submittedEmailNotice:
         'تم استلام طلبك وإرساله بنجاح مباشرة إلى بريد الأستاذ محمود الكسار (mk@mkdxn1.com)! سيتم الرد على بريدك الإلكتروني لتأكيد موعد Google Meet.',
       emailErrorNotice:
@@ -1515,7 +1515,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       submittingEmailBtn: 'Sending your request directly...',
       emailSubjectBooking: 'Google Meet Briefing Request — DXN SMIP Influencer Program',
       submittedNotice:
-        'Your message is ready and WhatsApp has opened! If the window did not open automatically, click "WhatsApp / Phone".',
+        'Your Google Meet booking message is ready and WhatsApp has opened! Mahmud Alkassar will confirm your slot and send the link shortly.',
       submittedEmailNotice:
         'Your request has been sent directly to Mahmud Alkassar (mk@mkdxn1.com)! We will reply to your email with your Google Meet link.',
       emailErrorNotice:

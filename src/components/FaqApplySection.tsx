@@ -5,7 +5,6 @@ import {
   Send,
   MessageCircle,
   Mail,
-  Phone,
   CheckCircle2,
   AlertCircle,
   Loader2,
@@ -17,7 +16,7 @@ import {
   BadgeCheck,
   CalendarClock,
 } from 'lucide-react';
-import { BRAND_CONFIG, buildWhatsAppUrl, buildMailtoUrl } from '../config';
+import { BRAND_CONFIG, buildWhatsAppUrl } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
 import { DxnOfficialLogo } from './DxnOfficialLogo';
 import { MagneticButton } from './MagneticButton';
@@ -335,37 +334,15 @@ export function FaqApplySection() {
                     {f.ownerBio}
                   </p>
 
-                  {/* Dual Direct Contact Options: WhatsApp/Phone + Email + Share */}
-                  <div className="mt-6 grid grid-cols-2 gap-2.5">
-                    <a
-                      href={buildWhatsAppUrl(f.directMessageText)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#1BC48E]/40 bg-[#0E7C5B]/25 px-3.5 py-2.5 font-ui text-xs font-bold text-[#F6F2E9] transition-colors hover:bg-[#0E7C5B]/45"
-                    >
-                      <Phone className="h-4 w-4 text-[#28D49E]" />
-                      <span>{f.directMessageBtn}</span>
-                    </a>
-
-                    <a
-                      href={buildMailtoUrl(f.directEmailSubject, f.directMessageText)}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFB963]/38 bg-[#DFB963]/14 px-3.5 py-2.5 font-ui text-xs font-bold text-[#F4DC96] transition-colors hover:bg-[#DFB963]/25"
-                    >
-                      <Mail className="h-4 w-4 text-[#DFB963]" />
-                      <span>{f.directEmailBtn}</span>
-                    </a>
-                  </div>
-
-                  {/* Direct Contact Info Bar + Share */}
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DFB963]/16 bg-[#03130E]/65 px-3.5 py-2.5 text-[11px] font-ui text-[#C8DBD2]">
-                    <a
-                      href={`mailto:${BRAND_CONFIG.email}`}
+                  {/* Clean Email Display & Share Bar (No Direct Bypass Buttons — Exclusive Google Meet Flow) */}
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[#DFB963]/18 bg-[#03130E]/65 px-4 py-3 text-xs font-ui text-[#C8DBD2]">
+                    <span
                       dir="ltr"
-                      className="inline-flex items-center gap-1.5 text-[#F4DC96] transition-colors hover:text-[#F6F2E9]"
+                      className="inline-flex items-center gap-2 font-medium text-[#F4DC96] select-all"
                     >
                       <Mail className="h-3.5 w-3.5 text-[#DFB963]" />
                       <span>{BRAND_CONFIG.email}</span>
-                    </a>
+                    </span>
 
                     <button
                       type="button"

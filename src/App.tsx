@@ -42,12 +42,6 @@ export default function App() {
     <ThemeProvider>
       <LanguageProvider>
         <div className="site-root relative min-h-screen bg-[#03130E] text-[#F6F2E9]">
-        {/* Quiet Luxury #1: Ultra-subtle tactile Velvet Film Grain Overlay */}
-        <div
-          aria-hidden="true"
-          className="velvet-film-grain pointer-events-none fixed inset-0 z-[70] opacity-[0.028] mix-blend-overlay"
-        />
-
         {!introDone && <IntroCurtain onComplete={() => setIntroDone(true)} />}
 
         <BrandCursor />
@@ -59,7 +53,7 @@ export default function App() {
               and peels smoothly back DOWN when scrolling up so the video emerges cleanly in reverse! */}
           <div
             id="main-content-sheet"
-            className="relative z-30 -mt-[100dvh] overflow-hidden rounded-t-[28px] border-t border-[#DFB963]/32 bg-[#03130E] shadow-[0_-32px_96px_rgba(2,12,9,0.96)] sm:rounded-t-[40px]"
+            className="relative z-30 -mt-[100dvh] overflow-x-clip rounded-t-[28px] border-t border-[#DFB963]/32 bg-[#03130E] shadow-[0_-32px_96px_rgba(2,12,9,0.96)] sm:rounded-t-[40px]"
           >
             <LuxuryMarquee />
             <CreatorFitSection />

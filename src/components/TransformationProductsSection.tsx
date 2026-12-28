@@ -56,7 +56,7 @@ export function TransformationProductsSection() {
   return (
     <section
       id="transformation"
-      className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#03130E] py-14 sm:py-20"
+      className="relative overflow-x-clip border-t border-[#DFB963]/14 bg-[#03130E] py-14 sm:py-20"
     >
       <div
         aria-hidden="true"
@@ -194,11 +194,11 @@ export function TransformationProductsSection() {
           </div>
         </div>
 
-        {/* Featured Spotlight: Red Reishi (Ganoderma Lucidum) with Breathing Ambient Aura */}
+        {/* Featured Spotlight: Red Reishi (Ganoderma Lucidum) with Soft Ambient Aura */}
         <Reveal delay={0.08} className="relative mb-11">
           <div
             aria-hidden="true"
-            className="animate-luxury-breathe pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_center,rgba(223,185,99,0.16),rgba(27,196,142,0.1)_46%,transparent_76%)] blur-2xl"
+            className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_center,rgba(223,185,99,0.14),rgba(27,196,142,0.08)_46%,transparent_74%)]"
           />
           <div className="luxury-border-glow">
             <div className="luxury-border-inner overflow-hidden bg-gradient-to-bl from-[#082B20] via-[#051F17] to-[#03130E]">
@@ -212,7 +212,7 @@ export function TransformationProductsSection() {
                     loading="lazy"
                   />
                   <div
-                    className={`absolute top-3 inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/40 bg-[#03130E]/82 px-3 py-1 backdrop-blur-md ${
+                    className={`absolute top-3 inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/40 bg-[#03130E]/88 px-3 py-1 ${
                       isRtl ? 'right-3' : 'left-3'
                     }`}
                   >
@@ -284,18 +284,18 @@ export function TransformationProductsSection() {
                     triggerHaptic(10);
                     setSelectedProductId(product.id);
                   }}
-                  className="glass-emerald group h-full cursor-pointer rounded-2xl transition-colors hover:border-[#DFB963]/45"
+                  className="glass-emerald group h-full cursor-pointer rounded-2xl"
                 >
                 <div className="flex h-full flex-col p-3.5">
                   <div className="relative mb-4 aspect-square overflow-hidden rounded-xl bg-[#03130E]">
                     <img
                       src={product.image}
                       alt={product.name}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       loading="lazy"
                     />
                     <span
-                      className={`absolute top-2.5 rounded-full bg-[#03130E]/82 px-2.5 py-1 font-ui text-[10px] font-semibold text-[#F4DC96] backdrop-blur-sm ${
+                      className={`absolute top-2.5 rounded-full border border-[#DFB963]/28 bg-[#03130E]/88 px-2.5 py-1 font-ui text-[10px] font-semibold text-[#F4DC96] ${
                         isRtl ? 'right-2.5' : 'left-2.5'
                       }`}
                     >

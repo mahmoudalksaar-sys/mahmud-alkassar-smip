@@ -18,7 +18,7 @@ export function CreatorFitSection() {
   return (
     <section
       id="creator-fit"
-      className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#041711] py-12 sm:py-16"
+      className="relative overflow-x-clip border-t border-[#DFB963]/14 bg-[#041711] py-12 sm:py-16"
     >
       <div
         aria-hidden="true"

@@ -31,7 +31,7 @@ export function EarningsSimulatorSection() {
   return (
     <section
       id="earnings"
-      className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#051C14] py-14 sm:py-20"
+      className="relative overflow-x-clip border-t border-[#DFB963]/14 bg-[#051C14] py-14 sm:py-20"
     >
       <div
         aria-hidden="true"
@@ -99,11 +99,11 @@ export function EarningsSimulatorSection() {
           })}
         </div>
 
-        {/* Interactive USD ($) Income Simulator with Breathing Ambient Aura */}
+        {/* Interactive USD ($) Income Simulator with Soft Ambient Aura */}
         <Reveal delay={0.1} className="relative">
           <div
             aria-hidden="true"
-            className="animate-luxury-breathe pointer-events-none absolute -inset-5 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_center,rgba(27,196,142,0.14),rgba(223,185,99,0.12)_50%,transparent_78%)] blur-2xl"
+            className="pointer-events-none absolute -inset-5 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_center,rgba(27,196,142,0.13),rgba(223,185,99,0.1)_50%,transparent_74%)]"
           />
           <div className="glass-emerald-strong rounded-3xl p-6 sm:p-8 md:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-12">

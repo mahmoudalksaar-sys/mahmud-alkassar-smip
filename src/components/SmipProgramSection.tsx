@@ -22,7 +22,7 @@ export function SmipProgramSection() {
   return (
     <section
       id="smip-program"
-      className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#051C14] py-14 sm:py-20"
+      className="relative overflow-x-clip border-t border-[#DFB963]/14 bg-[#051C14] py-14 sm:py-20"
     >
       <div
         aria-hidden="true"
@@ -57,18 +57,17 @@ export function SmipProgramSection() {
                 const Icon = BENEFIT_ICONS[idx % BENEFIT_ICONS.length];
                 const isWide = idx === s.whatYouGet.length - 1;
                 return (
-                  <TiltCard
-                    key={item.title}
-                    className={`glass-emerald rounded-2xl p-5 ${isWide ? 'sm:col-span-2' : ''}`}
-                  >
-                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-[#DFB963]/25 bg-[#03130E]/80 text-[#F4DC96]">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="font-ui text-base font-bold text-[#F6F2E9]">{item.title}</h3>
-                    <p className="mt-2 font-body text-[14.5px] leading-[1.8] text-[#D7E5DE] sm:text-[15.5px]">
-                      {item.desc}
-                    </p>
-                  </TiltCard>
+                  <div key={item.title} className={isWide ? 'sm:col-span-2' : ''}>
+                    <TiltCard className="glass-emerald rounded-2xl p-5">
+                      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-[#DFB963]/25 bg-[#03130E]/80 text-[#F4DC96]">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <h3 className="font-ui text-base font-bold text-[#F6F2E9]">{item.title}</h3>
+                      <p className="mt-2 font-body text-[14.5px] leading-[1.8] text-[#D7E5DE] sm:text-[15.5px]">
+                        {item.desc}
+                      </p>
+                    </TiltCard>
+                  </div>
                 );
               })}
             </div>

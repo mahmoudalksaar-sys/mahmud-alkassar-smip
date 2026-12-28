@@ -8,7 +8,7 @@ export function LuxuryMarquee() {
     <div
       dir="ltr"
       aria-label={t.marquee.ariaLabel}
-      className="marquee-wrapper relative overflow-hidden border-y border-[#DFB963]/20 bg-gradient-to-r from-[#03130E] via-[#07261C] to-[#03130E] py-3.5"
+      className="marquee-wrapper relative overflow-hidden rounded-t-[28px] border-y border-[#DFB963]/20 bg-gradient-to-r from-[#03130E] via-[#07261C] to-[#03130E] py-3.5 sm:rounded-t-[40px]"
     >
       <div
         aria-hidden="true"

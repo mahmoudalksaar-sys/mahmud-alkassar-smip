@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 type CursorMode = 'default' | 'interactive' | 'text' | 'labeled';
@@ -10,12 +10,18 @@ export function BrandCursor() {
   const [mode, setMode] = useState<CursorMode>('default');
   const [label, setLabel] = useState('');
 
+  // Track previous state in refs so mousemove triggers ZERO redundant React re-renders
+  const visibleRef = useRef(false);
+  const modeRef = useRef<CursorMode>('default');
+  const labelRef = useRef('');
+  const lastTargetRef = useRef<EventTarget | null>(null);
+
   const mouseX = useMotionValue(-120);
   const mouseY = useMotionValue(-120);
 
-  // Silky luxury inertia for the trailing emerald-gold ring
-  const ringX = useSpring(mouseX, { stiffness: 250, damping: 26, mass: 0.45 });
-  const ringY = useSpring(mouseY, { stiffness: 250, damping: 26, mass: 0.45 });
+  // Silky luxury inertia for the trailing emerald-gold ring (pure GPU transform)
+  const ringX = useSpring(mouseX, { stiffness: 260, damping: 28, mass: 0.45 });
+  const ringY = useSpring(mouseY, { stiffness: 260, damping: 28, mass: 0.45 });
 
   // Soft slower ambient glow aura trailing behind the ring
   const auraX = useSpring(mouseX, { stiffness: 120, damping: 28, mass: 0.7 });
@@ -28,38 +34,62 @@ export function BrandCursor() {
     setEnabled(true);
     document.documentElement.classList.add('has-luxury-cursor');
 
+    const updateMode = (nextMode: CursorMode, nextLabel: string) => {
+      if (modeRef.current !== nextMode) {
+        modeRef.current = nextMode;
+        setMode(nextMode);
+      }
+      if (labelRef.current !== nextLabel) {
+        labelRef.current = nextLabel;
+        setLabel(nextLabel);
+      }
+    };
+
     const onMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
-      setVisible(true);
+
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
+      }
+
+      if (e.target === lastTargetRef.current) return;
+      lastTargetRef.current = e.target;
 
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
       const labeledEl = target.closest<HTMLElement>('[data-cursor-label]');
       if (labeledEl?.dataset.cursorLabel) {
-        setMode('labeled');
-        setLabel(labeledEl.dataset.cursorLabel);
+        updateMode('labeled', labeledEl.dataset.cursorLabel);
         return;
       }
 
       if (target.closest('input[type="text"], input[type="email"], textarea, select')) {
-        setMode('text');
-        setLabel('');
+        updateMode('text', '');
         return;
       }
 
       const isHit = Boolean(
         target.closest('a, button, input[type="range"], [role="button"], .cursor-pointer'),
       );
-      setMode(isHit ? 'interactive' : 'default');
-      setLabel('');
+      updateMode(isHit ? 'interactive' : 'default', '');
     };
 
     const onDown = () => setPressed(true);
     const onUp = () => setPressed(false);
-    const onLeave = () => setVisible(false);
-    const onEnter = () => setVisible(true);
+    const onLeave = () => {
+      visibleRef.current = false;
+      lastTargetRef.current = null;
+      setVisible(false);
+    };
+    const onEnter = () => {
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
+      }
+    };
 
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('mousedown', onDown);
@@ -83,14 +113,16 @@ export function BrandCursor() {
   const isInteractive = mode === 'interactive';
   const isText = mode === 'text';
 
-  const ringSize = isLabeled ? 66 : isInteractive ? 46 : isText ? 22 : 30;
+  // Pure GPU scale animation on a fixed 64px circle (zero layout width/height thrashing, zero backdrop-blur readback)
+  const baseRingScale = isLabeled ? 1 : isInteractive ? 0.72 : isText ? 0.36 : 0.48;
+  const ringScale = pressed ? baseRingScale * 0.86 : baseRingScale;
 
   return (
     <>
       {/* Soft Ambient Emerald-Gold Spotlight Trailing Cursor */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[88] hidden h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(223,185,99,0.11)_0%,rgba(27,196,142,0.05)_42%,transparent_72%)] md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[88] hidden h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(223,185,99,0.1)_0%,rgba(27,196,142,0.04)_44%,transparent_72%)] will-change-transform md:block"
         style={{
           x: auraX,
           y: auraY,
@@ -99,10 +131,10 @@ export function BrandCursor() {
         }}
       />
 
-      {/* Precision Trailing Frosted Gold-Emerald Ring */}
+      {/* Precision Trailing Gold-Emerald Ring (GPU transform only, no backdrop-filter readback) */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[90] hidden items-center justify-center rounded-full border backdrop-blur-[2px] md:flex"
+        className="pointer-events-none fixed left-0 top-0 z-[90] hidden h-16 w-16 rounded-full border-[1.5px] will-change-transform md:block"
         style={{
           x: ringX,
           y: ringY,
@@ -110,40 +142,44 @@ export function BrandCursor() {
           translateY: '-50%',
         }}
         animate={{
-          width: ringSize,
-          height: ringSize,
-          scale: pressed ? 0.84 : 1,
+          scale: ringScale,
           borderColor: isLabeled
             ? 'rgba(244, 220, 150, 0.92)'
             : isInteractive
               ? 'rgba(40, 212, 158, 0.9)'
-              : 'rgba(223, 185, 99, 0.62)',
+              : 'rgba(223, 185, 99, 0.65)',
           backgroundColor: isLabeled
-            ? 'rgba(5, 29, 21, 0.82)'
+            ? 'rgba(5, 29, 21, 0.92)'
             : isInteractive
               ? 'rgba(27, 196, 142, 0.14)'
               : 'rgba(223, 185, 99, 0.04)',
-          boxShadow: isInteractive || isLabeled
-            ? '0 0 24px rgba(223, 185, 99, 0.28), inset 0 0 12px rgba(27, 196, 142, 0.18)'
-            : '0 0 10px rgba(223, 185, 99, 0.12)',
         }}
-        transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {isLabeled && (
-          <motion.span
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="font-ui text-[10px] font-bold text-[#F4DC96]"
-          >
-            {label}
-          </motion.span>
-        )}
-      </motion.div>
+        transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+      />
 
-      {/* Center Brushed-Gold Diamond Core (Zero-Latency Precision Pointer) */}
+      {/* Crisp Unscaled Label Centered Inside Ring When Hovering Products/Slider */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[91] hidden md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[91] hidden h-16 w-16 items-center justify-center will-change-transform md:flex"
+        style={{
+          x: ringX,
+          y: ringY,
+          translateX: '-50%',
+          translateY: '-50%',
+        }}
+        animate={{
+          opacity: isLabeled ? 1 : 0,
+          scale: isLabeled ? (pressed ? 0.9 : 1) : 0.78,
+        }}
+        transition={{ duration: 0.14 }}
+      >
+        <span className="font-ui text-[10px] font-bold text-[#F4DC96]">{label}</span>
+      </motion.div>
+
+      {/* Center Brushed-Gold Diamond Core (Zero-Latency Precision Pointer, GPU Transform Only) */}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 top-0 z-[92] hidden h-[7px] w-[7px] rounded-[1.5px] will-change-transform md:block"
         style={{
           x: mouseX,
           y: mouseY,
@@ -152,15 +188,10 @@ export function BrandCursor() {
         }}
         animate={{
           opacity: isLabeled ? 0 : 1,
-          scale: pressed ? 0.7 : isInteractive ? 1.25 : 1,
+          scaleX: isText ? 0.3 : pressed ? 0.72 : isInteractive ? 1.25 : 1,
+          scaleY: isText ? 2.6 : pressed ? 0.72 : isInteractive ? 1.25 : 1,
           rotate: isText ? 0 : 45,
-          width: isText ? 2 : 7,
-          height: isText ? 20 : 7,
-          borderRadius: isText ? 2 : 1.5,
           backgroundColor: isInteractive ? '#28D49E' : '#F4DC96',
-          boxShadow: isInteractive
-            ? '0 0 12px rgba(40, 212, 158, 0.95)'
-            : '0 0 10px rgba(244, 220, 150, 0.85)',
         }}
         transition={{ duration: 0.12 }}
       />

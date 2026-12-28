@@ -23,7 +23,7 @@ export function StoreShowcaseSection() {
   return (
     <section
       id="store-showcase"
-      className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#03130E] py-14 sm:py-20"
+      className="relative overflow-x-clip border-t border-[#DFB963]/14 bg-[#03130E] py-14 sm:py-20"
     >
       <div
         aria-hidden="true"

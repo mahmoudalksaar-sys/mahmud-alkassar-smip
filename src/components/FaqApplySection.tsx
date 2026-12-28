@@ -147,7 +147,7 @@ export function FaqApplySection() {
       {/* SECTION 06: FAQ */}
       <section
         id="faq"
-        className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#051C14] py-14 sm:py-20"
+        className="relative overflow-x-clip border-t border-[#DFB963]/14 bg-[#051C14] py-14 sm:py-20"
       >
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <Reveal className="mb-8 text-center">
@@ -231,7 +231,7 @@ export function FaqApplySection() {
       {/* SECTION 07: GOOGLE MEET + SMART WHATSAPP GATEWAY */}
       <section
         id="apply-gateway"
-        className="relative overflow-hidden border-t border-[#DFB963]/16 bg-[#03130E] py-14 sm:py-20"
+        className="relative overflow-x-clip border-t border-[#DFB963]/16 bg-[#03130E] py-14 sm:py-20"
       >
         <div
           aria-hidden="true"

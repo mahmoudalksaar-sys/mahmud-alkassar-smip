@@ -44,7 +44,7 @@ export function RoadmapAboutSection() {
   return (
     <section
       id="roadmap"
-      className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#03130E] py-14 sm:py-20"
+      className="relative overflow-x-clip border-t border-[#DFB963]/14 bg-[#03130E] py-14 sm:py-20"
     >
       <div
         aria-hidden="true"
@@ -75,36 +75,38 @@ export function RoadmapAboutSection() {
             {rm.phases.map((phase, idx) => {
               const Icon = PHASE_ICONS[idx % PHASE_ICONS.length];
               return (
-                <TiltCard
+                <div
                   key={phase.days}
-                  className="glass-emerald w-[85vw] max-w-[340px] shrink-0 snap-center rounded-3xl p-6 md:w-auto md:max-w-none md:shrink"
+                  className="w-[85vw] max-w-[340px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink"
                 >
-                  <div className="mb-5 flex items-center justify-between gap-2">
-                    <span className="rounded-full border border-[#DFB963]/35 bg-[#DFB963]/14 px-3.5 py-1 font-ui text-xs font-bold text-[#F4DC96]">
-                      {phase.days}
-                    </span>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E7C5B]/25 text-[#28D49E]">
-                      <Icon className="h-5 w-5" />
+                  <TiltCard className="glass-emerald rounded-3xl p-6">
+                    <div className="mb-5 flex items-center justify-between gap-2">
+                      <span className="rounded-full border border-[#DFB963]/35 bg-[#DFB963]/14 px-3.5 py-1 font-ui text-xs font-bold text-[#F4DC96]">
+                        {phase.days}
+                      </span>
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E7C5B]/25 text-[#28D49E]">
+                        <Icon className="h-5 w-5" />
+                      </div>
                     </div>
-                  </div>
 
-                  <p className="font-ui text-xs font-semibold text-[#28D49E]">{phase.tag}</p>
-                  <h3 className="mt-1 font-display text-2xl font-bold text-[#F6F2E9]">
-                    {phase.title}
-                  </h3>
+                    <p className="font-ui text-xs font-semibold text-[#28D49E]">{phase.tag}</p>
+                    <h3 className="mt-1 font-display text-2xl font-bold text-[#F6F2E9]">
+                      {phase.title}
+                    </h3>
 
-                  <ul className="mt-4 space-y-2.5 border-t border-[#DFB963]/14 pt-4">
-                    {phase.points.map((pt) => (
-                      <li
-                        key={pt}
-                        className="flex items-start gap-2.5 font-body text-[14.5px] leading-[1.8] text-[#DCE7E1] sm:text-[15.5px]"
-                      >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#DFB963]" />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </TiltCard>
+                    <ul className="mt-4 space-y-2.5 border-t border-[#DFB963]/14 pt-4">
+                      {phase.points.map((pt) => (
+                        <li
+                          key={pt}
+                          className="flex items-start gap-2.5 font-body text-[14.5px] leading-[1.8] text-[#DCE7E1] sm:text-[15.5px]"
+                        >
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#DFB963]" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </TiltCard>
+                </div>
               );
             })}
           </div>

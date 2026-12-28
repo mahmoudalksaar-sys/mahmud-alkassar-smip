@@ -50,7 +50,7 @@ export function Navbar() {
           useLightNavbar
             ? 'border border-[#9A7222]/25 bg-[#FAF6EE]/92 shadow-[0_14px_38px_rgba(8,36,27,0.12)] backdrop-blur-xl'
             : scrolled
-              ? 'glass-emerald-strong shadow-[0_14px_40px_rgba(0,0,0,0.45)]'
+              ? 'glass-emerald-strong backdrop-blur-xl shadow-[0_14px_40px_rgba(0,0,0,0.45)]'
               : 'border border-[#DFB963]/14 bg-[#03130E]/55 backdrop-blur-md'
         }`}
       >

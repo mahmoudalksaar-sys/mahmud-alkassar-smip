@@ -1,77 +1,89 @@
-import { useRef, useState, type ReactNode, type MouseEvent } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { useRef, useState, useCallback, type ReactNode, type MouseEvent } from 'react';
 
 interface TiltCardProps {
   children: ReactNode;
   className?: string;
+  /** Kept for backwards compatibility; 3D perspective tilt is intentionally replaced by zero-flicker 2D GPU elevation */
   maxTilt?: number;
   onClick?: () => void;
 }
 
+/**
+ * Zero-flicker luxury interactive card:
+ * - Static outer hit-target wrapper NEVER moves or rotates, eliminating border mouseenter/mouseleave oscillation.
+ * - Inner visual card performs pure 2D GPU elevation + cursor-tracking specular sheen via CSS variables
+ *   (zero preserve-3d, zero negative-Z clipping, zero backdrop-filter conflict, zero React re-renders on mousemove).
+ */
 export function TiltCard({
   children,
   className = '',
-  maxTilt = 6,
   onClick,
 }: TiltCardProps) {
-  const ref = useRef<HTMLDivElement>(null);
+  const hitRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number | null>(null);
+  const isTouchRef = useRef<boolean | null>(null);
   const [hovered, setHovered] = useState(false);
 
-  const normX = useMotionValue(0.5);
-  const normY = useMotionValue(0.5);
+  const handleMouseEnter = useCallback(() => {
+    if (isTouchRef.current === null) {
+      isTouchRef.current = window.matchMedia('(pointer: coarse)').matches;
+    }
+    if (isTouchRef.current) return;
+    setHovered(true);
+  }, []);
 
-  const rotateX = useSpring(useTransform(normY, [0, 1], [maxTilt, -maxTilt]), {
-    stiffness: 220,
-    damping: 22,
-  });
-  const rotateY = useSpring(useTransform(normX, [0, 1], [-maxTilt, maxTilt]), {
-    stiffness: 220,
-    damping: 22,
-  });
+  const handleMouseMove = useCallback((e: MouseEvent<HTMLDivElement>) => {
+    if (isTouchRef.current || !hitRef.current || !innerRef.current) return;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
 
-  const sheenBg = useTransform([normX, normY], ([x, y]) => {
-    const px = Math.round((x as number) * 100);
-    const py = Math.round((y as number) * 100);
-    return `radial-gradient(420px circle at ${px}% ${py}%, rgba(223, 185, 99, 0.14), rgba(27, 196, 142, 0.06) 42%, transparent 72%)`;
-  });
+    if (rafRef.current !== null) return;
+    rafRef.current = window.requestAnimationFrame(() => {
+      rafRef.current = null;
+      const hitEl = hitRef.current;
+      const innerEl = innerRef.current;
+      if (!hitEl || !innerEl) return;
 
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!ref.current || window.matchMedia('(pointer: coarse)').matches) return;
-    const rect = ref.current.getBoundingClientRect();
-    normX.set((e.clientX - rect.left) / rect.width);
-    normY.set((e.clientY - rect.top) / rect.height);
-  };
+      const rect = hitEl.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
 
-  const handleMouseLeave = () => {
+      const px = Math.max(0, Math.min(100, Math.round(((clientX - rect.left) / rect.width) * 100)));
+      const py = Math.max(0, Math.min(100, Math.round(((clientY - rect.top) / rect.height) * 100)));
+      innerEl.style.setProperty('--sheen-x', `${px}%`);
+      innerEl.style.setProperty('--sheen-y', `${py}%`);
+    });
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    if (rafRef.current !== null) {
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
     setHovered(false);
-    normX.set(0.5);
-    normY.set(0.5);
-  };
+  }, []);
 
   return (
-    <motion.div
-      ref={ref}
+    <div
+      ref={hitRef}
       onClick={onClick}
-      onMouseEnter={() => setHovered(true)}
+      onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{
-        rotateX,
-        rotateY,
-        transformPerspective: 1000,
-        transformStyle: 'preserve-3d',
-      }}
-      className={`relative overflow-hidden ${className}`}
+      className="relative h-full"
     >
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
-        style={{
-          background: sheenBg,
-          opacity: hovered ? 1 : 0,
-        }}
-      />
-      <div className="relative z-20 h-full">{children}</div>
-    </motion.div>
+      <div
+        ref={innerRef}
+        data-hovered={hovered ? 'true' : 'false'}
+        className={`luxury-card-surface relative h-full overflow-hidden ${className}`}
+      >
+        <div
+          aria-hidden="true"
+          className="luxury-card-sheen pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
+          style={{ opacity: hovered ? 1 : 0 }}
+        />
+        <div className="relative z-20 h-full">{children}</div>
+      </div>
+    </div>
   );
 }

@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Type, Globe } from 'lucide-react';
+import { Type, Globe, Sun, Moon } from 'lucide-react';
 import { BRAND_CONFIG } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useTheme } from '../theme/ThemeContext';
 import { triggerHaptic } from '../utils/haptics';
 
 type FontPresetId = 'tech' | 'editorial' | 'royal';
 
 export function Navbar() {
   const { t, isRtl, toggleLang } = useLanguage();
+  const { isLight, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
+  const [overContentSheet, setOverContentSheet] = useState(false);
   const [fontIdx, setFontIdx] = useState(0);
 
   const { scrollYProgress } = useScroll();
@@ -20,7 +23,13 @@ export function Navbar() {
   });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 36);
+      const sheet = document.getElementById('main-content-sheet');
+      if (sheet) {
+        setOverContentSheet(sheet.getBoundingClientRect().top <= 88);
+      }
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
@@ -59,7 +68,14 @@ export function Navbar() {
     toggleLang();
   };
 
+  const handleToggleTheme = () => {
+    triggerHaptic(10);
+    toggleTheme();
+  };
+
   const currentPreset = t.nav.fontPresets[fontIdx] || t.nav.fontPresets[0];
+  // Use warm light frosted bar when in Day Mode and scrolled onto the ivory content sheet
+  const useLightNavbar = isLight && overContentSheet;
 
   return (
     <motion.header
@@ -71,9 +87,11 @@ export function Navbar() {
       <nav
         aria-label={t.nav.ariaLabel}
         className={`luxury-navbar-bar relative mx-auto flex max-w-6xl 2xl:max-w-[1380px] items-center justify-between gap-2 overflow-hidden rounded-2xl px-3.5 py-2.5 transition-all duration-300 sm:px-5 ${
-          scrolled
-            ? 'glass-emerald-strong shadow-[0_14px_40px_rgba(0,0,0,0.45)]'
-            : 'border border-[#DFB963]/14 bg-[#03130E]/55 backdrop-blur-md'
+          useLightNavbar
+            ? 'border border-[#9A7222]/25 bg-[#FAF6EE]/92 shadow-[0_14px_38px_rgba(8,36,27,0.12)] backdrop-blur-xl'
+            : scrolled
+              ? 'glass-emerald-strong shadow-[0_14px_40px_rgba(0,0,0,0.45)]'
+              : 'border border-[#DFB963]/14 bg-[#03130E]/55 backdrop-blur-md'
         }`}
       >
         {/* Brand Identity — Completely Unobstructed (NO CTA button in navbar) */}
@@ -86,10 +104,18 @@ export function Navbar() {
             />
           </div>
           <div className={`min-w-0 ${isRtl ? 'text-right' : 'text-left'}`}>
-            <p className="truncate font-display text-sm font-bold leading-tight text-[#F6F2E9] sm:text-lg">
+            <p
+              className={`truncate font-display text-sm font-bold leading-tight sm:text-lg ${
+                useLightNavbar ? 'text-[#08241B]' : 'text-[#F6F2E9]'
+              }`}
+            >
               {t.meta.ownerName}
             </p>
-            <p className="truncate font-ui text-[10px] font-medium text-[#DFB963] sm:text-[11px]">
+            <p
+              className={`truncate font-ui text-[10px] font-medium sm:text-[11px] ${
+                useLightNavbar ? 'text-[#8E6312]' : 'text-[#DFB963]'
+              }`}
+            >
               {t.meta.ownerSubtitle}
             </p>
           </div>
@@ -101,7 +127,11 @@ export function Navbar() {
             <li key={item.href}>
               <a
                 href={item.href}
-                className="whitespace-nowrap rounded-xl px-2 py-1.5 font-ui text-xs font-medium text-[#A4BCB2] transition-colors hover:bg-[#1BC48E]/10 hover:text-[#F6F2E9] xl:px-2.5"
+                className={`whitespace-nowrap rounded-xl px-2 py-1.5 font-ui text-xs font-medium transition-colors xl:px-2.5 ${
+                  useLightNavbar
+                    ? 'text-[#2D4C40] hover:bg-[#0A6B4D]/10 hover:text-[#08241B]'
+                    : 'text-[#A4BCB2] hover:bg-[#1BC48E]/10 hover:text-[#F6F2E9]'
+                }`}
               >
                 {item.label}
               </a>
@@ -109,26 +139,49 @@ export function Navbar() {
           ))}
         </ul>
 
-        {/* Discreet Controls: Font Style Switcher (Desktop/Tablet) + AR/EN Language Toggle */}
+        {/* Discreet Controls: Font Style Switcher (Desktop/Tablet) + Day/Night Toggle + AR/EN Toggle */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={cycleFont}
             title={t.nav.fontButtonTitle}
             aria-label={`${t.nav.fontButtonTitle}: ${currentPreset.label}`}
-            className="hidden items-center gap-1.5 rounded-full border border-[#DFB963]/28 bg-[#062018]/80 px-2.5 py-1.5 font-ui text-[10px] font-semibold text-[#F4DC96] transition-colors hover:border-[#DFB963]/65 hover:bg-[#0A3024] cursor-pointer sm:inline-flex sm:px-3 sm:text-[11px]"
+            className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-ui text-[10px] font-semibold transition-colors cursor-pointer sm:inline-flex sm:px-3 sm:text-[11px] ${
+              useLightNavbar
+                ? 'border-[#9A7222]/30 bg-[#EFE9DC]/90 text-[#7A520B] hover:border-[#9A7222]/65'
+                : 'border-[#DFB963]/28 bg-[#062018]/80 text-[#F4DC96] hover:border-[#DFB963]/65 hover:bg-[#0A3024]'
+            }`}
           >
-            <Type className="h-3.5 w-3.5 text-[#28D49E]" />
+            <Type className={`h-3.5 w-3.5 ${useLightNavbar ? 'text-[#0A6B4D]' : 'text-[#28D49E]'}`} />
             <span>{currentPreset.label}</span>
+          </button>
+
+          {/* Day / Night Luxury Mode Switcher */}
+          <button
+            type="button"
+            onClick={handleToggleTheme}
+            title={isLight ? t.nav.switchToDarkAria : t.nav.switchToLightAria}
+            aria-label={isLight ? t.nav.switchToDarkAria : t.nav.switchToLightAria}
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors cursor-pointer sm:h-8 sm:w-8 ${
+              useLightNavbar
+                ? 'border-[#9A7222]/35 bg-[#EFE9DC] text-[#8E6312] hover:bg-[#E6DEC9]'
+                : 'border-[#DFB963]/32 bg-[#062018]/85 text-[#F4DC96] hover:border-[#DFB963]/70 hover:bg-[#0A3024]'
+            }`}
+          >
+            {isLight ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
           </button>
 
           <button
             type="button"
             onClick={handleToggleLang}
             aria-label={t.nav.langSwitchAria}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#1BC48E]/38 bg-[#0A3024]/85 px-3 py-1.5 font-ui text-[11px] font-bold text-[#F6F2E9] transition-colors hover:border-[#DFB963]/65 hover:bg-[#0E7C5B]/40 cursor-pointer"
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-ui text-[11px] font-bold transition-colors cursor-pointer sm:px-3 ${
+              useLightNavbar
+                ? 'border-[#0A6B4D]/35 bg-[#0A6B4D]/10 text-[#08241B] hover:bg-[#0A6B4D]/20'
+                : 'border-[#1BC48E]/38 bg-[#0A3024]/85 text-[#F6F2E9] hover:border-[#DFB963]/65 hover:bg-[#0E7C5B]/40'
+            }`}
           >
-            <Globe className="h-3.5 w-3.5 text-[#28D49E]" />
+            <Globe className={`h-3.5 w-3.5 ${useLightNavbar ? 'text-[#0A6B4D]' : 'text-[#28D49E]'}`} />
             <span>{t.nav.langSwitchLabel}</span>
           </button>
         </div>

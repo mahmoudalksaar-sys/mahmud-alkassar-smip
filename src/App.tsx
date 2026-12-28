@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { LanguageProvider } from './i18n/LanguageContext';
+import { ThemeProvider } from './theme/ThemeContext';
 import { IntroCurtain } from './components/IntroCurtain';
 import { BrandCursor } from './components/BrandCursor';
 import { Navbar } from './components/Navbar';
@@ -38,8 +39,9 @@ export default function App() {
   }
 
   return (
-    <LanguageProvider>
-      <div className="relative min-h-screen bg-[#03130E] text-[#F6F2E9]">
+    <ThemeProvider>
+      <LanguageProvider>
+        <div className="site-root relative min-h-screen bg-[#03130E] text-[#F6F2E9]">
         {/* Quiet Luxury #1: Ultra-subtle tactile Velvet Film Grain Overlay */}
         <div
           aria-hidden="true"
@@ -78,7 +80,8 @@ export default function App() {
 
         <FloatingWhatsApp />
         <ScrollToTopRing />
-      </div>
-    </LanguageProvider>
+        </div>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }

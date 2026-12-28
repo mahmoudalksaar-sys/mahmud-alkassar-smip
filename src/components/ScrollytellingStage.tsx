@@ -152,16 +152,18 @@ export function ScrollytellingStage() {
     return () => window.removeEventListener('resize', syncCanvasSize);
   }, []);
 
-  // Preload & pre-decode all 120 frames smoothly (desktop HD vs mobile 640px)
+  // Preload & pre-decode all 120 crisp WebP frames:
+  // Portrait phones load native 720x1080 vertical Full HD WebP (3x sharper, zero vertical upscale!)
+  // Landscape phones, tablets, laptops & 4K load crisp 1600x900 widescreen HD WebP.
   useEffect(() => {
-    const isMobile = window.innerWidth < 768;
-    const basePath = isMobile ? '/frames-mobile' : '/frames';
+    const isPortraitMobile = window.innerHeight > window.innerWidth && window.innerWidth < 900;
+    const basePath = isPortraitMobile ? '/frames-mobile' : '/frames';
     let cancelled = false;
 
     const loadSingle = (idx: number) => {
       const img = new Image();
       img.decoding = 'async';
-      img.src = `${basePath}/frame_${padFrame(idx + 1)}.jpg`;
+      img.src = `${basePath}/frame_${padFrame(idx + 1)}.webp`;
       img.onload = () => {
         if (cancelled) return;
         const commit = () => {
@@ -274,7 +276,7 @@ export function ScrollytellingStage() {
     <section
       id="hero-scrollytelling"
       ref={containerRef}
-      className="relative z-10 h-[620vh] w-full bg-[#03130E]"
+      className="cinema-dark-zone relative z-10 h-[620vh] w-full bg-[#03130E]"
     >
       {/* 100dvh Anti-Jitter Sticky Viewport */}
       <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#03130E]">

@@ -31,6 +31,8 @@ export interface SiteTranslations {
     fontButtonTitle: string;
     langSwitchLabel: string;
     langSwitchAria: string;
+    switchToLightAria: string;
+    switchToDarkAria: string;
   };
   hero: {
     canvasAria: string;
@@ -308,6 +310,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       fontButtonTitle: 'تبديل نمط الخط العربي الفاخر',
       langSwitchLabel: 'EN',
       langSwitchAria: 'Switch language to English',
+      switchToLightAria: 'التبديل إلى المود النهاري الفاخر',
+      switchToDarkAria: 'التبديل إلى المود الليلي الفاخر',
     },
     hero: {
       canvasAria: 'عرض سينمائي تفاعلي لمنتجات DXN',
@@ -936,6 +940,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       fontButtonTitle: 'Switch typography style',
       langSwitchLabel: 'عربي',
       langSwitchAria: 'التبديل إلى اللغة العربية',
+      switchToLightAria: 'Switch to Warm Ivory Day Mode',
+      switchToDarkAria: 'Switch to Royal Emerald Night Mode',
     },
     hero: {
       canvasAria: 'Interactive cinematic showcase of DXN products',

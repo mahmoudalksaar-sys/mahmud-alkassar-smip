@@ -163,7 +163,7 @@ export function ScrollytellingStage() {
     const loadSingle = (idx: number) => {
       const img = new Image();
       img.decoding = 'async';
-      img.src = `${basePath}/frame_${padFrame(idx + 1)}.webp`;
+      img.src = `${basePath}/frame_${padFrame(idx + 1)}.webp?v=2`;
       img.onload = () => {
         if (cancelled) return;
         const commit = () => {

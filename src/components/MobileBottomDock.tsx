@@ -73,14 +73,14 @@ export function MobileBottomDock() {
           className="no-print pointer-events-none fixed inset-x-3 bottom-3 z-50 flex justify-center md:hidden"
         >
           <div className="mobile-glass-dock pointer-events-auto flex w-full max-w-[390px] items-center gap-2 rounded-full p-1.5 shadow-[0_16px_42px_rgba(0,0,0,0.48)]">
-            {/* Primary Gold CTA: Jump to Google Meet Booking */}
+            {/* Primary Royal Gold CTA: Jump to Google Meet Booking */}
             <button
               type="button"
               onClick={handleBookClick}
-              className="gold-shimmer-sweep flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-4 py-2.5 font-ui text-xs font-extrabold text-[#03130E] shadow-[0_6px_18px_rgba(223,185,99,0.28)] cursor-pointer"
+              className="btn-royal-gold gold-shimmer-sweep flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 font-display text-[13.5px] font-bold cursor-pointer"
             >
-              <CalendarClock className="h-4 w-4 shrink-0" />
-              <span className="truncate">{t.floating.mobileBookBtn}</span>
+              <CalendarClock className="relative z-10 h-4 w-4 shrink-0" />
+              <span className="relative z-10 truncate">{t.floating.mobileBookBtn}</span>
             </button>
 
             {/* Direct WhatsApp Emerald Pill */}

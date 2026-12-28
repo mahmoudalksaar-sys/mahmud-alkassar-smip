@@ -421,66 +421,69 @@ export function FaqApplySection({ onOpenBrief }: FaqApplySectionProps) {
                   </ul>
                 </div>
 
-                {/* Stacked Bottom Action Suite: Email Pill + Direct DXN Registration CTA + WhatsApp + Share */}
-                <div className="mt-6 space-y-2.5">
+                {/* Stacked Bottom Royal Action Suite: Email Pill + Imperial DXN CTA + WhatsApp + Share */}
+                <div className="mt-6 space-y-3">
                   <a
                     href={buildMailtoUrl(f.directEmailSubject, f.directMessageText)}
-                    className="bento-sub-pill flex w-full items-center justify-between gap-2 rounded-xl px-4 py-3 font-ui text-[13.5px] font-semibold text-[#F6F2E9] transition-colors hover:border-[#DFB963]/55"
+                    className="bento-sub-pill group flex w-full items-center justify-between gap-2 rounded-2xl px-4 py-3 font-ui text-[13.5px] font-semibold text-[#F6F2E9] transition-all hover:-translate-y-[1px] hover:border-[#DFB963]/60"
                   >
                     <span className="inline-flex items-center gap-2.5" dir="ltr">
-                      <Mail className="h-4 w-4 shrink-0 text-[#DFB963]" />
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#DFB963]/35 bg-[#DFB963]/14 text-[#F4DC96]">
+                        <Mail className="h-3.5 w-3.5 shrink-0" />
+                      </span>
                       <span>{BRAND_CONFIG.email}</span>
                     </span>
-                    <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#A4BCB2]" />
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#A4BCB2] transition-transform group-hover:-translate-y-0.5" />
                   </a>
 
-                  {/* Official Direct DXN Registration CTA */}
+                  {/* Royal Imperial Emerald & Gold Direct DXN Registration CTA */}
                   <a
                     href={BRAND_CONFIG.dxnRegistrationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => triggerHaptic(12)}
-                    className="gateway-dxn-cta flex w-full flex-col items-center justify-center rounded-2xl px-4 py-3.5 text-center shadow-[0_12px_28px_rgba(14,124,91,0.34)] transition-all hover:brightness-110"
+                    className="btn-royal-emerald gold-shimmer-sweep flex w-full flex-col items-center justify-center rounded-2xl px-5 py-4 text-center"
                   >
-                    <span className="inline-flex items-center gap-2 font-ui text-sm font-extrabold">
-                      <UserPlus className="h-4 w-4 shrink-0" />
+                    <span className="relative z-10 inline-flex items-center gap-2.5 font-display text-[15.5px] font-bold sm:text-[17px]">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#F4DC96]/45 bg-[#F4DC96]/15">
+                        <UserPlus className="h-3.5 w-3.5 shrink-0 text-[#F4DC96]" />
+                      </span>
                       <span>{f.dxnRegisterTitle}</span>
                       <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-90" />
                     </span>
-                    <span className="gateway-dxn-cta-sub mt-0.5 font-body text-[11px] font-medium">
+                    <span className="gateway-dxn-cta-sub relative z-10 mt-1 font-ui text-[11.5px] font-medium">
                       {f.dxnRegisterSub}
                     </span>
                   </a>
 
-                  {/* Direct WhatsApp Button */}
+                  {/* Royal Glass Emerald Direct WhatsApp Button */}
                   <a
                     href={buildWhatsAppUrl(f.directMessageText)}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => triggerHaptic(10)}
-                    className="gateway-whatsapp-btn flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-ui text-xs font-bold transition-all hover:brightness-105"
+                    className="btn-royal-glass-emerald flex w-full items-center justify-center gap-2.5 rounded-2xl px-4 py-3 font-display text-[14.5px] font-bold"
                   >
-                    <MessageCircle className="h-4 w-4 shrink-0" />
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#28D49E]/40 bg-[#1BC48E]/16">
+                      <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+                    </span>
                     <span>{f.directWhatsappBtn}</span>
                   </a>
 
-                  {/* Share Opportunity Button */}
+                  {/* Royal Glass Gold Share Opportunity Button */}
                   <button
                     type="button"
                     onClick={handleShare}
-                    className="gateway-share-btn flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-ui text-xs font-bold transition-all hover:brightness-105 cursor-pointer"
+                    className="btn-royal-glass-gold flex w-full items-center justify-center gap-2.5 rounded-2xl px-4 py-3 font-display text-[14.5px] font-bold cursor-pointer"
                   >
-                    {copied ? (
-                      <>
-                        <Check className="h-4 w-4 shrink-0" />
-                        <span>{f.copiedBtn}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Share2 className="h-4 w-4 shrink-0" />
-                        <span>{f.shareBtn}</span>
-                      </>
-                    )}
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#DFB963]/42 bg-[#DFB963]/14">
+                      {copied ? (
+                        <Check className="h-3.5 w-3.5 shrink-0" />
+                      ) : (
+                        <Share2 className="h-3.5 w-3.5 shrink-0" />
+                      )}
+                    </span>
+                    <span>{copied ? f.copiedBtn : f.shareBtn}</span>
                   </button>
                 </div>
               </div>
@@ -829,21 +832,23 @@ export function FaqApplySection({ onOpenBrief }: FaqApplySectionProps) {
                       {f.formDisclaimer}
                     </p>
 
-                    {/* Primary Gold Submit CTA */}
-                    <div className="pt-0.5">
+                    {/* Primary Royal 24K Gold Submit CTA */}
+                    <div className="pt-1">
                       <MagneticButton
                         type="submit"
                         strength={0.06}
-                        className={`gold-shimmer-sweep flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-3.5 font-ui text-sm font-extrabold text-[#03130E] shadow-[0_14px_34px_rgba(223,185,99,0.28)] transition-all hover:brightness-105 cursor-pointer sm:text-base ${
+                        className={`btn-royal-gold gold-shimmer-sweep flex w-full items-center justify-center gap-3 rounded-2xl px-6 py-4 font-display text-base font-bold cursor-pointer sm:text-[17.5px] ${
                           isSendingEmail ? 'pointer-events-none opacity-80' : ''
                         }`}
                       >
-                        {isSendingEmail ? (
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                        ) : (
-                          <Send className="h-4 w-4" />
-                        )}
-                        <span>
+                        <span className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full bg-[#04150F]/14">
+                          {isSendingEmail ? (
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                          ) : (
+                            <Send className="h-3.5 w-3.5" />
+                          )}
+                        </span>
+                        <span className="relative z-10">
                           {isSendingEmail
                             ? f.submittingEmailBtn
                             : contactChannel === 'email'

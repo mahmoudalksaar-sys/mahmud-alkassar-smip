@@ -363,15 +363,15 @@ export function ScrollytellingStage() {
             <div className="hero-cta-row mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:gap-3">
               <MagneticButton
                 href="#apply-gateway"
-                className="hero-cta-btn gold-shimmer-sweep inline-flex min-w-[215px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-6 py-3 font-ui text-sm font-bold text-[#03130E] shadow-[0_12px_32px_rgba(223,185,99,0.35)] transition-transform hover:brightness-105 sm:min-w-0 sm:px-8 sm:py-3.5"
+                className="hero-cta-btn btn-royal-gold gold-shimmer-sweep inline-flex min-w-[215px] items-center justify-center gap-2.5 rounded-full px-6 py-3 font-display text-[15px] font-bold sm:min-w-0 sm:px-8 sm:py-3.5 sm:text-base"
               >
-                <span>{t.hero.ctaPrimary}</span>
-                <CtaArrow className="h-4 w-4" />
+                <span className="relative z-10">{t.hero.ctaPrimary}</span>
+                <CtaArrow className="relative z-10 h-4 w-4" />
               </MagneticButton>
 
               <MagneticButton
                 href="#earnings"
-                className="hero-cta-btn inline-flex min-w-[215px] items-center justify-center gap-2 rounded-full border border-[#F6F2E9]/28 bg-[#062018]/78 px-5 py-2.5 font-ui text-sm font-semibold text-[#F6F2E9] backdrop-blur-md transition-colors hover:border-[#1BC48E]/60 hover:bg-[#0A3024]/90 sm:min-w-0 sm:px-7 sm:py-3.5"
+                className="hero-cta-btn btn-royal-glass-emerald inline-flex min-w-[215px] items-center justify-center gap-2 rounded-full px-5 py-2.5 font-display text-[15px] font-bold backdrop-blur-md sm:min-w-0 sm:px-7 sm:py-3.5 sm:text-base"
               >
                 <span>{t.hero.ctaSecondary}</span>
               </MagneticButton>

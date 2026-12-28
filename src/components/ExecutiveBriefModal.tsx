@@ -271,21 +271,21 @@ export function ExecutiveBriefModal({ open, onClose }: ExecutiveBriefModalProps)
               {eb.disclaimer}
             </p>
 
-            {/* Interactive Action Bar (Hidden when Printing PDF) */}
+            {/* Interactive Royal Action Bar (Hidden when Printing PDF) */}
             <div className="no-print mt-5 flex flex-wrap items-center gap-2.5 border-t border-[#DFB963]/16 pt-4">
               <button
                 type="button"
                 onClick={handleJumpToBooking}
-                className="gold-shimmer-sweep inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#DFB963] via-[#F4DC96] to-[#C89B3C] px-4 py-3 font-ui text-xs font-extrabold text-[#03130E] shadow-[0_10px_24px_rgba(223,185,99,0.25)] transition-all hover:brightness-105 cursor-pointer sm:text-sm"
+                className="btn-royal-gold gold-shimmer-sweep inline-flex flex-1 items-center justify-center gap-2 rounded-2xl px-4 py-3 font-display text-sm font-bold cursor-pointer sm:text-[15px]"
               >
-                <CalendarClock className="h-4 w-4 shrink-0" />
-                <span>{eb.bookNowBtn}</span>
+                <CalendarClock className="relative z-10 h-4 w-4 shrink-0" />
+                <span className="relative z-10">{eb.bookNowBtn}</span>
               </button>
 
               <button
                 type="button"
                 onClick={handlePrintPdf}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFB963]/40 bg-[#DFB963]/14 px-4 py-3 font-ui text-xs font-bold text-[#F4DC96] transition-colors hover:bg-[#DFB963]/24 cursor-pointer"
+                className="btn-royal-glass-gold inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 font-display text-xs font-bold cursor-pointer sm:text-[13.5px]"
               >
                 <Printer className="h-4 w-4 shrink-0" />
                 <span>{eb.printPdfBtn}</span>
@@ -294,7 +294,7 @@ export function ExecutiveBriefModal({ open, onClose }: ExecutiveBriefModalProps)
               <button
                 type="button"
                 onClick={handleCopyBrief}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#1BC48E]/38 bg-[#0E7C5B]/20 px-4 py-3 font-ui text-xs font-bold text-[#28D49E] transition-colors hover:bg-[#0E7C5B]/32 cursor-pointer"
+                className="btn-royal-glass-emerald inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 font-display text-xs font-bold cursor-pointer sm:text-[13.5px]"
               >
                 {copied ? (
                   <>

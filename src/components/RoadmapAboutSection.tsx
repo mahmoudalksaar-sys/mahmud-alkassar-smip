@@ -176,7 +176,7 @@ export function RoadmapAboutSection() {
                     href={BRAND_CONFIG.certificatesUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#DFB963]/40 bg-[#DFB963]/14 px-4 py-2.5 font-ui text-xs font-bold text-[#F4DC96] transition-colors hover:bg-[#DFB963]/24"
+                    className="btn-royal-glass-gold inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-display text-[13.5px] font-bold"
                   >
                     <ShieldCheck className="h-4 w-4" />
                     <span>{rm.certificatesBtn}</span>
@@ -186,9 +186,9 @@ export function RoadmapAboutSection() {
                     href={BRAND_CONFIG.awardsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#1BC48E]/38 bg-[#0E7C5B]/20 px-4 py-2.5 font-ui text-xs font-bold text-[#F6F2E9] transition-colors hover:bg-[#0E7C5B]/35"
+                    className="btn-royal-glass-emerald inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-display text-[13.5px] font-bold"
                   >
-                    <Award className="h-4 w-4 text-[#28D49E]" />
+                    <Award className="h-4 w-4" />
                     <span>{rm.awardsBtn}</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>

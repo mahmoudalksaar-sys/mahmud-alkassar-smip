@@ -123,6 +123,8 @@ export interface SiteTranslations {
     marketsLabel: string;
     comingSoonBadge: string;
     markets: string[];
+    eligibilityTitle: string;
+    eligibilityDesc: string;
     activeAccountsTitle: string;
     activeAccountsDesc: string;
   };
@@ -395,7 +397,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       titlePrefix: 'هل حسابي يناسب',
       titleHighlight: 'برنامج المؤثرين SMIP',
       titleSuffix: '؟',
-      lead: 'لا يُشترط أن يكون لديك مئات الآلاف من المتابعين أو أن تظهر بوجهك — المهم هو المصداقية، جودة المحتوى، وتفاعل حقيقي مع جمهورك.',
+      lead: 'سواء تجاوزت حاجز 50,000 متابع على إحدى المنصات للتأهل لرابط ومتجر المؤثرين الرسمي (SMIP)، أو كنت صاحب حساب متفاعل صاعد تبحث عن مسارنا التدريبي الخاص — المهم هو المصداقية وجودة المحتوى.',
       profiles: [
         {
           title: 'لايف ستايل ويوميات',
@@ -601,9 +603,12 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       marketsLabel: 'الأسواق المتاحة حالياً',
       comingSoonBadge: '«باقي الدول قريباً»',
       markets: ['الإمارات', 'السعودية', 'الكويت', 'قطر', 'البحرين', 'عُمان', 'الأردن'],
-      activeAccountsTitle: 'مسار خاص لأصحاب الحسابات المتفاعلة',
+      eligibilityTitle: 'شرط الحصول على رابط ومتجر المؤثرين (SMIP): +50,000 متابع',
+      eligibilityDesc:
+        'يُشترط للانضمام الرسمي إلى برنامج المؤثرين والحصول على رابط ومتجر المؤثرين المخصّص امتلاك 50,000 متابع فأكثر على إحدى منصات التواصل الاجتماعي، وذلك بعد مراجعة وموافقة الإدارة العليا.',
+      activeAccountsTitle: 'المسار الثاني: تدريبات خاصة لأصحاب الحسابات المتفاعلة (أقل من 50,000 متابع)',
       activeAccountsDesc:
-        'حتى لو كان عدد متابعيك متوسطاً لكن تفاعلك حقيقي ومحتواك نوعي، يتم تقييم الحساب وفق جودة التفاعل والمصداقية.',
+        'حتى لو كان عدد متابعيك أقل من 50,000 متابع لكن محتواك نوعي وتفاعلك حقيقي، نوفر لك مساراً خاصاً يتضمن تدريبات وتأهيلاً عملياً بإشراف محمود الكسار لتأسيس مشروعك مع DXN بغض النظر عن رابط المؤثرين.',
     },
     store: {
       sectionLabel: 'متجرك الإلكتروني الجاهز',
@@ -1027,7 +1032,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       titlePrefix: 'Is My Account Right for',
       titleHighlight: 'DXN SMIP',
       titleSuffix: '?',
-      lead: 'You do not need hundreds of thousands of followers or to show your face on camera — what matters most is authenticity, content quality, and genuine engagement.',
+      lead: 'Whether you have 50,000+ followers on a platform to qualify for the official SMIP influencer storefront link, or you are a growing creator joining our specialized training track — authenticity and content quality come first.',
       profiles: [
         {
           title: 'Lifestyle & Daily Vlogs',
@@ -1233,9 +1238,12 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       marketsLabel: 'Currently Active Markets',
       comingSoonBadge: '«More Countries Soon»',
       markets: ['UAE', 'Saudi Arabia', 'Kuwait', 'Qatar', 'Bahrain', 'Oman', 'Jordan'],
-      activeAccountsTitle: 'Dedicated Track for High-Engagement Creators',
+      eligibilityTitle: 'Official SMIP Storefront Link Requirement: 50,000+ Followers',
+      eligibilityDesc:
+        'Qualifying for the official DXN Influencer Program (SMIP) and receiving the dedicated influencer storefront link requires at least 50,000 followers on any social media platform, subject to senior management review and approval.',
+      activeAccountsTitle: 'Second Track: Specialized Training for Growing Creators (Under 50K)',
       activeAccountsDesc:
-        'Even with a mid-sized following, strong authentic engagement and niche authority qualify your profile for specialized evaluation.',
+        'Even if your audience is under 50,000 followers, authentic high-engagement creators are welcome through a dedicated second track offering specialized mentorship and hands-on training with Mahmud Alkassar — independent of the official SMIP storefront link.',
     },
     store: {
       sectionLabel: 'Your Turnkey E-Store',

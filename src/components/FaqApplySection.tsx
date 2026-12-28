@@ -630,7 +630,7 @@ export function FaqApplySection() {
                             {f.channelEmailLabel}
                           </span>
                           <span
-                            className="block truncate font-ui text-[10px] text-[#F4DC96]/85"
+                            className="block truncate font-ui text-[11px] font-semibold text-[#DFB963]"
                             dir="ltr"
                           >
                             {f.channelEmailSub}

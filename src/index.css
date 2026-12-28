@@ -478,11 +478,14 @@ html[data-theme="light"] #main-content-sheet [class*="text-[#A4BCB2]"] {
 }
 
 html[data-theme="light"] #main-content-sheet .text-\[\#F4DC96\],
-html[data-theme="light"] #main-content-sheet .text-\[\#DFB963\] {
-  color: #8A5F10 !important;
+html[data-theme="light"] #main-content-sheet .text-\[\#DFB963\],
+html[data-theme="light"] #main-content-sheet [class*="text-[#F4DC96]"],
+html[data-theme="light"] #main-content-sheet [class*="text-[#DFB963]"] {
+  color: #7A520B !important;
 }
 
-html[data-theme="light"] #main-content-sheet .text-\[\#28D49E\] {
+html[data-theme="light"] #main-content-sheet .text-\[\#28D49E\],
+html[data-theme="light"] #main-content-sheet [class*="text-[#28D49E]"] {
   color: #0A6E4F !important;
 }
 

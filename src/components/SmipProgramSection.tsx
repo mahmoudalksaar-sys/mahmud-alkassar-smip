@@ -126,9 +126,18 @@ export function SmipProgramSection() {
                 ))}
               </div>
 
-              <div className="mt-5 rounded-2xl border border-[#1BC48E]/25 bg-gradient-to-l from-[#0E7C5B]/22 to-[#03130E]/65 p-4">
+              {/* Track 1: Official SMIP 50,000+ Followers Condition */}
+              <div className="mt-5 rounded-2xl border border-[#DFB963]/35 bg-[#DFB963]/10 p-4">
+                <p className="font-ui text-xs font-bold text-[#F4DC96]">{s.eligibilityTitle}</p>
+                <p className="mt-1.5 font-body text-[14px] leading-[1.8] text-[#E3ECE8]">
+                  {s.eligibilityDesc}
+                </p>
+              </div>
+
+              {/* Track 2: Dedicated Specialized Training Track for Under 50K Creators */}
+              <div className="mt-3 rounded-2xl border border-[#1BC48E]/28 bg-gradient-to-l from-[#0E7C5B]/22 to-[#03130E]/65 p-4">
                 <p className="font-ui text-xs font-bold text-[#28D49E]">{s.activeAccountsTitle}</p>
-                <p className="mt-1 font-body text-[14px] leading-[1.8] text-[#D7E5DE]">
+                <p className="mt-1.5 font-body text-[14px] leading-[1.8] text-[#D7E5DE]">
                   {s.activeAccountsDesc}
                 </p>
               </div>

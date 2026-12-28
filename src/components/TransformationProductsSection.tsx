@@ -56,7 +56,7 @@ export function TransformationProductsSection() {
   return (
     <section
       id="transformation"
-      className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#03130E] py-20 sm:py-28"
+      className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#03130E] py-14 sm:py-20"
     >
       <div
         aria-hidden="true"
@@ -65,7 +65,7 @@ export function TransformationProductsSection() {
 
       <div className="mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
         {/* Section Header */}
-        <Reveal className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <Reveal className="mb-9 flex flex-col gap-3">
           <div>
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#062018]/80 px-3.5 py-1">
               <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
@@ -76,12 +76,12 @@ export function TransformationProductsSection() {
                 {tr.sectionLabel}
               </span>
             </div>
-            <h2 className="font-display text-3xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl md:text-5xl">
+            <h2 className="font-display text-2xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl lg:text-[42px]">
               {tr.titlePrefix}{' '}
               <span className="text-gold-gradient">{tr.titleHighlight}</span>
             </h2>
           </div>
-          <p className="max-w-md font-body text-[15px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
+          <p className="max-w-3xl font-body text-[15px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
             {tr.lead}
           </p>
         </Reveal>
@@ -89,7 +89,7 @@ export function TransformationProductsSection() {
         {/* Scroll-Linked Comparison Chart */}
         <div
           ref={chartSectionRef}
-          className="glass-emerald relative mb-16 rounded-3xl p-5 sm:p-8 md:p-10"
+          className="glass-emerald relative mb-11 rounded-3xl p-5 sm:p-8"
         >
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
@@ -195,7 +195,7 @@ export function TransformationProductsSection() {
         </div>
 
         {/* Featured Spotlight: Red Reishi (Ganoderma Lucidum) with Breathing Ambient Aura */}
-        <Reveal delay={0.08} className="relative mb-14">
+        <Reveal delay={0.08} className="relative mb-11">
           <div
             aria-hidden="true"
             className="animate-luxury-breathe pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_center,rgba(223,185,99,0.16),rgba(27,196,142,0.1)_46%,transparent_76%)] blur-2xl"
@@ -254,7 +254,7 @@ export function TransformationProductsSection() {
         </Reveal>
 
         {/* 4 Clickable DXN Product Cards (Mobile Swipe Snap Carousel + Desktop Grid) */}
-        <Reveal delay={0.06} className="mb-16">
+        <Reveal delay={0.06} className="mb-12">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl">

@@ -31,7 +31,7 @@ export function EarningsSimulatorSection() {
   return (
     <section
       id="earnings"
-      className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#051C14] py-20 sm:py-28"
+      className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#051C14] py-14 sm:py-20"
     >
       <div
         aria-hidden="true"
@@ -39,7 +39,7 @@ export function EarningsSimulatorSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
-        <Reveal className="mb-12 grid items-center gap-6 lg:grid-cols-12">
+        <Reveal className="mb-9 grid items-center gap-6 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#03130E]/80 px-3.5 py-1">
               <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
@@ -48,7 +48,7 @@ export function EarningsSimulatorSection() {
               <span className="h-3 w-[1px] bg-[#DFB963]/30" />
               <span className="font-ui text-xs font-medium text-[#C8DBD2]">{er.sectionLabel}</span>
             </div>
-            <h2 className="font-display text-3xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl md:text-5xl">
+            <h2 className="font-display text-2xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl lg:text-[42px]">
               {er.titlePrefix} <span className="text-gold-gradient">{er.titleHighlight}</span>
             </h2>
             <p className="mt-3 max-w-2xl font-body text-[15.5px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
@@ -75,7 +75,7 @@ export function EarningsSimulatorSection() {
           </div>
         </Reveal>
 
-        <div className="mb-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {er.pillars.map((pillar, idx) => {
             const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
             return (

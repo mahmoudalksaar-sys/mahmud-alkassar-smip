@@ -23,7 +23,7 @@ export function StoreShowcaseSection() {
   return (
     <section
       id="store-showcase"
-      className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#03130E] py-20 sm:py-28"
+      className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#03130E] py-14 sm:py-20"
     >
       <div
         aria-hidden="true"
@@ -31,7 +31,7 @@ export function StoreShowcaseSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
-        <Reveal className="mb-12 grid items-end gap-8 lg:grid-cols-12">
+        <Reveal className="mb-9 grid items-end gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#062018]/80 px-3.5 py-1">
               <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
@@ -40,7 +40,7 @@ export function StoreShowcaseSection() {
               <span className="h-3 w-[1px] bg-[#DFB963]/30" />
               <span className="font-ui text-xs font-medium text-[#C8DBD2]">{st.sectionLabel}</span>
             </div>
-            <h2 className="font-display text-3xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl md:text-5xl">
+            <h2 className="font-display text-2xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl lg:text-[40px]">
               {st.titlePrefix} <span className="text-gold-gradient">{st.titleHighlight}</span>
             </h2>
             <p className="mt-3 font-body text-[15.5px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
@@ -76,7 +76,7 @@ export function StoreShowcaseSection() {
 
         <Reveal
           delay={0.08}
-          className="glass-emerald-strong mb-14 overflow-hidden rounded-3xl p-3 sm:p-5"
+          className="glass-emerald-strong mb-10 overflow-hidden rounded-3xl p-3 sm:p-5"
         >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DFB963]/14 bg-[#03130E]/85 px-4 py-2.5">
             <div className="flex items-center gap-1.5">

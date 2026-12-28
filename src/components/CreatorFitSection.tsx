@@ -26,7 +26,7 @@ export function CreatorFitSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
-        <Reveal className="mb-7 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <Reveal className="mb-7 flex flex-col gap-3">
           <div>
             <div className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#1BC48E]/32 bg-[#062018]/85 px-3.5 py-1">
               <Sparkles className="h-3.5 w-3.5 text-[#28D49E]" />
@@ -34,14 +34,14 @@ export function CreatorFitSection() {
                 {t.creatorFit.badge}
               </span>
             </div>
-            <h2 className="font-display text-2xl font-bold leading-tight text-[#F6F2E9] sm:text-3xl md:text-4xl">
+            <h2 className="font-display text-2xl font-bold leading-tight text-[#F6F2E9] sm:text-3xl lg:text-[40px]">
               {t.creatorFit.titlePrefix}{' '}
               <span className="text-gold-gradient">{t.creatorFit.titleHighlight}</span>
               {t.creatorFit.titleSuffix}
             </h2>
           </div>
 
-          <p className="max-w-md font-body text-[14.5px] leading-[1.8] text-[#C8DBD2] sm:text-[15.5px]">
+          <p className="max-w-3xl font-body text-[14.5px] leading-[1.8] text-[#C8DBD2] sm:text-[16px]">
             {t.creatorFit.lead}
           </p>
         </Reveal>

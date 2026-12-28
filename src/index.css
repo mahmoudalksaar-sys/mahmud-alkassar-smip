@@ -54,6 +54,15 @@ html[lang="en"] {
     line-height: 1.85;
   }
 
+  /* Eliminate awkward 1-word orphan wraps across all headings & paragraphs */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
   /* Strict Arabic typography rule: never apply letter-spacing to Arabic text */
   html[lang="ar"] h1,
   html[lang="ar"] h2,

@@ -147,10 +147,10 @@ export function FaqApplySection() {
       {/* SECTION 06: FAQ */}
       <section
         id="faq"
-        className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#051C14] py-20 sm:py-28"
+        className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#051C14] py-14 sm:py-20"
       >
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <Reveal className="mb-10 text-center">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <Reveal className="mb-8 text-center">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#03130E]/80 px-3.5 py-1">
               <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
                 06
@@ -160,7 +160,7 @@ export function FaqApplySection() {
                 {f.faqSectionLabel}
               </span>
             </div>
-            <h2 className="font-display text-3xl font-bold text-[#F6F2E9] sm:text-4xl md:text-5xl">
+            <h2 className="font-display text-2xl font-bold text-[#F6F2E9] sm:text-4xl lg:text-[42px]">
               {f.faqTitlePrefix}{' '}
               <span className="text-gold-gradient">{f.faqTitleHighlight}</span>
             </h2>
@@ -231,7 +231,7 @@ export function FaqApplySection() {
       {/* SECTION 07: GOOGLE MEET + SMART WHATSAPP GATEWAY */}
       <section
         id="apply-gateway"
-        className="relative overflow-hidden border-t border-[#DFB963]/16 bg-[#03130E] py-20 sm:py-28"
+        className="relative overflow-hidden border-t border-[#DFB963]/16 bg-[#03130E] py-14 sm:py-20"
       >
         <div
           aria-hidden="true"

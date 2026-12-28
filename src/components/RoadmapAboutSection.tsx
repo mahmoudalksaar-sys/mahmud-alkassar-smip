@@ -44,7 +44,7 @@ export function RoadmapAboutSection() {
   return (
     <section
       id="roadmap"
-      className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#03130E] py-20 sm:py-28"
+      className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#03130E] py-14 sm:py-20"
     >
       <div
         aria-hidden="true"
@@ -52,7 +52,7 @@ export function RoadmapAboutSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
-        <Reveal className="mb-12 max-w-3xl">
+        <Reveal className="mb-9">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#062018]/80 px-3.5 py-1">
             <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
               05
@@ -60,12 +60,13 @@ export function RoadmapAboutSection() {
             <span className="h-3 w-[1px] bg-[#DFB963]/30" />
             <span className="font-ui text-xs font-medium text-[#C8DBD2]">{rm.sectionLabel}</span>
           </div>
-          <h2 className="font-display text-3xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl md:text-5xl">
-            {rm.titlePrefix} <span className="text-gold-gradient">{rm.titleHighlight}</span>
+          <h2 className="font-display text-2xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl lg:text-[42px]">
+            {rm.titlePrefix}{' '}
+            <span className="text-gold-gradient whitespace-nowrap">{rm.titleHighlight}</span>
           </h2>
         </Reveal>
 
-        <Reveal delay={0.08} className="mb-20">
+        <Reveal delay={0.08} className="mb-12">
           <div
             ref={roadmapCarouselRef}
             onScroll={handleRoadmapScroll}

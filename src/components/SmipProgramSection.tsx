@@ -22,7 +22,7 @@ export function SmipProgramSection() {
   return (
     <section
       id="smip-program"
-      className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#051C14] py-20 sm:py-28"
+      className="relative overflow-hidden border-t border-[#DFB963]/14 bg-[#051C14] py-14 sm:py-20"
     >
       <div
         aria-hidden="true"
@@ -30,7 +30,7 @@ export function SmipProgramSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
-        <Reveal className="mb-12 max-w-3xl">
+        <Reveal className="mb-9">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#03130E]/75 px-3.5 py-1">
             <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
               02
@@ -38,10 +38,10 @@ export function SmipProgramSection() {
             <span className="h-3 w-[1px] bg-[#DFB963]/30" />
             <span className="font-ui text-xs font-medium text-[#C8DBD2]">{s.sectionLabel}</span>
           </div>
-          <h2 className="font-display text-3xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl md:text-5xl">
+          <h2 className="font-display text-2xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl lg:text-[42px]">
             {s.titlePrefix} <span className="text-gold-gradient">{s.titleHighlight}</span>
           </h2>
-          <p className="mt-3 font-body text-[15.5px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
+          <p className="mt-3 max-w-3xl font-body text-[15.5px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
             {s.lead}
           </p>
         </Reveal>

@@ -4,6 +4,7 @@ import {
   ChevronDown,
   Send,
   MessageCircle,
+  Phone,
   Mail,
   CheckCircle2,
   AlertCircle,
@@ -775,7 +776,7 @@ export function FaqApplySection({ onOpenBrief }: FaqApplySectionProps) {
                               : 'gateway-pill-idle'
                           }`}
                         >
-                          <MessageCircle className="h-4 w-4 shrink-0" />
+                          <Phone className="h-4 w-4 shrink-0" />
                           <span>{f.channelPhoneLabel}</span>
                         </button>
                       </div>

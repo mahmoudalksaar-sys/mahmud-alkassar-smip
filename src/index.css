@@ -132,6 +132,13 @@ html[lang="en"] {
   border: 1px solid rgba(27, 196, 142, 0.34);
 }
 
+/* Sculpted 37% Commission Metric Jewel Tile */
+.earnings-jewel-box {
+  background: linear-gradient(145deg, rgba(5, 29, 21, 0.96) 0%, rgba(3, 19, 14, 0.98) 100%);
+  border: 1.5px solid rgba(223, 185, 99, 0.42);
+  box-shadow: inset 0 1px 0 rgba(244, 220, 150, 0.24), 0 12px 28px rgba(0, 0, 0, 0.36);
+}
+
 /* Section 07 Symmetrical Gateway Surfaces & Action Controls (Night Mode) */
 .gateway-inset-box {
   background-color: rgba(3, 19, 14, 0.58);
@@ -707,7 +714,8 @@ html[data-theme="light"] #main-content-sheet .glass-emerald-strong {
 }
 
 /* Bento Grid Accented Surfaces in Day Mode (Warm Champagne Gold + Mint Emerald Inset) */
-html[data-theme="light"] #main-content-sheet .bento-gold-card {
+html[data-theme="light"] #main-content-sheet .bento-gold-card,
+html[data-theme="light"] #main-content-sheet .luxury-border-inner.bento-gold-card {
   background: linear-gradient(155deg, #FCF8EC 0%, #F6EEDB 100%) !important;
   border-color: rgba(180, 128, 30, 0.36) !important;
   box-shadow: 0 12px 32px rgba(8, 36, 27, 0.06) !important;
@@ -722,6 +730,12 @@ html[data-theme="light"] #main-content-sheet .bento-sub-pill {
 html[data-theme="light"] #main-content-sheet .bento-emerald-inset {
   background: linear-gradient(155deg, #EBF7F1 0%, #DFEFE7 100%) !important;
   border-color: rgba(10, 110, 79, 0.28) !important;
+}
+
+html[data-theme="light"] #main-content-sheet .earnings-jewel-box {
+  background: linear-gradient(145deg, #FFFFFF 0%, #FAF5E8 100%) !important;
+  border-color: rgba(180, 128, 30, 0.36) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 10px 26px rgba(8, 36, 27, 0.08) !important;
 }
 
 /* Section 07 Symmetrical Gateway Surfaces & Action Controls (Day Mode) */

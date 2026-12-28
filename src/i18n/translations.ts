@@ -171,8 +171,12 @@ export interface SiteTranslations {
     titleHighlight: string;
     leadStrong: string;
     leadRest: string;
+    leadParagraph: string;
     commissionSub: string;
+    commissionUpTo: string;
     commissionLabel: string;
+    commissionDesc: string;
+    twoStreamsBadge: string;
     pillars: { badge: string; title: string; desc: string }[];
     calcBadge: string;
     calcTitle: string;
@@ -724,34 +728,40 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       ],
     },
     earnings: {
-      sectionLabel: 'نموذج الأرباح الرسمي',
+      sectionLabel: 'نموذج الأرباح',
       titlePrefix: 'مسارات متعددة.',
       titleHighlight: 'قيمة تتجاوز الإعلان.',
       leadStrong: 'مصدران للأرباح بشروط مختلفة',
       leadRest:
         '— نظام شفاف يفصل بين الربح المباشر من التجزئة وبين عمولات ومكافآت بناء الشبكة وفق الخطة المعتمدة.',
-      commissionSub: 'نسبة عمولات الخطة المعتمدة',
+      leadParagraph:
+        'أرباح متنامية مع نمو المبيعات وتوسّع نشاطك التجاري. يجمع البرنامج بين فرص الربح بالتجزئة وعمولات بناء شبكة العمل والحوافز وفق الخطة المعتمدة.',
+      commissionSub: 'الخطة التسويقية الرسمية لشركة DXN',
+      commissionUpTo: 'تصل إلى',
       commissionLabel: 'عمولة تصل إلى 37%',
+      commissionDesc:
+        'تخضع نسب العمولات للخطة التسويقية الرسمية لشركة DXN، وتعتمد الأرباح الفعلية على الجهد الجماعي وحجم المبيعات.',
+      twoStreamsBadge: 'مصدران للأرباح بشروط مختلفة',
       pillars: [
         {
-          badge: 'دون شرط 100 PV',
+          badge: 'بدون شرط 100 PV',
           title: 'الربح بالتجزئة',
-          desc: 'تحصل على هامش ربح مباشر من مشتريات الزوار عبر رابط متجرك الشخصي دون اشتراط تحقيق 100 PV شهرياً.',
+          desc: 'ربح مباشر من فرق سعر العضوية وسعر البيع بالتجزئة، وتختلف نسبته بحسب المنتج والسوق وآلية البيع. لا يشترط الربح بالتجزئة عبر الرابط الشخصي تحقيق 100 PV شهرياً.',
         },
         {
           badge: 'تأهيل 100 PV شهرياً',
           title: 'عمولات شبكة العمل',
-          desc: 'عمولات الخطة التسويقية المعتمدة عند تحقيق التأهيل الشهري (100 PV)، والذي يمكن تحقيقه من مشتريات جمهورك المؤهلة عبر رابطك دون شراء شخصي.',
+          desc: 'تأهّل للعمولات والمكافآت والترقيات وفق نشاط الشبكة والخطة التسويقية المعتمدة. يشترط استحقاق عمولات ومكافآت الخطة الاعتيادية تحقيق التأهيل الشخصي الشهري البالغ 100 PV (ويمكن تحقيقه كمؤثر من مشتريات جمهورك المؤهلة عبر رابطك دون شراء شخصي).',
         },
         {
-          badge: 'حتى Crown Ambassador',
+          badge: 'الرتب والرحلات • Crown Ambassador',
           title: 'المكافآت والحوافز',
-          desc: 'ترقيات قيادية، حوافز نقدية، ورحلات دولية تحفيزية وفق شروط الخطة المعتمدة وصولاً إلى رتبة السفير الملكي.',
+          desc: 'ترقيات قيادية، حوافز نقدية، ورحلات دولية تحفيزية وفق شروط الخطة المعتمدة وصولاً إلى رتبة السفير الملكي (Crown Ambassador).',
         },
         {
-          badge: 'قيمة طويلة الأمد',
+          badge: 'قيمة مشتركة للجميع',
           title: 'المنفعة المتبادلة',
-          desc: 'يحصل متابعك على منتجات استهلاكية عالمية أصلية، وتبني أنت دخلاً متراكماً مبنياً على الثقة.',
+          desc: 'يحصل متابعك على منتجات استهلاكية عالمية أصلية بسهولة وشفافية، وتبني أنت دخلاً متراكماً ومستداماً مبنياً على الثقة.',
         },
       ],
       calcBadge: 'حاسبة العائد التقديري بالتجزئة (USD)',
@@ -1444,34 +1454,40 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       ],
     },
     earnings: {
-      sectionLabel: 'Official Earnings Model',
+      sectionLabel: 'Earnings Model',
       titlePrefix: 'Multiple Streams.',
       titleHighlight: 'Value Beyond Ads.',
       leadStrong: 'Two distinct earning streams with clear terms',
       leadRest:
         '— transparently separating direct retail profit from standard marketing plan network commissions and incentives.',
-      commissionSub: 'Approved Marketing Plan Tier',
-      commissionLabel: 'Up to 37% Commission',
+      leadParagraph:
+        'Growing rewards as sales and business activity expand. The program combines direct retail profit with network commissions and official performance incentives.',
+      commissionSub: 'Official DXN Marketing Plan',
+      commissionUpTo: 'Up to',
+      commissionLabel: 'Commission Up to 37%',
+      commissionDesc:
+        'Commission tiers follow DXN’s official marketing plan; actual earnings depend on team effort and overall sales volume.',
+      twoStreamsBadge: 'Two Income Streams with Distinct Terms',
       pillars: [
         {
           badge: 'No 100 PV Required',
           title: 'Retail Profit',
-          desc: 'Earn direct retail profit from customer purchases through your personal storefront link without requiring 100 PV monthly.',
+          desc: 'Direct profit from the margin between member price and retail price (varying by product, market, and sales method). Retail profit via your personal link does not require 100 PV monthly.',
         },
         {
           badge: '100 PV Monthly Qual.',
           title: 'Network Commissions',
-          desc: 'Standard marketing plan bonuses require 100 PV monthly qualification — which influencers can fulfill via qualifying audience purchases through their link with no personal purchase required.',
+          desc: 'Qualify for commissions, bonuses, and promotions based on network activity and the approved plan. Standard plan bonuses require 100 PV monthly qualification — which influencers can fulfill through qualifying audience purchases via their link with zero personal buying.',
         },
         {
-          badge: 'Up to Crown Ambassador',
-          title: 'Incentives & Awards',
-          desc: 'Leadership promotions, cash bonuses, and international travel incentives under official plan terms up to Crown Ambassador.',
+          badge: 'Ranks & Trips • Crown Ambassador',
+          title: 'Bonuses & Incentives',
+          desc: 'Leadership promotions, cash bonuses, and international travel incentives under official plan terms all the way up to Crown Ambassador.',
         },
         {
-          badge: 'Long-Term Value',
+          badge: 'Shared Value for All',
           title: 'Mutual Benefit',
-          desc: 'Your audience receives authentic global wellness essentials while you build sustainable, trust-driven income.',
+          desc: 'Your audience gets authentic global daily wellness essentials with clarity, while you build compounding, trust-driven income.',
         },
       ],
       calcBadge: 'Illustrative Retail Earnings Simulator (USD)',

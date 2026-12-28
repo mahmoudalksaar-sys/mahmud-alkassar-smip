@@ -3,6 +3,12 @@
   "name": "mahmud-alkassar-smip",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-27",
+  "routes": [
+    {
+      "pattern": "smip.mkdxn1.com",
+      "custom_domain": true
+    }
+  ],
   "observability": {
     "enabled": true,
     "traces": {

@@ -1,18 +1,15 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Type, Globe, Sun, Moon } from 'lucide-react';
+import { Globe, Sun, Moon } from 'lucide-react';
 import { BRAND_CONFIG } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useTheme } from '../theme/ThemeContext';
 import { triggerHaptic } from '../utils/haptics';
 
-type FontPresetId = 'tech' | 'editorial' | 'royal';
-
 export function Navbar() {
   const { t, isRtl, toggleLang } = useLanguage();
   const { isLight, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
-  const [fontIdx, setFontIdx] = useState(0);
 
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -22,41 +19,11 @@ export function Navbar() {
   });
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 36);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 36);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-
-    try {
-      const saved = window.localStorage.getItem('mahmud-font-preset') as FontPresetId | null;
-      const presetIds: FontPresetId[] = ['tech', 'editorial', 'royal'];
-      const foundIdx = saved ? presetIds.indexOf(saved) : -1;
-      if (foundIdx >= 0) {
-        setFontIdx(foundIdx);
-        document.documentElement.setAttribute('data-font-preset', presetIds[foundIdx]);
-      } else {
-        document.documentElement.setAttribute('data-font-preset', 'tech');
-      }
-    } catch {
-      document.documentElement.setAttribute('data-font-preset', 'tech');
-    }
-
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  const cycleFont = () => {
-    const nextIdx = (fontIdx + 1) % t.nav.fontPresets.length;
-    setFontIdx(nextIdx);
-    const nextPreset = t.nav.fontPresets[nextIdx];
-    document.documentElement.setAttribute('data-font-preset', nextPreset.id);
-    try {
-      window.localStorage.setItem('mahmud-font-preset', nextPreset.id);
-    } catch {
-      // Ignore storage restrictions
-    }
-    triggerHaptic(10);
-  };
 
   const handleToggleLang = () => {
     triggerHaptic(10);
@@ -68,8 +35,6 @@ export function Navbar() {
     toggleTheme();
   };
 
-  const currentPreset = t.nav.fontPresets[fontIdx] || t.nav.fontPresets[0];
-  // Immediately reflect Warm Ivory Day Mode in the navbar even at the very top of the page!
   const useLightNavbar = isLight;
 
   return (
@@ -117,12 +82,12 @@ export function Navbar() {
         </a>
 
         {/* Clean Editorial Navigation Links (Desktop & Tablet Landscape) */}
-        <ul className="hidden items-center gap-0.5 lg:flex xl:gap-1">
+        <ul className="hidden items-center gap-0.5 lg:flex xl:gap-1.5">
           {t.nav.links.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
-                className={`whitespace-nowrap rounded-xl px-2 py-1.5 font-ui text-xs font-medium transition-colors xl:px-2.5 ${
+                className={`whitespace-nowrap rounded-xl px-2.5 py-1.5 font-ui text-xs font-medium transition-colors xl:px-3 ${
                   useLightNavbar
                     ? 'text-[#2D4C40] hover:bg-[#0A6B4D]/10 hover:text-[#08241B]'
                     : 'text-[#A4BCB2] hover:bg-[#1BC48E]/10 hover:text-[#F6F2E9]'
@@ -134,24 +99,8 @@ export function Navbar() {
           ))}
         </ul>
 
-        {/* Discreet Controls: Font Style Switcher (Desktop/Tablet) + Day/Night Toggle + AR/EN Toggle */}
+        {/* Quiet-Luxury Minimal Controls: Day/Night Toggle + AR/EN Toggle */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <button
-            type="button"
-            onClick={cycleFont}
-            title={t.nav.fontButtonTitle}
-            aria-label={`${t.nav.fontButtonTitle}: ${currentPreset.label}`}
-            className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-ui text-[10px] font-semibold transition-colors cursor-pointer sm:inline-flex sm:px-3 sm:text-[11px] ${
-              useLightNavbar
-                ? 'border-[#9A7222]/30 bg-[#EFE9DC]/90 text-[#7A520B] hover:border-[#9A7222]/65'
-                : 'border-[#DFB963]/28 bg-[#062018]/80 text-[#F4DC96] hover:border-[#DFB963]/65 hover:bg-[#0A3024]'
-            }`}
-          >
-            <Type className={`h-3.5 w-3.5 ${useLightNavbar ? 'text-[#0A6B4D]' : 'text-[#28D49E]'}`} />
-            <span>{currentPreset.label}</span>
-          </button>
-
-          {/* Clearly Visible Day / Night Luxury Mode Toggle Pill (All Screens: Mobile, Tablet, Desktop, 4K) */}
           <button
             type="button"
             onClick={handleToggleTheme}

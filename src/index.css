@@ -17,44 +17,16 @@
   --color-sage-muted: #A4BCB2;
 }
 
-/* 3 Luxury Arabic Web Typography Presets */
+/* Locked Official Luxury Typography (Tech Luxury: Readex Pro + IBM Plex Sans Arabic | EN: Plus Jakarta Sans) */
 :root,
-html[lang="ar"][data-font-preset="tech"],
-[data-font-preset="tech"] {
+html[lang="ar"] {
   --active-font-display: "Readex Pro", "IBM Plex Sans Arabic", sans-serif;
   --active-font-ui: "IBM Plex Sans Arabic", "Readex Pro", sans-serif;
   --active-font-body: "IBM Plex Sans Arabic", sans-serif;
 }
 
-html[lang="ar"][data-font-preset="editorial"],
-[data-font-preset="editorial"] {
-  --active-font-display: "Beiruti", "IBM Plex Sans Arabic", sans-serif;
-  --active-font-ui: "IBM Plex Sans Arabic", sans-serif;
-  --active-font-body: "IBM Plex Sans Arabic", sans-serif;
-}
-
-html[lang="ar"][data-font-preset="royal"],
-[data-font-preset="royal"] {
-  --active-font-display: "Kufam", "Readex Pro", sans-serif;
-  --active-font-ui: "Readex Pro", "IBM Plex Sans Arabic", sans-serif;
-  --active-font-body: "IBM Plex Sans Arabic", sans-serif;
-}
-
-/* Luxury English Typography Presets */
-html[lang="en"][data-font-preset="tech"] {
+html[lang="en"] {
   --active-font-display: "Plus Jakarta Sans", sans-serif;
-  --active-font-ui: "Plus Jakarta Sans", sans-serif;
-  --active-font-body: "Plus Jakarta Sans", sans-serif;
-}
-
-html[lang="en"][data-font-preset="editorial"] {
-  --active-font-display: "Cormorant Garamond", Georgia, serif;
-  --active-font-ui: "Plus Jakarta Sans", sans-serif;
-  --active-font-body: "Plus Jakarta Sans", sans-serif;
-}
-
-html[lang="en"][data-font-preset="royal"] {
-  --active-font-display: "Cormorant Garamond", "Plus Jakarta Sans", serif;
   --active-font-ui: "Plus Jakarta Sans", sans-serif;
   --active-font-body: "Plus Jakarta Sans", sans-serif;
 }

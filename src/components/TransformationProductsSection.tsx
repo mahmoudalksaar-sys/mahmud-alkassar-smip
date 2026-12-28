@@ -14,6 +14,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { TiltCard } from './TiltCard';
 import { Reveal } from './Reveal';
 import { triggerHaptic } from '../utils/haptics';
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 
 export function TransformationProductsSection() {
   const { t, isRtl } = useLanguage();
@@ -22,10 +23,12 @@ export function TransformationProductsSection() {
 
   const chartSectionRef = useRef<HTMLDivElement>(null);
   const productsCarouselRef = useRef<HTMLDivElement>(null);
+  const quickViewModalRef = useRef<HTMLDivElement>(null);
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
   const [activeProductSlide, setActiveProductSlide] = useState(0);
 
   const selectedProduct = products.find((p) => p.id === selectedProductId) || null;
+  useLockBodyScroll(Boolean(selectedProduct), quickViewModalRef);
 
   const handleProductCarouselScroll = () => {
     const el = productsCarouselRef.current;
@@ -424,6 +427,7 @@ export function TransformationProductsSection() {
             className="fixed inset-0 z-[80] flex items-center justify-center bg-[#03130E]/85 p-4 backdrop-blur-md"
           >
             <motion.div
+              ref={quickViewModalRef}
               role="dialog"
               aria-modal="true"
               aria-label={selectedProduct.name}
@@ -432,7 +436,7 @@ export function TransformationProductsSection() {
               exit={{ opacity: 0, scale: 0.94, y: 16 }}
               transition={{ duration: 0.24 }}
               onClick={(e) => e.stopPropagation()}
-              className="glass-emerald-strong relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-5 sm:p-7"
+              className="glass-emerald-strong relative max-h-[90vh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-3xl p-5 sm:p-7"
             >
               <button
                 type="button"

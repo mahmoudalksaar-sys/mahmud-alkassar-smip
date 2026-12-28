@@ -16,6 +16,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { AnimatedCounter } from './AnimatedCounter';
 import { Reveal } from './Reveal';
 import { triggerHaptic } from '../utils/haptics';
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 
 const STEP_ICONS = [Share2, MousePointerClick, ShoppingBag, Wallet];
 
@@ -34,6 +35,8 @@ export function StoreShowcaseSection() {
   const st = t.store;
   const [zoomed, setZoomed] = useState(false);
   const [creatorInput, setCreatorInput] = useState('');
+
+  useLockBodyScroll(zoomed);
 
   const displayName = creatorInput.trim().replace(/^@+/, '');
   const slug = toCleanStoreSlug(creatorInput, st.previewDefaultSlug);

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
@@ -17,6 +17,7 @@ import { BRAND_CONFIG } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
 import { DxnOfficialLogo } from './DxnOfficialLogo';
 import { triggerHaptic } from '../utils/haptics';
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 
 interface ExecutiveBriefModalProps {
   open: boolean;
@@ -32,16 +33,17 @@ export function ExecutiveBriefModal({ open, onClose }: ExecutiveBriefModalProps)
   const { t, isRtl } = useLanguage();
   const eb = t.executiveBrief;
   const [copied, setCopied] = useState(false);
+  const sheetRef = useRef<HTMLDivElement>(null);
+
+  useLockBodyScroll(open, sheetRef);
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [open, onClose]);
@@ -99,6 +101,7 @@ export function ExecutiveBriefModal({ open, onClose }: ExecutiveBriefModalProps)
           className="executive-brief-backdrop fixed inset-0 z-[95] flex items-center justify-center bg-[#03130E]/86 p-3 backdrop-blur-md sm:p-5"
         >
           <motion.div
+            ref={sheetRef}
             id="executive-brief-sheet"
             role="dialog"
             aria-modal="true"
@@ -108,7 +111,7 @@ export function ExecutiveBriefModal({ open, onClose }: ExecutiveBriefModalProps)
             exit={{ opacity: 0, scale: 0.95, y: 18 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="executive-brief-card glass-emerald-strong relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl p-5 shadow-[0_32px_90px_rgba(0,0,0,0.65)] sm:p-8"
+            className="executive-brief-card glass-emerald-strong relative max-h-[92vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-3xl p-5 shadow-[0_32px_90px_rgba(0,0,0,0.65)] sm:p-8"
           >
             {/* Close Button */}
             <button

@@ -122,7 +122,7 @@ export function BrandCursor() {
       {/* Soft Ambient Emerald-Gold Spotlight Trailing Cursor */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[88] hidden h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(223,185,99,0.1)_0%,rgba(27,196,142,0.04)_44%,transparent_72%)] will-change-transform md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[9990] hidden h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(223,185,99,0.1)_0%,rgba(27,196,142,0.04)_44%,transparent_72%)] will-change-transform md:block"
         style={{
           x: auraX,
           y: auraY,
@@ -134,7 +134,7 @@ export function BrandCursor() {
       {/* Precision Trailing Gold-Emerald Ring (GPU transform only, no backdrop-filter readback) */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[90] hidden h-16 w-16 rounded-full border-[1.5px] will-change-transform md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[9991] hidden h-16 w-16 rounded-full border-[1.5px] will-change-transform md:block"
         style={{
           x: ringX,
           y: ringY,
@@ -160,7 +160,7 @@ export function BrandCursor() {
       {/* Crisp Unscaled Label Centered Inside Ring When Hovering Products/Slider */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[91] hidden h-16 w-16 items-center justify-center will-change-transform md:flex"
+        className="pointer-events-none fixed left-0 top-0 z-[9992] hidden h-16 w-16 items-center justify-center will-change-transform md:flex"
         style={{
           x: ringX,
           y: ringY,
@@ -179,7 +179,7 @@ export function BrandCursor() {
       {/* Center Brushed-Gold Diamond Core (Zero-Latency Precision Pointer, GPU Transform Only) */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[92] hidden h-[7px] w-[7px] rounded-[1.5px] will-change-transform md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[9993] hidden h-[7px] w-[7px] rounded-[1.5px] will-change-transform md:block"
         style={{
           x: mouseX,
           y: mouseY,

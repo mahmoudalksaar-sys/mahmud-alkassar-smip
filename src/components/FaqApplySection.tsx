@@ -15,6 +15,7 @@ import {
   ClipboardCheck,
   BadgeCheck,
   Clock,
+  CalendarClock,
   UserPlus,
   ExternalLink,
 } from 'lucide-react';
@@ -26,6 +27,32 @@ import { Reveal } from './Reveal';
 import { triggerHaptic } from '../utils/haptics';
 
 const ADMISSION_ICONS = [Video, ClipboardCheck, BadgeCheck];
+
+function getLocalTodayIso(): string {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function getLocalTimezone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  } catch {
+    return '';
+  }
+}
+
+function formatClockTime(hhmm: string, isRtl: boolean): string {
+  const [hStr, mStr] = hhmm.split(':');
+  const h = Number(hStr);
+  if (Number.isNaN(h) || !mStr) return hhmm;
+  const isPm = h >= 12;
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  const suffix = isRtl ? (isPm ? 'م' : 'ص') : isPm ? 'PM' : 'AM';
+  return `${String(h12).padStart(2, '0')}:${mStr} ${suffix}`;
+}
 
 export function FaqApplySection() {
   const { t, lang, isRtl } = useLanguage();
@@ -39,7 +66,10 @@ export function FaqApplySection() {
   const [accountUrl, setAccountUrl] = useState('');
   const [nicheIdx, setNicheIdx] = useState(0);
   const [followersIdx, setFollowersIdx] = useState(1);
-  const [meetTimeIdx, setMeetTimeIdx] = useState(2);
+  const [meetTimeIdx, setMeetTimeIdx] = useState<number>(2);
+  const [isCustomTime, setIsCustomTime] = useState(false);
+  const [customDate, setCustomDate] = useState('');
+  const [customTime, setCustomTime] = useState('');
   const [contactChannel, setContactChannel] = useState<'email' | 'whatsapp'>('email');
   const [isSendingEmail, setIsSendingEmail] = useState(false);
   const [emailError, setEmailError] = useState<string | null>(null);
@@ -49,8 +79,33 @@ export function FaqApplySection() {
   const selectedCountry = f.countries[countryIdx] ?? f.countries[0];
   const selectedNiche = f.niches[nicheIdx] ?? f.niches[0];
   const selectedFollowers = f.followerTiers[followersIdx] ?? f.followerTiers[1];
-  const selectedMeetTime = f.meetTimes[meetTimeIdx] ?? f.meetTimes[2];
-  const defaultMeetDay = isRtl ? 'أقرب وقت مناسب' : 'Earliest convenient day';
+  const presetMeetTime = f.meetTimes[meetTimeIdx] ?? f.meetTimes[2];
+  const localTimezone = getLocalTimezone();
+  const minDateIso = getLocalTodayIso();
+
+  const resolvedMeetDay =
+    isCustomTime && customDate
+      ? customDate
+      : isRtl
+        ? 'أقرب وقت مناسب'
+        : 'Earliest convenient day';
+
+  const resolvedMeetTime = (() => {
+    if (!isCustomTime) return presetMeetTime;
+    const tzSuffix = localTimezone ? ` (${localTimezone})` : '';
+    if (customTime) {
+      return `${formatClockTime(customTime, isRtl)}${tzSuffix}`;
+    }
+    if (customDate) {
+      return `${f.customFlexibleHour}${tzSuffix}`;
+    }
+    return f.customTimeFallback;
+  })();
+
+  const formattedMeetSummary =
+    isCustomTime && customDate
+      ? `${customDate} — ${resolvedMeetTime}`
+      : resolvedMeetTime;
 
   const handleShare = async () => {
     triggerHaptic(10);
@@ -90,7 +145,7 @@ export function FaqApplySection() {
     `• ${f.whatsappFieldAccount}: ${accountUrl.trim() || 'https://instagram.com/yourhandle'}`,
     `• ${f.whatsappFieldNiche}: ${selectedNiche}`,
     `• ${f.whatsappFieldFollowers}: ${selectedFollowers}`,
-    `• ${f.whatsappFieldMeet}: ${selectedMeetTime}`,
+    `• ${f.whatsappFieldMeet}: ${formattedMeetSummary}`,
     '',
     f.whatsappClosing,
   ].join('\n');
@@ -120,8 +175,8 @@ export function FaqApplySection() {
           accountUrl: accountUrl.trim(),
           niche: selectedNiche,
           followers: selectedFollowers,
-          meetDay: defaultMeetDay,
-          meetTime: selectedMeetTime,
+          meetDay: resolvedMeetDay,
+          meetTime: resolvedMeetTime,
           lang,
           formattedMessage,
           website_hp: honeypot,
@@ -576,24 +631,25 @@ export function FaqApplySection() {
                       </div>
                     </div>
 
-                    {/* Row 5: Preferred Meeting Time Pills */}
+                    {/* Row 5: Preferred Meeting Time Pills + Optional Custom Date & Time */}
                     <div>
                       <span className="mb-2 inline-flex items-center gap-1.5 font-ui text-xs font-semibold text-[#C8DBD2]">
                         <Clock className="h-3.5 w-3.5 text-[#DFB963]" />
                         <span>{f.meetTimeLabel}</span>
                       </span>
-                      <div className="grid grid-cols-3 gap-2.5">
+                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                         {f.meetTimes.map((time, idx) => {
-                          const active = meetTimeIdx === idx;
+                          const active = !isCustomTime && meetTimeIdx === idx;
                           return (
                             <button
                               key={time}
                               type="button"
                               onClick={() => {
                                 triggerHaptic(8);
+                                setIsCustomTime(false);
                                 setMeetTimeIdx(idx);
                               }}
-                              className={`rounded-xl px-2.5 py-2.5 font-ui text-xs font-bold transition-all cursor-pointer ${
+                              className={`rounded-xl px-2 py-2.5 font-ui text-[11.5px] font-bold transition-all cursor-pointer ${
                                 active ? 'gateway-pill-active-gold' : 'gateway-pill-idle'
                               }`}
                             >
@@ -601,7 +657,87 @@ export function FaqApplySection() {
                             </button>
                           );
                         })}
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            triggerHaptic(8);
+                            setIsCustomTime(true);
+                          }}
+                          aria-expanded={isCustomTime}
+                          className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 font-ui text-[11.5px] font-bold transition-all cursor-pointer ${
+                            isCustomTime ? 'gateway-pill-active-emerald' : 'gateway-pill-idle'
+                          }`}
+                        >
+                          <CalendarClock className="h-3.5 w-3.5 shrink-0" />
+                          <span>{f.customTimePill}</span>
+                        </button>
                       </div>
+
+                      <AnimatePresence initial={false}>
+                        {isCustomTime && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.22 }}
+                            className="overflow-hidden"
+                          >
+                            <div className="gateway-inset-box mt-2.5 rounded-2xl p-3.5">
+                              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                                <span className="font-ui text-[11.5px] font-bold text-[#F4DC96]">
+                                  {f.customTimeHeading}
+                                </span>
+                                {localTimezone && (
+                                  <span
+                                    dir="ltr"
+                                    className="rounded-full border border-[#1BC48E]/30 bg-[#1BC48E]/10 px-2.5 py-0.5 font-ui text-[10px] font-semibold text-[#28D49E]"
+                                  >
+                                    {localTimezone}
+                                  </span>
+                                )}
+                              </div>
+
+                              <div className="grid gap-2.5 sm:grid-cols-2">
+                                <div>
+                                  <label
+                                    htmlFor="customMeetDate"
+                                    className="mb-1 block font-ui text-[11px] font-semibold text-[#C8DBD2]"
+                                  >
+                                    {f.customDateLabel}
+                                  </label>
+                                  <input
+                                    id="customMeetDate"
+                                    type="date"
+                                    min={minDateIso}
+                                    dir="ltr"
+                                    value={customDate}
+                                    onChange={(e) => setCustomDate(e.target.value)}
+                                    className="gateway-datetime-input w-full rounded-xl border border-[#DFB963]/28 bg-[#03130E]/85 px-3 py-2 font-ui text-xs text-[#F6F2E9] outline-none transition-colors focus:border-[#DFB963]"
+                                  />
+                                </div>
+
+                                <div>
+                                  <label
+                                    htmlFor="customMeetHour"
+                                    className="mb-1 block font-ui text-[11px] font-semibold text-[#C8DBD2]"
+                                  >
+                                    {f.customHourLabel}
+                                  </label>
+                                  <input
+                                    id="customMeetHour"
+                                    type="time"
+                                    dir="ltr"
+                                    value={customTime}
+                                    onChange={(e) => setCustomTime(e.target.value)}
+                                    className="gateway-datetime-input w-full rounded-xl border border-[#DFB963]/28 bg-[#03130E]/85 px-3 py-2 font-ui text-xs text-[#F6F2E9] outline-none transition-colors focus:border-[#DFB963]"
+                                  />
+                                </div>
+                              </div>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
 
                     {/* Row 6: Delivery Method Toggle (Direct In-Site Email vs WhatsApp) */}

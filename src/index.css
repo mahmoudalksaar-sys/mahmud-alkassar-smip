@@ -183,6 +183,10 @@ html[lang="en"] {
   color: #F6F2E9;
 }
 
+.gateway-datetime-input {
+  color-scheme: dark;
+}
+
 /* Zero-Flicker Luxury 3D Tilt Card Surface + Specular Spotlight Sheen (transform-style: flat, GPU-safe) */
 .luxury-card-surface {
   --sheen-x: 50%;
@@ -638,6 +642,10 @@ html[data-theme="light"] #main-content-sheet .gateway-pill-active-emerald {
   background-color: #E0F4EA !important;
   border-color: #0A6E4F !important;
   color: #074E38 !important;
+}
+
+html[data-theme="light"] #main-content-sheet .gateway-datetime-input {
+  color-scheme: light;
 }
 
 html[data-theme="light"] #main-content-sheet .luxury-border-inner {

@@ -273,6 +273,13 @@ export interface SiteTranslations {
     meetDays: string[];
     meetTimeLabel: string;
     meetTimes: string[];
+    customTimePill: string;
+    customTimeHeading: string;
+    customDateLabel: string;
+    customHourLabel: string;
+    customTimezonePrefix: string;
+    customTimeFallback: string;
+    customFlexibleHour: string;
     submitBtn: string;
     submitEmailBtn: string;
     submittingEmailBtn: string;
@@ -917,6 +924,13 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       meetDays: ['غداً', 'بعد غد', 'خلال هذا الأسبوع', 'أي يوم مناسب'],
       meetTimeLabel: 'الفترة المفضلة للقاء',
       meetTimes: ['صباحاً (10ص - 1م)', 'عصراً (2م - 6م)', 'مساءً (7م - 10م)'],
+      customTimePill: 'وقت مخصّص',
+      customTimeHeading: 'اختر اليوم أو الساعة المناسبة لك (اختياري)',
+      customDateLabel: 'التاريخ المفضّل (اختياري)',
+      customHourLabel: 'الساعة المفضّلة (اختياري)',
+      customTimezonePrefix: 'بتوقيت جهازك',
+      customTimeFallback: 'وقت مخصّص (سيتم التنسيق عليه)',
+      customFlexibleHour: 'أي ساعة مناسبة في هذا اليوم',
       submitBtn: 'إرسال الطلب الآن',
       submitEmailBtn: 'إرسال الطلب الآن',
       submittingEmailBtn: 'جاري إرسال طلبك مباشرة...',
@@ -1565,7 +1579,14 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       meetDayLabel: 'Preferred Day',
       meetDays: ['Tomorrow', 'In 2 Days', 'This Week', 'Flexible'],
       meetTimeLabel: 'Preferred Meeting Time',
-      meetTimes: ['Morning (10AM - 1PM)', 'Afternoon (2PM - 6PM)', 'Evening (7PM - 10PM)'],
+      meetTimes: ['Morning (10-1PM)', 'Afternoon (2-6PM)', 'Evening (7-10PM)'],
+      customTimePill: 'Custom Time',
+      customTimeHeading: 'Pick your own preferred date or time (optional)',
+      customDateLabel: 'Preferred Date (optional)',
+      customHourLabel: 'Preferred Time (optional)',
+      customTimezonePrefix: 'Your timezone',
+      customTimeFallback: 'Custom time (to be coordinated)',
+      customFlexibleHour: 'Flexible hour on selected date',
       submitBtn: 'Submit Request Now',
       submitEmailBtn: 'Submit Request Now',
       submittingEmailBtn: 'Sending your request directly...',

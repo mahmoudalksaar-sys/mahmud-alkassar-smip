@@ -784,6 +784,18 @@ export default {
       return jsonResponse({ ok: true, id: resData.id });
     }
 
-    return env.ASSETS.fetch(request);
+    const assetRes = await env.ASSETS.fetch(request);
+    // Prevent browsers from serving stale cached index.html after fresh deployments
+    const contentType = assetRes.headers.get('content-type') || '';
+    if (contentType.includes('text/html')) {
+      const headers = new Headers(assetRes.headers);
+      headers.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+      return new Response(assetRes.body, {
+        status: assetRes.status,
+        statusText: assetRes.statusText,
+        headers,
+      });
+    }
+    return assetRes;
   },
 };

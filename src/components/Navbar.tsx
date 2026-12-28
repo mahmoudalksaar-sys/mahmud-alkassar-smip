@@ -12,7 +12,6 @@ export function Navbar() {
   const { t, isRtl, toggleLang } = useLanguage();
   const { isLight, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
-  const [overContentSheet, setOverContentSheet] = useState(false);
   const [fontIdx, setFontIdx] = useState(0);
 
   const { scrollYProgress } = useScroll();
@@ -25,10 +24,6 @@ export function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 36);
-      const sheet = document.getElementById('main-content-sheet');
-      if (sheet) {
-        setOverContentSheet(sheet.getBoundingClientRect().top <= 88);
-      }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -74,8 +69,8 @@ export function Navbar() {
   };
 
   const currentPreset = t.nav.fontPresets[fontIdx] || t.nav.fontPresets[0];
-  // Use warm light frosted bar when in Day Mode and scrolled onto the ivory content sheet
-  const useLightNavbar = isLight && overContentSheet;
+  // Immediately reflect Warm Ivory Day Mode in the navbar even at the very top of the page!
+  const useLightNavbar = isLight;
 
   return (
     <motion.header
@@ -156,19 +151,24 @@ export function Navbar() {
             <span>{currentPreset.label}</span>
           </button>
 
-          {/* Day / Night Luxury Mode Switcher */}
+          {/* Clearly Visible Day / Night Luxury Mode Toggle Pill (All Screens: Mobile, Tablet, Desktop, 4K) */}
           <button
             type="button"
             onClick={handleToggleTheme}
             title={isLight ? t.nav.switchToDarkAria : t.nav.switchToLightAria}
             aria-label={isLight ? t.nav.switchToDarkAria : t.nav.switchToLightAria}
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors cursor-pointer sm:h-8 sm:w-8 ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-ui text-[11px] font-bold transition-all cursor-pointer sm:px-3 ${
               useLightNavbar
-                ? 'border-[#9A7222]/35 bg-[#EFE9DC] text-[#8E6312] hover:bg-[#E6DEC9]'
-                : 'border-[#DFB963]/32 bg-[#062018]/85 text-[#F4DC96] hover:border-[#DFB963]/70 hover:bg-[#0A3024]'
+                ? 'border-[#8A5F10]/45 bg-[#08241B] text-[#F4DC96] shadow-[0_4px_14px_rgba(8,36,27,0.2)] hover:bg-[#0D3628]'
+                : 'border-[#DFB963]/55 bg-[#DFB963]/16 text-[#F7E5AE] shadow-[0_0_16px_rgba(223,185,99,0.22)] hover:border-[#F4DC96] hover:bg-[#DFB963]/28'
             }`}
           >
-            {isLight ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
+            {isLight ? (
+              <Moon className="h-3.5 w-3.5 shrink-0 text-[#F4DC96]" />
+            ) : (
+              <Sun className="h-3.5 w-3.5 shrink-0 text-[#F4DC96]" />
+            )}
+            <span>{isLight ? t.nav.nightModeLabel : t.nav.dayModeLabel}</span>
           </button>
 
           <button

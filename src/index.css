@@ -594,6 +594,66 @@ html[data-theme="light"] a[href*="wa.me"].fixed {
   color: #F6F2E9 !important;
 }
 
+/* Instant Visual Feedback in Day Mode on Hero UI Cards & Scrollytelling Cards */
+html[data-theme="light"] .hero-top-badge {
+  background-color: rgba(250, 246, 238, 0.9) !important;
+  border-color: rgba(154, 114, 34, 0.45) !important;
+}
+
+html[data-theme="light"] .hero-top-badge span {
+  color: #7A520B !important;
+}
+
+html[data-theme="light"] .hero-stats-bar {
+  background: linear-gradient(155deg, rgba(255, 253, 248, 0.92) 0%, rgba(244, 238, 225, 0.94) 100%) !important;
+  border-color: rgba(154, 114, 34, 0.35) !important;
+  box-shadow: 0 18px 44px rgba(3, 19, 14, 0.28) !important;
+}
+
+html[data-theme="light"] .hero-stats-bar .text-gold-gradient {
+  background: linear-gradient(135deg, #7B5209 0%, #B4801E 48%, #694406 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+html[data-theme="light"] .hero-stats-bar .text-\[\#28D49E\] {
+  color: #0A6E4F !important;
+}
+
+html[data-theme="light"] .hero-stats-bar .text-\[\#F6F2E9\] {
+  color: #08241B !important;
+}
+
+html[data-theme="light"] .hero-stats-bar .text-\[\#C8DBD2\] {
+  color: #2D4C40 !important;
+}
+
+html[data-theme="light"] .stage-card-box {
+  background-color: rgba(255, 253, 248, 0.9) !important;
+  border-color: rgba(154, 114, 34, 0.4) !important;
+}
+
+html[data-theme="light"] .stage-card-box .text-\[\#F4DC96\] {
+  color: #7A520B !important;
+}
+
+html[data-theme="light"] .stage-card-box .text-\[\#E3ECE8\] {
+  color: #08241B !important;
+}
+
+html[data-theme="light"] .stage-card-box .text-\[\#28D49E\] {
+  color: #0A6E4F !important;
+}
+
+html[data-theme="light"] .stage-card-box .bg-\[\#03130E\]\/75 {
+  background-color: #EFE9DC !important;
+}
+
+html[data-theme="light"] .stage-card-box .text-\[\#A4BCB2\]\/55 {
+  color: rgba(45, 76, 64, 0.55) !important;
+}
+
 /* Frosted Translucent Arabic Display Headline for Scrollytelling (ZERO text-stroke) */
 .scrolly-frosted-word {
   color: rgba(246, 242, 233, 0.92);

@@ -118,15 +118,24 @@ export interface SiteTranslations {
     titlePrefix: string;
     titleHighlight: string;
     lead: string;
-    whatYouGetLabel: string;
-    whatYouGet: { title: string; desc: string }[];
-    valuesLabel: string;
+    forYouBadge: string;
+    valuesBadge: string;
+    zeroInventoryTag: string;
+    freeJoinTitle: string;
+    freeJoinDesc: string;
+    freeJoinPill: string;
+    storefrontTitle: string;
+    storefrontDesc: string;
+    storefrontPills: string[];
+    supportTitle: string;
+    supportPoints: string[];
+    valuesTitle: string;
     values: { title: string; desc: string }[];
     marketsLabel: string;
+    pilotHeadline: string;
+    eligibilityNote: string;
     comingSoonBadge: string;
     markets: string[];
-    eligibilityTitle: string;
-    eligibilityDesc: string;
     activeAccountsTitle: string;
     activeAccountsDesc: string;
   };
@@ -566,53 +575,51 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       titlePrefix: 'شراكة واضحة المعالم:',
       titleHighlight: 'ما لك وما عليك',
       lead: 'منظومة رسمية صُمّمت خصيصاً لصناع المحتوى والمؤثرين لتمكينهم من بناء أصل تجاري حقيقي دون أعباء تشغيلية.',
-      whatYouGetLabel: 'ما لك في المبادرة',
-      whatYouGet: [
-        {
-          title: 'انضمام مجاني بالكامل',
-          desc: '0$ رسوم تأسيس، و0 شراء شخصي إجباري للبدء في البرنامج وبناء حضورك التجاري.',
-        },
-        {
-          title: 'موقعك الشخصي الجاهز',
-          desc: 'متجر إلكتروني باسمك يتيح إبراز حتى 12 منتجاً مختاراً، مع 0 مخزون و0 شحن.',
-        },
-        {
-          title: 'لوحة تحكم فورية',
-          desc: 'متابعة شفافة ومباشرة للطلبات والمبيعات والعمولات ونمو الشبكة في أي وقت.',
-        },
-        {
-          title: 'الرحلات الدولية والرتب',
-          desc: 'فرص الترقيات القيادية والرحلات التحفيزية العالمية وصولاً إلى رتبة السفير الملكي (Royal Ambassador).',
-        },
-        {
-          title: 'توجيه مباشر مع محمود الكسار',
-          desc: 'إشراف عملي ومرافقة خطوة بخطوة لبناء خطة المحتوى وترتيب متجرك بأعلى احترافية.',
-        },
+      forYouBadge: 'ما لك',
+      valuesBadge: 'ما عليك (القيم المطلوبة)',
+      zeroInventoryTag: 'Zero Inventory',
+      freeJoinTitle: 'انضمام مجاني بالكامل',
+      freeJoinDesc:
+        'لا توجد أي رسوم تسجيل ولا 0 عمليات شراء شخصية مطلوبة للانضمام. تبدأ برأس مال صفري تماماً.',
+      freeJoinPill: '0$ رسوم تأسيس • 0 شراء إجباري',
+      storefrontTitle: 'موقعك الشخصي الجاهز (Link in Bio)',
+      storefrontDesc:
+        'تحصل على متجرك ورابطك الشخصي مجاناً فور القبول مع إمكانية اختيار حتى 12 منتجاً لإبرازها في واجهة متجرك بما يلائم محتواك. وتتولى DXN المخزون، الشحن، التوصيل، والتسعير تلقائياً.',
+      storefrontPills: [
+        'حتى 12 منتجاً بواجهتك',
+        '0 مخزون وشحن',
+        'حرية تامة بلا شروط جزائية',
       ],
-      valuesLabel: 'ما عليك — قيم الشراكة',
+      supportTitle: 'دعم متكامل وتوجيه مباشر',
+      supportPoints: [
+        'لوحة تحكم فورية لتتبع الزيارات والنقرات ومعدلات التحويل والمبيعات والأرباح.',
+        'فرص التأهل للرحلات الدولية التحفيزية والرتب القيادية حتى رتبة السفير الملكي (Royal Ambassador).',
+        'تدريب وتوجيه مباشر خطوة بخطوة مع محمود الكسار.',
+      ],
+      valuesTitle: 'الصدق، الشفافية، والمسؤولية',
       values: [
         {
-          title: 'الصدق والمصداقية',
-          desc: 'مشاركة تجربة حقيقية بعيداً عن المبالغة أو الوعود الوهمية.',
+          title: 'الصدق في التجربة',
+          desc: 'شارك ما تستخدمه وتؤمن به فعلاً.',
         },
         {
-          title: 'الشفافية الكاملة',
-          desc: 'توضيح طبيعة المنتجات وآلية الشراء والفرصة بوضوح أمام جمهورك.',
+          title: 'الشفافية',
+          desc: 'الإفصاح الواضح عن علاقتك بالبرنامج في منشوراتك.',
         },
         {
-          title: 'المسؤولية المهنية',
-          desc: 'تقديم محتوى راقٍ يليق بهويتك الرقمية وبقيمة علامة DXN العالمية.',
+          title: 'المسؤولية',
+          desc: 'الالتزام بدليل الممارسات المهنية المعتمد من DXN.',
         },
       ],
-      marketsLabel: 'الأسواق المتاحة حالياً',
-      comingSoonBadge: '«باقي الدول قريباً»',
+      marketsLabel: 'الأسواق المتاحة ومسارات القبول',
+      pilotHeadline: 'البرنامج التجريبي الرسمي (SMIP) لنخبة المؤثرين (+50 ألف متابع)',
+      eligibilityNote:
+        'يُشترط للقبول الرسمي في برنامج المؤثرين والحصول على رابط المتجر وجود 50,000 متابع على الأقل على إحدى المنصات.',
+      comingSoonBadge: 'باقي الدول قريباً',
       markets: ['الإمارات', 'السعودية', 'الكويت', 'قطر', 'البحرين', 'عُمان', 'الأردن'],
-      eligibilityTitle: 'شرط الحصول على رابط ومتجر المؤثرين (SMIP): +50,000 متابع',
-      eligibilityDesc:
-        'يُشترط للانضمام الرسمي إلى برنامج المؤثرين والحصول على رابط ومتجر المؤثرين المخصّص امتلاك 50,000 متابع فأكثر على إحدى منصات التواصل الاجتماعي، وذلك بعد مراجعة وموافقة الإدارة العليا.',
-      activeAccountsTitle: 'المسار الثاني: تدريبات خاصة لأصحاب الحسابات المتفاعلة (أقل من 50,000 متابع)',
+      activeAccountsTitle: 'مسار خاص بإشراف محمود الكسار',
       activeAccountsDesc:
-        'حتى لو كان عدد متابعيك أقل من 50,000 متابع لكن محتواك نوعي وتفاعلك حقيقي، نوفر لك مساراً خاصاً يتضمن تدريبات وتأهيلاً عملياً بإشراف محمود الكسار لتأسيس مشروعك مع DXN بغض النظر عن رابط المؤثرين.',
+        'عدد متابعيك أقل من 50 ألفاً لكن تفاعلك قوي؟ يتوفر مسار خاص للانضمام والتدريبات والتأهيل العملي لأصحاب الحسابات المتفاعلة بإشراف مباشر من محمود الكسار (بغض النظر عن رابط المؤثرين).',
     },
     store: {
       sectionLabel: 'متجرك الإلكتروني الجاهز',
@@ -1203,53 +1210,51 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       titlePrefix: 'Transparent Partnership:',
       titleHighlight: 'What You Get & What Matters',
       lead: 'An official framework engineered for content creators to build a genuine digital business asset without operational headaches.',
-      whatYouGetLabel: 'What You Receive',
-      whatYouGet: [
-        {
-          title: '100% Free Onboarding',
-          desc: '$0 setup fees and 0 mandatory personal purchases to join and launch your presence.',
-        },
-        {
-          title: 'Your Ready Personal Storefront',
-          desc: 'Curate up to 12 signature products in your own branded web storefront with 0 inventory and 0 shipping.',
-        },
-        {
-          title: 'Real-Time Dashboard',
-          desc: 'Transparent live tracking of orders, sales, commissions, and team expansion anytime.',
-        },
-        {
-          title: 'Global Travel & Leadership Ranks',
-          desc: 'Access international incentive trips and rank progression all the way to Royal Ambassador.',
-        },
-        {
-          title: 'Direct Mentorship with Mahmud Alkassar',
-          desc: 'Hands-on personal guidance from onboarding and product curation to crafting your content roadmap.',
-        },
+      forYouBadge: 'For You',
+      valuesBadge: 'Your Commitment (Core Values)',
+      zeroInventoryTag: 'Zero Inventory',
+      freeJoinTitle: '100% Free to Join',
+      freeJoinDesc:
+        'No registration fees and 0 mandatory personal purchases required to join. You launch with zero upfront capital.',
+      freeJoinPill: '$0 Setup Fees • 0 Mandatory Purchase',
+      storefrontTitle: 'Your Ready Personal Storefront (Link in Bio)',
+      storefrontDesc:
+        'Receive your branded storefront link free upon acceptance, with up to 12 curated products matched to your niche. DXN automatically handles inventory, fulfillment, shipping, and pricing.',
+      storefrontPills: [
+        'Up to 12 Featured Products',
+        '0 Inventory & Shipping',
+        'Full Freedom, Zero Penalties',
       ],
-      valuesLabel: 'Your Commitment — Core Values',
+      supportTitle: 'Full Support & Direct Mentorship',
+      supportPoints: [
+        'Real-time dashboard tracking visits, clicks, conversion rates, sales, and earnings.',
+        'Qualification pathways for international incentive trips and leadership ranks up to Royal Ambassador.',
+        'Step-by-step direct training and personal guidance with Mahmud Alkassar.',
+      ],
+      valuesTitle: 'Honesty, Transparency & Responsibility',
       values: [
         {
-          title: 'Honesty & Authenticity',
-          desc: 'Sharing real personal experiences without exaggeration or unrealistic promises.',
+          title: 'Authentic Experience',
+          desc: 'Share products you genuinely use and believe in.',
         },
         {
-          title: 'Full Transparency',
-          desc: 'Communicating product value, purchasing options, and program terms clearly.',
+          title: 'Transparency',
+          desc: 'Clearly disclose your program relationship across your posts.',
         },
         {
-          title: 'Professional Integrity',
-          desc: 'Delivering elevated content worthy of both your personal brand and DXN’s global reputation.',
+          title: 'Responsibility',
+          desc: 'Uphold DXN’s official professional code of ethics and standards.',
         },
       ],
-      marketsLabel: 'Currently Active Markets',
-      comingSoonBadge: '«More Countries Soon»',
+      marketsLabel: 'Active Markets & Admission Pathways',
+      pilotHeadline: 'Official SMIP Program for Elite Creators (50K+ Followers)',
+      eligibilityNote:
+        'Official admission to the Influencer Program and dedicated storefront link requires at least 50,000 followers on any social platform.',
+      comingSoonBadge: 'More Countries Soon',
       markets: ['UAE', 'Saudi Arabia', 'Kuwait', 'Qatar', 'Bahrain', 'Oman', 'Jordan'],
-      eligibilityTitle: 'Official SMIP Storefront Link Requirement: 50,000+ Followers',
-      eligibilityDesc:
-        'Qualifying for the official DXN Influencer Program (SMIP) and receiving the dedicated influencer storefront link requires at least 50,000 followers on any social media platform, subject to senior management review and approval.',
-      activeAccountsTitle: 'Second Track: Specialized Training for Growing Creators (Under 50K)',
+      activeAccountsTitle: 'Dedicated Track Mentored by Mahmud Alkassar',
       activeAccountsDesc:
-        'Even if your audience is under 50,000 followers, authentic high-engagement creators are welcome through a dedicated second track offering specialized mentorship and hands-on training with Mahmud Alkassar — independent of the official SMIP storefront link.',
+        'Under 50K followers but strong authentic engagement? A specialized onboarding and hands-on training pathway is available under direct mentorship from Mahmud Alkassar (independent of the SMIP storefront link).',
     },
     store: {
       sectionLabel: 'Your Turnkey E-Store',

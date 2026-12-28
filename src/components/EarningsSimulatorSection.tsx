@@ -99,11 +99,11 @@ export function EarningsSimulatorSection() {
           })}
         </div>
 
-        {/* Interactive USD ($) Income Simulator with Soft Ambient Aura */}
+        {/* Interactive USD ($) Income Simulator with GPU-Safe Breathing Ambient Aura */}
         <Reveal delay={0.1} className="relative">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-5 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_center,rgba(27,196,142,0.13),rgba(223,185,99,0.1)_50%,transparent_74%)]"
+            className="animate-luxury-breathe pointer-events-none absolute -inset-5 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_center,rgba(27,196,142,0.14),rgba(223,185,99,0.11)_50%,transparent_74%)]"
           />
           <div className="glass-emerald-strong rounded-3xl p-6 sm:p-8 md:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-12">

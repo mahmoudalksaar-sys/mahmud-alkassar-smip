@@ -194,11 +194,11 @@ export function TransformationProductsSection() {
           </div>
         </div>
 
-        {/* Featured Spotlight: Red Reishi (Ganoderma Lucidum) with Soft Ambient Aura */}
+        {/* Featured Spotlight: Red Reishi (Ganoderma Lucidum) with GPU-Safe Breathing Ambient Aura */}
         <Reveal delay={0.08} className="relative mb-11">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_center,rgba(223,185,99,0.14),rgba(27,196,142,0.08)_46%,transparent_74%)]"
+            className="animate-luxury-breathe pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_center,rgba(223,185,99,0.16),rgba(27,196,142,0.09)_46%,transparent_74%)]"
           />
           <div className="luxury-border-glow">
             <div className="luxury-border-inner overflow-hidden bg-gradient-to-bl from-[#082B20] via-[#051F17] to-[#03130E]">

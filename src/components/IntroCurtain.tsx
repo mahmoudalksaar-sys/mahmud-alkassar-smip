@@ -4,15 +4,11 @@ import { BRAND_CONFIG } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const SEQUENCE: { text: string; isArabic: boolean; isFinal?: boolean; duration: number }[] = [
-  { text: 'مرحباً', isArabic: true, duration: 360 },
-  { text: 'Hello', isArabic: false, duration: 170 },
-  { text: 'Merhaba', isArabic: false, duration: 170 },
-  { text: 'Bonjour', isArabic: false, duration: 170 },
-  { text: 'Hola', isArabic: false, duration: 170 },
-  { text: 'Ciao', isArabic: false, duration: 170 },
-  { text: 'Hallo', isArabic: false, duration: 170 },
-  { text: 'こんにちは', isArabic: false, duration: 190 },
-  { text: 'أهلاً بك', isArabic: true, isFinal: true, duration: 640 },
+  { text: 'مرحباً', isArabic: true, duration: 500 },
+  { text: 'Hello', isArabic: false, duration: 430 },
+  { text: 'Merhaba', isArabic: false, duration: 430 },
+  { text: 'Bonjour', isArabic: false, duration: 430 },
+  { text: 'أهلاً بك', isArabic: true, isFinal: true, duration: 780 },
 ];
 
 export function IntroCurtain({ onComplete }: { onComplete: () => void }) {
@@ -103,10 +99,10 @@ export function IntroCurtain({ onComplete }: { onComplete: () => void }) {
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.text}
-                initial={{ opacity: 0, y: 18, scale: 0.94, filter: 'blur(6px)' }}
-                animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: -14, scale: 1.03, filter: 'blur(4px)' }}
-                transition={{ duration: current.isFinal ? 0.32 : 0.14, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -10, scale: 1.02 }}
+                transition={{ duration: current.isFinal ? 0.34 : 0.2, ease: [0.22, 1, 0.36, 1] }}
                 className="text-center"
               >
                 <span

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { ThemeProvider } from './theme/ThemeContext';
 import { IntroCurtain } from './components/IntroCurtain';
@@ -8,18 +8,56 @@ import { ScrollytellingStage } from './components/ScrollytellingStage';
 import { LuxuryMarquee } from './components/LuxuryMarquee';
 import { LuxuryDivider } from './components/LuxuryDivider';
 import { CreatorFitSection } from './components/CreatorFitSection';
-import { TransformationProductsSection } from './components/TransformationProductsSection';
-import { SmipProgramSection } from './components/SmipProgramSection';
-import { StoreShowcaseSection } from './components/StoreShowcaseSection';
-import { EarningsSimulatorSection } from './components/EarningsSimulatorSection';
-import { RoadmapAboutSection } from './components/RoadmapAboutSection';
-import { FaqApplySection } from './components/FaqApplySection';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { ScrollToTopRing } from './components/ScrollToTopRing';
 import { FloatingChapterRail } from './components/FloatingChapterRail';
 import { MobileBottomDock } from './components/MobileBottomDock';
-import { ExecutiveBriefModal } from './components/ExecutiveBriefModal';
-import { AdminInvitePage } from './components/AdminInvitePage';
+
+// Code-split below-the-fold sections & modals for faster First Contentful Paint
+const TransformationProductsSection = lazy(() =>
+  import('./components/TransformationProductsSection').then((m) => ({
+    default: m.TransformationProductsSection,
+  })),
+);
+const SmipProgramSection = lazy(() =>
+  import('./components/SmipProgramSection').then((m) => ({
+    default: m.SmipProgramSection,
+  })),
+);
+const StoreShowcaseSection = lazy(() =>
+  import('./components/StoreShowcaseSection').then((m) => ({
+    default: m.StoreShowcaseSection,
+  })),
+);
+const EarningsSimulatorSection = lazy(() =>
+  import('./components/EarningsSimulatorSection').then((m) => ({
+    default: m.EarningsSimulatorSection,
+  })),
+);
+const RoadmapAboutSection = lazy(() =>
+  import('./components/RoadmapAboutSection').then((m) => ({
+    default: m.RoadmapAboutSection,
+  })),
+);
+const FaqApplySection = lazy(() =>
+  import('./components/FaqApplySection').then((m) => ({
+    default: m.FaqApplySection,
+  })),
+);
+const ExecutiveBriefModal = lazy(() =>
+  import('./components/ExecutiveBriefModal').then((m) => ({
+    default: m.ExecutiveBriefModal,
+  })),
+);
+const AdminInvitePage = lazy(() =>
+  import('./components/AdminInvitePage').then((m) => ({
+    default: m.AdminInvitePage,
+  })),
+);
+
+function SectionPlaceholder() {
+  return <div className="min-h-[320px] w-full" aria-hidden="true" />;
+}
 
 function hasSeenIntro(): boolean {
   try {
@@ -32,6 +70,12 @@ function hasSeenIntro(): boolean {
 export default function App() {
   const [introDone, setIntroDone] = useState<boolean>(() => hasSeenIntro());
   const [briefOpen, setBriefOpen] = useState(false);
+  const [briefRequested, setBriefRequested] = useState(false);
+
+  const openBrief = () => {
+    setBriefRequested(true);
+    setBriefOpen(true);
+  };
 
   // Dedicated private VIP Google Meet Invitation panel route (/invite)
   const isInviteRoute =
@@ -39,7 +83,11 @@ export default function App() {
     (window.location.pathname === '/invite' || window.location.pathname === '/invite/');
 
   if (isInviteRoute) {
-    return <AdminInvitePage />;
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#03130E]" />}>
+        <AdminInvitePage />
+      </Suspense>
+    );
   }
 
   return (
@@ -50,7 +98,7 @@ export default function App() {
 
           <BrandCursor />
           <Navbar />
-          <FloatingChapterRail onOpenBrief={() => setBriefOpen(true)} />
+          <FloatingChapterRail onOpenBrief={openBrief} />
 
           <main className="main-site-flow">
             <ScrollytellingStage />
@@ -61,26 +109,44 @@ export default function App() {
               className="relative z-30 -mt-[100dvh] overflow-x-clip rounded-t-[28px] border-t border-[#DFB963]/32 bg-[#03130E] shadow-[0_-32px_96px_rgba(2,12,9,0.96)] sm:rounded-t-[40px]"
             >
               <LuxuryMarquee />
-              <CreatorFitSection onOpenBrief={() => setBriefOpen(true)} />
+              <CreatorFitSection onOpenBrief={openBrief} />
               <LuxuryDivider />
-              <TransformationProductsSection />
-              <LuxuryDivider />
-              <SmipProgramSection />
-              <LuxuryDivider />
-              <StoreShowcaseSection />
-              <LuxuryDivider />
-              <EarningsSimulatorSection />
-              <LuxuryDivider />
-              <RoadmapAboutSection />
-              <LuxuryDivider />
-              <FaqApplySection onOpenBrief={() => setBriefOpen(true)} />
+              <Suspense fallback={<SectionPlaceholder />}>
+                <div className="cv-section">
+                  <TransformationProductsSection />
+                </div>
+                <LuxuryDivider />
+                <div className="cv-section">
+                  <SmipProgramSection />
+                </div>
+                <LuxuryDivider />
+                <div className="cv-section">
+                  <StoreShowcaseSection />
+                </div>
+                <LuxuryDivider />
+                <div className="cv-section">
+                  <EarningsSimulatorSection />
+                </div>
+                <LuxuryDivider />
+                <div className="cv-section">
+                  <RoadmapAboutSection />
+                </div>
+                <LuxuryDivider />
+                <div className="cv-section">
+                  <FaqApplySection onOpenBrief={openBrief} />
+                </div>
+              </Suspense>
             </div>
           </main>
 
           <FloatingWhatsApp />
           <ScrollToTopRing />
           <MobileBottomDock />
-          <ExecutiveBriefModal open={briefOpen} onClose={() => setBriefOpen(false)} />
+          {briefRequested && (
+            <Suspense fallback={null}>
+              <ExecutiveBriefModal open={briefOpen} onClose={() => setBriefOpen(false)} />
+            </Suspense>
+          )}
         </div>
       </LanguageProvider>
     </ThemeProvider>

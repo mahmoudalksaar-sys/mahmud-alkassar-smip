@@ -15,6 +15,7 @@ import {
 import { useLanguage } from '../i18n/LanguageContext';
 import { AnimatedCounter } from './AnimatedCounter';
 import { Reveal } from './Reveal';
+import { SmoothImage } from './SmoothImage';
 import { triggerHaptic } from '../utils/haptics';
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 
@@ -224,11 +225,11 @@ export function StoreShowcaseSection() {
             onKeyDown={(e) => e.key === 'Enter' && setZoomed(true)}
             className="group relative cursor-pointer overflow-hidden rounded-2xl border border-[#DFB963]/16 bg-[#03130E]"
           >
-            <img
-              src="/products/store-preview.jpg"
+            <SmoothImage
+              src="/products/store-preview.webp"
               alt={st.storeImgAlt}
+              wrapperClassName="w-full"
               className="w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-              loading="lazy"
             />
             <div className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-[#03130E]/65 via-transparent to-transparent p-4 opacity-90 transition-opacity group-hover:opacity-100">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F6F2E9]/25 bg-[#03130E]/80 px-3.5 py-1.5 font-ui text-xs font-semibold text-[#F6F2E9] backdrop-blur-md">
@@ -289,7 +290,7 @@ export function StoreShowcaseSection() {
               initial={{ scale: 0.92, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.92, opacity: 0 }}
-              src="/products/store-preview.jpg"
+              src="/products/store-preview.webp"
               alt={st.storeZoomAlt}
               onClick={(e) => e.stopPropagation()}
               className="max-h-[88vh] max-w-[95vw] rounded-2xl border border-[#DFB963]/30 object-contain shadow-2xl"

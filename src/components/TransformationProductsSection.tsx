@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TiltCard } from './TiltCard';
+import { SmoothImage } from './SmoothImage';
 import { Reveal } from './Reveal';
 import { triggerHaptic } from '../utils/haptics';
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
@@ -208,11 +209,10 @@ export function TransformationProductsSection() {
             <div className="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
               <div className="lg:col-span-5">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#DFB963]/30 bg-[#03130E]">
-                  <img
-                    src="/products/red-reishi.jpg"
+                  <SmoothImage
+                    src="/products/red-reishi.webp"
                     alt="Ganoderma Lucidum Red Reishi"
                     className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                    loading="lazy"
                   />
                   <div
                     className={`absolute top-3 inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/40 bg-[#03130E]/88 px-3 py-1 ${
@@ -291,11 +291,10 @@ export function TransformationProductsSection() {
                 >
                 <div className="flex h-full flex-col p-3.5">
                   <div className="relative mb-4 aspect-square overflow-hidden rounded-xl bg-[#03130E]">
-                    <img
+                    <SmoothImage
                       src={product.image}
                       alt={product.name}
                       className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                      loading="lazy"
                     />
                     <span
                       className={`absolute top-2.5 rounded-full border border-[#DFB963]/28 bg-[#03130E]/88 px-2.5 py-1 font-ui text-[10px] font-semibold text-[#F4DC96] ${

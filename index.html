@@ -11,8 +11,27 @@
     <meta name="theme-color" content="#03130E" />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+    <link rel="icon" type="image/webp" href="/logo.webp" />
     <link rel="apple-touch-icon" href="/logo.jpg" />
+
+    <!-- Instant Preload: Brand Logo + First Hero Frame (Device-Aware) -->
+    <link rel="preload" as="image" type="image/webp" href="/logo.webp" fetchpriority="high" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/frames-mobile/frame_001.webp?v=2"
+      media="(max-width: 899px) and (orientation: portrait)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/frames/frame_001.webp?v=2"
+      media="(min-width: 900px), (orientation: landscape)"
+      fetchpriority="high"
+    />
 
     <!-- Canonical & Open Graph -->
     <link rel="canonical" href="https://smip.mkdxn1.com/" />

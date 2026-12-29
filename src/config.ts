@@ -7,7 +7,7 @@ export const BRAND_CONFIG = {
   whatsappNumber: '905350167355',
   whatsappDisplay: '+90 535 016 7355',
   email: 'mk@mkdxn1.com',
-  logoPath: '/logo.jpg',
+  logoPath: '/logo.webp',
   sponsorCode: '826622139',
   dxnRegistrationUrl: 'https://eworld.dxn2u.com/r/?c=826622139&l=ar',
   certificatesUrl:

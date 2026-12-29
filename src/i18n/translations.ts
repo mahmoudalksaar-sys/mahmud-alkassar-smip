@@ -552,7 +552,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           name: 'قهوة لينجزي 3 في 1',
           subtitle: 'DXN Lingzhi Coffee 3 in 1',
           category: 'مشروبات يومية',
-          image: '/products/lingzhi-3in1.jpg',
+          image: '/products/lingzhi-3in1.webp',
           summary:
             'مزيج قهوة غني بمستخلص الفطر الريشي (الجانوديرما) يمنحك كوبك الصباحي المعتاد بطابع صحي متوازن وسريع التحضير.',
           highlights: [
@@ -570,7 +570,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           name: 'قهوة لينجزي السوداء',
           subtitle: 'DXN Lingzhi Black Coffee',
           category: 'بدون سكر مضاف',
-          image: '/products/lingzhi-black.jpg',
+          image: '/products/lingzhi-black.webp',
           summary:
             'قهوة سوداء نقية مدعّمة بمستخلص الجانوديرما دون سكر مضاف، خيار مثالي لمحبي القهوة المركّزة وأنماط الحياة الرياضية.',
           highlights: [
@@ -588,7 +588,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           name: 'صابون جانوزي الطبيعي',
           subtitle: 'DXN Ganozhi Soap',
           category: 'العناية بالبشرة',
-          image: '/products/ganozhi-soap.jpg',
+          image: '/products/ganozhi-soap.webp',
           summary:
             'صابون لطيف غني بمستخلص الجانوديرما وزيت النخيل لتنظيف البشرة بنعومة والحفاظ على نضارتها اليومية.',
           highlights: [
@@ -606,7 +606,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           name: 'سبيرولينا DXN',
           subtitle: 'DXN Spirulina',
           category: 'مكملات غذائية',
-          image: '/products/spirulina.jpg',
+          image: '/products/spirulina.webp',
           summary:
             'طحالب خضراء مزرقة طبيعية تُعرف عالمياً بكونها غذاءً متكاملاً غنياً بالبروتين والفيتامينات والمعادن الأساسية.',
           highlights: [
@@ -1302,7 +1302,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           name: 'Lingzhi Coffee 3 in 1',
           subtitle: 'DXN Lingzhi Coffee 3 in 1',
           category: 'Daily Beverages',
-          image: '/products/lingzhi-3in1.jpg',
+          image: '/products/lingzhi-3in1.webp',
           summary:
             'Smooth instant coffee enriched with Ganoderma extract — turning an everyday morning cup into a balanced wellness ritual.',
           highlights: [
@@ -1320,7 +1320,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           name: 'Lingzhi Black Coffee',
           subtitle: 'DXN Lingzhi Black Coffee',
           category: 'No Added Sugar',
-          image: '/products/lingzhi-black.jpg',
+          image: '/products/lingzhi-black.webp',
           summary:
             'Pure black coffee infused with Ganoderma extract and zero added sugar — tailored for fitness enthusiasts and focused creators.',
           highlights: [
@@ -1338,7 +1338,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           name: 'Ganozhi Natural Soap',
           subtitle: 'DXN Ganozhi Soap',
           category: 'Skincare',
-          image: '/products/ganozhi-soap.jpg',
+          image: '/products/ganozhi-soap.webp',
           summary:
             'Gentle daily cleansing bar formulated with Ganoderma extract and palm oil to keep skin clean, soft, and refreshed.',
           highlights: [
@@ -1356,7 +1356,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           name: 'DXN Spirulina',
           subtitle: 'DXN Spirulina',
           category: 'Supplements',
-          image: '/products/spirulina.jpg',
+          image: '/products/spirulina.webp',
           summary:
             'Natural blue-green microalgae celebrated globally as a nutrient-dense whole food rich in plant protein, vitamins, and minerals.',
           highlights: [

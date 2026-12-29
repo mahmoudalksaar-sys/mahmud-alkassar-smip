@@ -160,9 +160,12 @@ export function ScrollytellingStage() {
     const basePath = isPortraitMobile ? '/frames-mobile' : '/frames';
     let cancelled = false;
 
-    const loadSingle = (idx: number) => {
+    const loadSingle = (idx: number, priority: 'high' | 'low' | 'auto' = 'auto') => {
       const img = new Image();
       img.decoding = 'async';
+      if ('fetchPriority' in img) {
+        (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority = priority;
+      }
       img.src = `${basePath}/frame_${padFrame(idx + 1)}.webp?v=2`;
       img.onload = () => {
         if (cancelled) return;
@@ -181,31 +184,54 @@ export function ScrollytellingStage() {
       };
     };
 
-    loadSingle(0);
-    for (let i = 6; i < TOTAL_FRAMES; i += 6) {
-      loadSingle(i);
+    // Priority 1: Instant first frame + progressive keyframes every 4 frames (30 smooth anchors across full scroll)
+    loadSingle(0, 'high');
+    for (let i = 4; i < TOTAL_FRAMES; i += 4) {
+      loadSingle(i, 'auto');
     }
 
+    // Priority 2: Fill remaining in-between frames during idle cycles without blocking scroll or UI thread
     let cursor = 1;
+    let idleHandle: number | null = null;
+    const winWithIdle = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    const scheduleNext = (fn: () => void, delayMs: number) => {
+      if (typeof winWithIdle.requestIdleCallback === 'function') {
+        idleHandle = winWithIdle.requestIdleCallback(fn, { timeout: delayMs + 80 });
+      } else {
+        idleHandle = window.setTimeout(fn, delayMs);
+      }
+    };
+
     const loadNextBatch = () => {
       if (cancelled) return;
       let count = 0;
-      while (cursor < TOTAL_FRAMES && count < 10) {
-        if (cursor % 6 !== 0) {
-          loadSingle(cursor);
+      while (cursor < TOTAL_FRAMES && count < 8) {
+        if (cursor % 4 !== 0) {
+          loadSingle(cursor, 'low');
           count++;
         }
         cursor++;
       }
       if (cursor < TOTAL_FRAMES) {
-        window.setTimeout(loadNextBatch, 28);
+        scheduleNext(loadNextBatch, 32);
       }
     };
-    const batchTimer = window.setTimeout(loadNextBatch, 45);
+    const batchTimer = window.setTimeout(() => scheduleNext(loadNextBatch, 40), 120);
 
     return () => {
       cancelled = true;
       window.clearTimeout(batchTimer);
+      if (idleHandle !== null) {
+        if (typeof winWithIdle.cancelIdleCallback === 'function') {
+          winWithIdle.cancelIdleCallback(idleHandle);
+        } else {
+          window.clearTimeout(idleHandle);
+        }
+      }
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
   }, []);

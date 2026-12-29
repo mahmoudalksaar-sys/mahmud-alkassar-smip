@@ -1401,3 +1401,42 @@ input[type="range"].luxury-slider::-moz-range-thumb {
   background: linear-gradient(180deg, #0E7C5B, #DFB963);
   border-radius: 999px;
 }
+
+/* ============================================================================
+   PERFORMANCE: Smooth Image Skeleton Shimmer & Offscreen Content Visibility
+   ============================================================================ */
+@keyframes smooth-img-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.smooth-img-skeleton {
+  background: linear-gradient(
+    110deg,
+    rgba(6, 32, 24, 0.92) 25%,
+    rgba(223, 185, 99, 0.14) 50%,
+    rgba(6, 32, 24, 0.92) 75%
+  );
+  background-size: 200% 100%;
+  animation: smooth-img-shimmer 1.6s ease-in-out infinite;
+}
+
+html.light .smooth-img-skeleton {
+  background: linear-gradient(
+    110deg,
+    rgba(232, 224, 210, 0.9) 25%,
+    rgba(255, 252, 245, 0.95) 50%,
+    rgba(232, 224, 210, 0.9) 75%
+  );
+  background-size: 200% 100%;
+}
+
+/* Isolate off-screen section layout & paint until approaching viewport */
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

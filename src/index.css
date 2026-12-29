@@ -1502,10 +1502,9 @@ html.light .smooth-img-skeleton {
   background-size: 200% 100%;
 }
 
-/* Isolate off-screen section layout & paint until approaching viewport */
+/* Keep section layout paint-isolated without distorting anchor scroll heights */
 .cv-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
+  contain: style;
 }
 
 /* Royal Pilot Eligibility Inner Frame (Section 02 Row 3) */

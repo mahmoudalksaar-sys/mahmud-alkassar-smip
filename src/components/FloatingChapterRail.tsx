@@ -19,52 +19,66 @@ export function FloatingChapterRail({ onOpenBrief }: FloatingChapterRailProps) {
   const [activeId, setActiveId] = useState(chapters[0]?.id ?? 'transformation');
 
   useEffect(() => {
-    const onScroll = () => {
+    let rafId: number | null = null;
+
+    const updateState = () => {
+      rafId = null;
       const sheet = document.getElementById('main-content-sheet');
       if (sheet) {
         setVisible(sheet.getBoundingClientRect().top <= window.innerHeight * 0.45);
       } else {
         setVisible(window.scrollY > window.innerHeight * 3);
       }
+
+      // Dynamically query live chapter elements (works seamlessly with React.lazy!)
+      const anchorY = window.innerHeight * 0.32;
+      let currentId = chapters[0]?.id ?? 'transformation';
+      for (const ch of chapters) {
+        const el = document.getElementById(ch.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorY) {
+          currentId = ch.id;
+        }
+      }
+      // If user is near the very bottom of the page, highlight the last chapter
+      if (
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40 &&
+        chapters.length > 0
+      ) {
+        currentId = chapters[chapters.length - 1].id;
+      }
+
+      setActiveId((prev) => (prev === currentId ? prev : currentId));
+    };
+
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateState);
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateState();
+    // Re-sync once lazy sections finish hydrating
+    const syncTimer = window.setTimeout(updateState, 600);
 
-  useEffect(() => {
-    const elements = chapters
-      .map((c) => document.getElementById(c.id))
-      .filter((el): el is HTMLElement => Boolean(el));
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntries = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visibleEntries[0]?.target.id) {
-          setActiveId(visibleEntries[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-28% 0px -48% 0px',
-        threshold: [0.05, 0.25, 0.5],
-      },
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      window.clearTimeout(syncTimer);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, [chapters]);
 
   const jumpTo = (id: string) => {
     triggerHaptic(8);
+    setActiveId(id);
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const navOffset = 82;
+      const top = Math.max(0, window.scrollY + el.getBoundingClientRect().top - navOffset);
+      window.scrollTo({ top, behavior: 'smooth' });
     }
   };
 

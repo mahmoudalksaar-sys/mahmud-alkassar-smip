@@ -152,6 +152,34 @@ html[lang="en"] {
   box-shadow: inset 0 1px 0 rgba(244, 220, 150, 0.24), 0 12px 28px rgba(0, 0, 0, 0.36);
 }
 
+/* Two Income Streams Comparison Cards (Dark & Light Mode Luxury Contrast Pair) */
+.earnings-stream-light-card {
+  background: linear-gradient(155deg, rgba(14, 56, 42, 0.9) 0%, rgba(6, 28, 20, 0.97) 100%);
+  border: 1px solid rgba(40, 212, 158, 0.34);
+  box-shadow: inset 0 1px 0 rgba(140, 245, 208, 0.14), 0 14px 36px rgba(0, 0, 0, 0.26);
+}
+
+.earnings-stream-rich-card {
+  background: linear-gradient(148deg, #072219 0%, #03120D 62%, #0C2A1F 100%);
+  border: 1.5px solid rgba(223, 185, 99, 0.48);
+  box-shadow: inset 0 1px 0 rgba(244, 220, 150, 0.2), 0 18px 42px rgba(0, 0, 0, 0.36);
+}
+
+.earnings-stream-rich-card .earnings-rich-label {
+  color: #DFB963;
+}
+
+.earnings-stream-rich-card .earnings-rich-headline {
+  background: linear-gradient(135deg, #F7E5AE 0%, #DFB963 48%, #C6983A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.earnings-stream-rich-card .earnings-rich-desc {
+  color: #DCE7E1;
+}
+
 /* =====================================================================
    ROYAL BESPOKE LUXURY BUTTON SYSTEM (Sculpted 24K Gold & Imperial Emerald)
    ===================================================================== */
@@ -1199,6 +1227,45 @@ html[data-theme="light"] #main-content-sheet .text-gold-gradient {
   -webkit-background-clip: text !important;
   background-clip: text !important;
   color: transparent !important;
+}
+
+/* Two Income Streams Comparison Cards in Day Mode:
+   Card 1 = Crisp Warm Ivory + Deep Emerald | Card 2 = Royal Obsidian-Emerald + Champagne Gold */
+html[data-theme="light"] #main-content-sheet .earnings-stream-light-card {
+  background: linear-gradient(155deg, #FFFFFF 0%, #FAF6EC 100%) !important;
+  border-color: rgba(154, 114, 34, 0.28) !important;
+  box-shadow: 0 14px 34px rgba(8, 36, 27, 0.08) !important;
+}
+
+html[data-theme="light"] #main-content-sheet .earnings-stream-rich-card {
+  background: linear-gradient(148deg, #082A1E 0%, #041711 65%, #0B3124 100%) !important;
+  border-color: rgba(223, 185, 99, 0.56) !important;
+  box-shadow: inset 0 1px 0 rgba(244, 220, 150, 0.22), 0 18px 42px rgba(4, 23, 17, 0.22) !important;
+}
+
+html[data-theme="light"] #main-content-sheet .earnings-stream-rich-card .earnings-rich-label {
+  color: #F4DC96 !important;
+}
+
+html[data-theme="light"] #main-content-sheet .earnings-stream-rich-card .earnings-rich-headline {
+  background: linear-gradient(135deg, #FAF0C7 0%, #E6C166 52%, #DFB963 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+html[data-theme="light"] #main-content-sheet .earnings-stream-rich-card .earnings-rich-desc {
+  color: #E3ECE8 !important;
+}
+
+html[data-theme="light"] #main-content-sheet .earnings-stream-rich-card .earnings-rich-icon {
+  background-color: rgba(223, 185, 99, 0.16) !important;
+  border-color: rgba(223, 185, 99, 0.45) !important;
+  color: #F4DC96 !important;
+}
+
+html[data-theme="light"] #main-content-sheet .earnings-stream-rich-card .earnings-rich-icon svg {
+  color: #F4DC96 !important;
 }
 
 /* Form Inputs, Selects & Options in Day Mode */

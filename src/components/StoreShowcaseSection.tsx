@@ -11,7 +11,10 @@ import {
   Sparkles,
   BadgeCheck,
   RotateCcw,
+  FileText,
+  ExternalLink,
 } from 'lucide-react';
+import { BRAND_CONFIG } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
 import { AnimatedCounter } from './AnimatedCounter';
 import { Reveal } from './Reveal';
@@ -108,9 +111,23 @@ export function StoreShowcaseSection() {
               </p>
               <p className="mt-1 font-body text-[11px] text-[#A4BCB2]">{st.healthSkusSub}</p>
             </div>
-            <p className="col-span-2 text-center font-body text-[11px] text-[#A4BCB2]/80">
-              {st.investorNote}
-            </p>
+            <div className="col-span-2">
+              <a
+                href={BRAND_CONFIG.investorPresentationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col items-center justify-center gap-1 rounded-2xl border border-[#DFB963]/24 bg-[#062018]/72 px-4 py-2.5 text-center font-body text-[11.5px] leading-relaxed text-[#C8DBD2] transition-all hover:border-[#DFB963]/55 hover:text-[#F4DC96]"
+              >
+                <span className="inline-flex items-center justify-center gap-1.5">
+                  <FileText className="h-3.5 w-3.5 shrink-0 text-[#DFB963]" />
+                  <span>{st.investorNote}</span>
+                </span>
+                <span className="inline-flex items-center gap-1 font-ui text-[11px] font-bold text-[#F4DC96] underline decoration-[#DFB963]/50 underline-offset-4 group-hover:text-[#F7E5AE]">
+                  <span>{st.investorSourceLinkLabel}</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" />
+                </span>
+              </a>
+            </div>
           </div>
         </Reveal>
 

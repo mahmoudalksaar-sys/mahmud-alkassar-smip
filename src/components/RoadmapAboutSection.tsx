@@ -7,6 +7,7 @@ import {
   ExternalLink,
   Award,
   Globe2,
+  FileText,
 } from 'lucide-react';
 import { BRAND_CONFIG } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -260,6 +261,22 @@ export function RoadmapAboutSection() {
                   {rm.counters.healthSkusLabel}
                 </p>
               </div>
+            </div>
+
+            <div className="flex justify-center">
+              <a
+                href={BRAND_CONFIG.investorPresentationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#DFB963]/24 bg-[#03130E]/70 px-3.5 py-1.5 text-center font-body text-[11px] text-[#C8DBD2] transition-all hover:border-[#DFB963]/55 hover:text-[#F4DC96]"
+              >
+                <FileText className="h-3.5 w-3.5 shrink-0 text-[#DFB963]" />
+                <span>{t.store.investorNote}</span>
+                <span className="inline-flex items-center gap-1 font-ui font-bold text-[#F4DC96] underline decoration-[#DFB963]/50 underline-offset-4 group-hover:text-[#F7E5AE]">
+                  <span>{t.store.investorSourceLinkLabel}</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" />
+                </span>
+              </a>
             </div>
           </div>
         </Reveal>

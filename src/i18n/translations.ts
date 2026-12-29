@@ -149,6 +149,7 @@ export interface SiteTranslations {
     healthSkusLabel: string;
     healthSkusSub: string;
     investorNote: string;
+    investorSourceLinkLabel: string;
     zoomBtn: string;
     zoomHint: string;
     storeImgAlt: string;
@@ -183,6 +184,11 @@ export interface SiteTranslations {
     commissionLabel: string;
     commissionDesc: string;
     twoStreamsBadge: string;
+    twoStreamsHeading: string;
+    streamCards: {
+      retail: { label: string; headline: string; desc: string };
+      plan: { label: string; headline: string; desc: string };
+    };
     pillars: { badge: string; title: string; desc: string }[];
     calcBadge: string;
     calcTitle: string;
@@ -416,7 +422,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       ctaSecondary: 'احسب عائدك المتوقع',
       stats: {
         zeroLabel: 'شراء إجباري أو رسوم',
-        commissionLabel: 'من ربح التجزئة + عمولات حتى 71%',
+        commissionLabel: 'عمولة تصل إلى 37% وفق الخطة المعتمدة',
         minutesValue: '3 دقائق',
         minutesLabel: 'للتقديم • التحقق خلال 24 ساعة',
       },
@@ -476,8 +482,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         '192 صنفاً صحياً ومكملاً',
         'شهادات ISO 9001 • 14001 • 22716',
         '0$ رسوم تأسيس وشراء إجباري',
-        '80% من ربح التجزئة',
-        'عمولة فريق 37% وتصل 71% مع العلاوات',
+        'ربح مباشر بالتجزئة دون شرط 100 PV',
+        'عمولة تصل إلى 37% وفق الخطة المعتمدة',
         'عالم واحد، سوق واحدة • One World One Market',
       ],
     },
@@ -706,7 +712,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       globalSkusSub: 'متنوعة بين المشروبات والعناية والغذاء',
       healthSkusLabel: 'صنفاً صحياً ومكملاً',
       healthSkusSub: 'منتجات صحية ومكملات غذائية معتمدة',
-      investorNote: '* الأرقام وفق عرض شركة DXN للمستثمرين للربع الثاني من السنة المالية 2027.',
+      investorNote: '* الأرقام وفق عرض شركة DXN للمستثمرين للربع الثاني من السنة المالية 2027 (ص\u00A08).',
+      investorSourceLinkLabel: 'فتح ملف المصدر (PDF)',
       zoomBtn: 'تكبير المعاينة',
       zoomHint: 'اضغط لتكبير لقطة المتجر الحقيقية',
       storeImgAlt: 'نموذج حقيقي لمتجر المؤثر الإلكتروني في DXN',
@@ -752,67 +759,80 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       leadRest:
         '— نظام شفاف يفصل بين الربح المباشر من التجزئة وبين عمولات ومكافآت بناء الشبكة وفق الخطة المعتمدة.',
       leadParagraph:
-        'أرباح متنامية مع نمو المبيعات وتوسّع نشاطك التجاري. يجمع البرنامج بين 80% من ربح التجزئة المباشر وبين عمولات الفريق التي تصل إلى 37% وحتى 71% مع العلاوات والحوافز وفق الخطة المالية المعتمدة.',
-      retailJewelSub: 'ربح مباشر من كل طلب تجزئة',
-      retailJewelTitle: '80% من ربح التجزئة',
+        'أرباح متنامية مع نمو المبيعات وتوسّع نشاطك التجاري. يجمع البرنامج بين فرص الربح بالتجزئة وعمولات بناء شبكة العمل والحوافز وفق الخطة المعتمدة.',
+      retailJewelSub: 'أرباح البيع بالتجزئة عبر الرابط الشخصي',
+      retailJewelTitle: 'دون شرط 100 PV',
       retailJewelDesc:
-        'الفرق بين سعر التجزئة وسعر العضو على كل طلب مباشر عبر رابط متجرك الشخصي — بدون اشتراط 100 PV شهرياً.',
-      teamJewelSub: 'الخطة المالية الرسمية لشركة DXN',
-      teamJewelTitle: 'عمولة فريق حتى 37% وتصل 71%',
+        'لا يُشترط تحقيق 100 PV شهرياً للاستفادة من أرباح البيع بالتجزئة عبر الرابط الشخصي.',
+      teamJewelSub: 'عمولات ومكافآت الخطة التسويقية الاعتيادية',
+      teamJewelTitle: '100 PV شهرياً',
       teamJewelDesc:
-        'عمولة الفريق تصل إلى 37% ويمكن أن تصل حتى 71% مع العلاوات والحوافز القيادية حسب الخطة المالية المعتمدة من DXN.',
+        'يشترط تحقيق التأهيل الشخصي الشهري البالغ 100 PV وفق شروط الخطة التسويقية المعتمدة.',
       commissionSub: 'الخطة التسويقية الرسمية لشركة DXN',
       commissionUpTo: 'تصل إلى',
-      commissionLabel: 'عمولة فريق حتى 37% وتصل 71%',
+      commissionLabel: 'عمولة تصل إلى 37%',
       commissionDesc:
-        'تخضع نسب العمولات والعلاوات للخطة المالية الرسمية لشركة DXN، وتعتمد الأرباح الفعلية على الجهد الجماعي وحجم المبيعات.',
+        'تخضع نسب العمولات للخطة التسويقية الرسمية لشركة DXN، وتعتمد الأرباح الفعلية على الجهد الجماعي وحجم المبيعات.',
       twoStreamsBadge: 'مصدران للأرباح بشروط مختلفة',
+      twoStreamsHeading: 'مصدران للأرباح بشروط مختلفة',
+      streamCards: {
+        retail: {
+          label: 'أرباح البيع بالتجزئة عبر الرابط الشخصي',
+          headline: 'دون شرط 100 PV',
+          desc: 'لا يُشترط تحقيق 100 PV شهرياً للاستفادة من أرباح البيع بالتجزئة عبر الرابط الشخصي.',
+        },
+        plan: {
+          label: 'عمولات ومكافآت الخطة التسويقية الاعتيادية',
+          headline: '100 PV شهرياً',
+          desc: 'يشترط تحقيق التأهيل الشخصي الشهري البالغ 100 PV وفق شروط الخطة التسويقية المعتمدة. وكونك مؤثراً، يمكنك تحقيق التأهيل الشهري من مشتريات جمهورك المؤهلة عبر رابطك الشخصي، دون اشتراط شراء شخصي.',
+        },
+      },
       pillars: [
         {
-          badge: '80% من الربح • بدون شرط 100 PV',
+          badge: 'دون شرط 100 PV',
           title: 'الربح بالتجزئة',
-          desc: 'تربح 80% من ربح التجزئة (الفرق بين سعر التجزئة وسعر العضو) على كل طلب عبر رابطك الشخصي، وتختلف قيمته بحسب المنتج والسوق — دون اشتراط تحقيق 100 PV شهرياً.',
+          desc: 'ربح مباشر من فرق سعر العضوية وسعر البيع بالتجزئة؛ وتختلف نسبته بحسب المنتج والسوق وآلية البيع. لا يشترط الربح بالتجزئة عبر الرابط الشخصي تحقيق 100 PV شهرياً.',
         },
         {
-          badge: '37% وتصل 71% • تأهيل 100 PV',
-          title: 'عمولات شبكة العمل والفريق',
-          desc: 'تتنامى عمولة الفريق مع ترقّي رتبتك، وعند وصولك إلى رتبة السفير الملكي (Crown Ambassador) تصل نسبتك إلى 37% وتحصل على كافة العلاوات والحوافز حسب الخطة المالية المعتمدة (بإجمالي يصل حتى 71%). المتابع الذي ينضم كعضو يُوضع تلقائياً تحت رمز عضويتك دون أعباء إدارة فريق، ويمكن تحقيق تأهيل 100 PV الشهري من مشتريات جمهورك المؤهلة عبر رابطك دون شراء شخصي.',
+          badge: 'تأهيل 100 PV شهرياً',
+          title: 'عمولات شبكة العمل',
+          desc: 'تأهّل للعمولات والمكافآت والترقيات وفق نشاط الشبكة والخطة التسويقية المعتمدة. يشترط استحقاق عمولات ومكافآت الخطة الاعتيادية تحقيق التأهيل الشخصي الشهري البالغ 100 PV.',
         },
         {
           badge: 'الرتب والرحلات • Crown Ambassador',
           title: 'المكافآت والحوافز',
-          desc: 'ترقيات قيادية، علاوات إضافية، حوافز نقدية، ورحلات دولية تحفيزية؛ وعند وصولك إلى رتبة السفير الملكي (Crown Ambassador) تصل نسبتك إلى 37% وتحصل على كافة العلاوات حسب الخطة المالية المعتمدة.',
+          desc: 'يتمتع المؤثر بجميع الفرص والمزايا المتاحة لأعضاء DXN وفق شروط الخطة المعتمدة: بناء شبكة أعمال، والعمولات والمكافآت، والترقيات والرتب القيادية، والتأهل للرحلات الدولية التحفيزية، وإمكانية الوصول إلى رتبة السفير الملكي Crown Ambassador\u200F.',
         },
         {
           badge: 'قيمة مشتركة للجميع',
           title: 'المنفعة المتبادلة',
-          desc: 'يحصل متابعك على منتجات استهلاكية عالمية أصلية بسهولة وشفافية، وتبني أنت دخلاً متراكماً ومستداماً مبنياً على الثقة.',
+          desc: 'كل متابع ينضم بصفة عضو يستطيع الاستفادة من أسعار العضوية، وبناء نشاطه التجاري وتحقيق عمولاته الخاصة عند استيفاء شروط الاستحقاق. ومع توسّع شبكة العمل والمبيعات، تتنامى فرص المنفعة المشتركة للمؤثر وأعضاء فريقه.',
         },
       ],
-      calcBadge: 'حاسبة ربح التجزئة التقديرية (80% للمؤثر • USD)',
+      calcBadge: 'حاسبة تقديرية توضيحية لأرباح التجزئة (USD)',
       calcTitle: 'حرّك المؤشرات لتقدير أثر جمهورك',
-      calcDescBeforePct: 'تقدير توضيحي لربح التجزئة (80% من فرق السعر للمؤثر) بناءً على نسبة مشترين شهرية',
-      calcDescBetween: 'بمتوسط صافي ربح',
+      calcDescBeforePct: 'تقدير توضيحي لربح التجزئة (فرق سعر العضوية وسعر البيع بالتجزئة) بناءً على نسبة مشترين شهرية',
+      calcDescBetween: 'بمتوسط هامش تقديري',
       calcDescAfterProfit: 'للطلب الواحد على المنتج المختار.',
       calcProductLabel: 'اختر نموذج المنتج للمحاكاة:',
       calcProducts: [
-        { id: 'coffee', name: 'قهوة لينجزي • $15', profitPerOrder: 3, profitLabel: 'ربحك (80%): $3 / طلب' },
-        { id: 'spirulina', name: 'سبيرولينا • $10.4', profitPerOrder: 2.1, profitLabel: 'ربحك (80%): $2.1 / طلب' },
-        { id: 'reishi', name: 'ريشي جانو • $57', profitPerOrder: 11.4, profitLabel: 'ربحك (80%): $11.4 / طلب' },
+        { id: 'coffee', name: 'قهوة لينجزي • $15', profitPerOrder: 3, profitLabel: 'هامش تقديري: $3 / طلب' },
+        { id: 'spirulina', name: 'سبيرولينا • $10.4', profitPerOrder: 2.1, profitLabel: 'هامش تقديري: $2.1 / طلب' },
+        { id: 'reishi', name: 'ريشي جانو • $57', profitPerOrder: 11.4, profitLabel: 'هامش تقديري: $11.4 / طلب' },
       ],
       buyerRateLabel: 'نسبة المشترين شهرياً من جمهورك',
       buyerRateUnit: 'من المتابعين',
       audienceLabel: 'حجم الجمهور المتابع',
       followersUnit: 'متابع',
       sliderAria: 'حجم الجمهور المتابع',
-      monthlyEstimateLabel: 'تقدير ربح التجزئة الشهري (80%)',
+      monthlyEstimateLabel: 'تقدير ربح التجزئة الشهري',
       monthlyBuyersLabel: 'الطلبات الشهرية التقديرية',
       annualEstimateLabel: 'التقدير السنوي بالتجزئة',
       calcTeamBonusNote:
-        'تُضاف فوق هذا التقدير عمولات الفريق (حتى 37% وتصل 71% مع العلاوات) من المتابعين الذين ينضمون كأعضاء تحت رمزك.',
+        'تُضاف فوق هذا التقدير عمولات شبكة العمل (عمولة تصل إلى 37%) والمكافآت والحوافز عند استيفاء التأهيل الشهري (100 PV) وفق الخطة التسويقية المعتمدة.',
       disclaimerStrong: 'تنويه رسمي:',
       disclaimerBody:
-        'هذه الأرقام تقديرية وتوضيحية للربح بالتجزئة فقط ولا تُعد ضماناً لدخل ثابت. تختلف النتائج الفعلية حسب تفاعل الجمهور، جودة المحتوى، السوق المستهدف، والالتزام بشروط الخطة التسويقية المعتمدة من شركة DXN.',
+        'هذه الأرقام تقديرية وتوضيحية للربح بالتجزئة فقط ولا تُعد ضماناً لدخل ثابت. تختلف نسب التجزئة والنتائج الفعلية بحسب المنتج والسوق وآلية البيع وتفاعل الجمهور والالتزام بشروط الخطة التسويقية المعتمدة من شركة DXN.',
     },
     roadmap: {
       sectionLabel: 'خارطة أول 90 يوماً',
@@ -1082,8 +1102,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       closeAria: 'إغلاق الملخص التنفيذي',
       metrics: [
         { value: '0$', label: 'رسوم التأسيس', sub: 'وصفر شراء إجباري' },
-        { value: '80%', label: 'من ربح التجزئة', sub: 'مباشرة على كل طلب' },
-        { value: '37% — 71%', label: 'عمولات الفريق والعلاوات', sub: 'وفق الخطة المالية المعتمدة' },
+        { value: '37%', label: 'عمولة تصل إلى 37%', sub: 'وفق الخطة المعتمدة' },
+        { value: '0 PV', label: 'شرط أرباح التجزئة', sub: 'دون شرط 100 PV شهرياً' },
         { value: '+180 / +23M', label: 'دولة وعضو عالمياً', sub: 'منذ تأسيس 1993' },
       ],
       tracksHeading: 'شروط القبول ومسارات الانضمام',
@@ -1166,7 +1186,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       ctaSecondary: 'Estimate Your Earnings',
       stats: {
         zeroLabel: 'Mandatory Purchase or Fees',
-        commissionLabel: 'of Retail Profit + Up to 71% Plan',
+        commissionLabel: 'Commission Up to 37% (Official Plan)',
         minutesValue: '3 Mins',
         minutesLabel: 'To Apply • 24h Verification',
       },
@@ -1226,8 +1246,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         '192 Health & Supplement SKUs',
         'ISO 9001 • 14001 • 22716 Certified',
         '$0 Setup Fee & Zero Mandatory Purchase',
-        '80% of Retail Profit on Every Order',
-        '37% Team Commission — Up to 71% with Bonuses',
+        'Direct Retail Profit — No 100 PV Required',
+        'Commission Up to 37% Under Official Plan',
         'One World One Market',
       ],
     },
@@ -1456,7 +1476,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       globalSkusSub: 'Across beverages, wellness, food & personal care',
       healthSkusLabel: 'Health & Supplement SKUs',
       healthSkusSub: 'Certified health products & nutritional supplements',
-      investorNote: '* Figures per DXN FY2027 Q2 Investor Presentation.',
+      investorNote: '* Figures per DXN 2QFY2027 Analyst Briefing & IR Presentation (p. 8).',
+      investorSourceLinkLabel: 'View Official Source (PDF)',
       zoomBtn: 'Zoom Preview',
       zoomHint: 'Click to enlarge real storefront preview',
       storeImgAlt: 'Real preview of a DXN influencer personal e-store',
@@ -1498,71 +1519,84 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       sectionLabel: 'Earnings Model',
       titlePrefix: 'Multiple Streams.',
       titleHighlight: 'Value Beyond Ads.',
-      leadStrong: 'Two distinct earning streams with clear terms',
+      leadStrong: 'Two income streams with different terms',
       leadRest:
         '— transparently separating direct retail profit from standard marketing plan network commissions and incentives.',
       leadParagraph:
-        'Growing rewards as sales and business activity expand. Combine 80% of direct retail profit with team commissions up to 37% — scaling up to 71% with leadership bonuses and incentives under DXN’s official marketing plan.',
-      retailJewelSub: 'Direct Earnings on Every Retail Order',
-      retailJewelTitle: '80% of Retail Profit',
+        'Growing earnings as sales rise and your business expands. The program combines direct retail profit opportunities, network-building commissions, and incentives under the approved marketing plan.',
+      retailJewelSub: 'Retail Profit via Personal Link',
+      retailJewelTitle: 'No 100 PV Required',
       retailJewelDesc:
-        'Earn 80% of the difference between retail price and member price on every direct order via your link — no 100 PV required.',
-      teamJewelSub: 'Official DXN Financial Plan',
-      teamJewelTitle: '37% Team Commission — Up to 71%',
+        'Achieving 100 PV monthly is not required to benefit from retail sales profits through your personal link.',
+      teamJewelSub: 'Standard Marketing Plan Commissions & Bonuses',
+      teamJewelTitle: '100 PV Monthly',
       teamJewelDesc:
-        'Team commissions reach up to 37% and scale up to 71% with bonuses & incentives under DXN’s approved marketing plan.',
+        'Requires achieving the monthly personal qualification of 100 PV under the approved marketing plan terms.',
       commissionSub: 'Official DXN Marketing Plan',
       commissionUpTo: 'Up to',
-      commissionLabel: '37% Team Commission — Up to 71%',
+      commissionLabel: 'Commission up to 37%',
       commissionDesc:
-        'Commission tiers and bonuses follow DXN’s official marketing plan; actual earnings depend on team effort and overall sales volume.',
-      twoStreamsBadge: 'Two Income Streams with Distinct Terms',
+        'Commission rates follow DXN’s official marketing plan, and actual earnings depend on team effort and overall sales volume.',
+      twoStreamsBadge: 'Two Income Streams with Different Terms',
+      twoStreamsHeading: 'Two Income Streams with Different Terms',
+      streamCards: {
+        retail: {
+          label: 'Retail Profit via Personal Link',
+          headline: 'No 100 PV Required',
+          desc: 'Achieving 100 PV monthly is not required to benefit from retail sales profits through your personal link.',
+        },
+        plan: {
+          label: 'Standard Marketing Plan Commissions & Bonuses',
+          headline: '100 PV Monthly',
+          desc: 'Requires achieving the monthly personal qualification of 100 PV under the approved marketing plan terms. As an influencer, you can achieve monthly qualification through qualifying purchases by your audience via your personal link, without mandatory personal purchasing.',
+        },
+      },
       pillars: [
         {
-          badge: '80% Retail Profit • No 100 PV',
+          badge: 'No 100 PV Required',
           title: 'Retail Profit',
-          desc: 'Earn 80% of the retail profit (the difference between retail and member price) on every order placed through your personal storefront link — without requiring 100 PV monthly.',
+          desc: 'Direct profit from the difference between member price and retail price; the percentage varies by product, market, and sales mechanism. Retail profit through your personal link does not require achieving 100 PV monthly.',
         },
         {
-          badge: '37% to 71% • 100 PV Monthly',
-          title: 'Team & Network Commissions',
-          desc: 'Team commissions grow as you advance in rank — upon reaching Crown Ambassador, your commission rate reaches 37% and you unlock all bonuses & incentives under DXN’s official financial plan (up to 71% total). Followers who join as members are placed automatically under your member code with zero team-management burden, and 100 PV qualification can be met through qualifying audience orders.',
+          badge: '100 PV Monthly Qualification',
+          title: 'Network Commissions',
+          desc: 'Qualify for commissions, bonuses, and promotions based on network activity and the approved marketing plan. Earning standard marketing plan commissions and bonuses requires achieving the monthly personal qualification of 100 PV.',
         },
         {
           badge: 'Ranks & Trips • Crown Ambassador',
           title: 'Bonuses & Incentives',
-          desc: 'Leadership promotions, extra bonuses, cash incentives, and international travel; upon reaching Crown Ambassador, your commission reaches 37% and you unlock all bonuses under the approved financial plan.',
+          desc: 'Influencers enjoy all opportunities and benefits available to DXN members under the approved plan terms: building a business network, commissions and bonuses, leadership promotions and ranks, qualifying for international incentive trips, and the opportunity to reach the Crown Ambassador rank.',
         },
         {
           badge: 'Shared Value for All',
           title: 'Mutual Benefit',
-          desc: 'Your audience gets authentic global daily wellness essentials with clarity, while you build compounding, trust-driven income.',
+          desc: 'Every follower who joins as a member can benefit from member pricing, build their own business, and earn their own commissions once eligibility requirements are met. As the network and sales grow, shared benefit opportunities expand for both the influencer and their team members.',
         },
       ],
-      calcBadge: 'Illustrative Retail Profit Simulator (80% Share • USD)',
+      calcBadge: 'Illustrative Retail Profit Simulator (USD)',
       calcTitle: 'Slide to Estimate Your Audience Impact',
-      calcDescBeforePct: 'Illustrative 80% retail profit estimate based on a monthly buyer rate of',
-      calcDescBetween: 'at an average creator profit of',
+      calcDescBeforePct: 'Illustrative retail profit estimate (difference between member and retail price) based on a monthly buyer rate of',
+      calcDescBetween: 'at an estimated margin of',
       calcDescAfterProfit: 'per order on the selected product.',
       calcProductLabel: 'Choose a sample product:',
       calcProducts: [
-        { id: 'coffee', name: 'Lingzhi Coffee • $15', profitPerOrder: 3, profitLabel: 'Your 80%: $3 / order' },
-        { id: 'spirulina', name: 'Spirulina • $10.4', profitPerOrder: 2.1, profitLabel: 'Your 80%: $2.1 / order' },
-        { id: 'reishi', name: 'Reishi Gano • $57', profitPerOrder: 11.4, profitLabel: 'Your 80%: $11.4 / order' },
+        { id: 'coffee', name: 'Lingzhi Coffee • $15', profitPerOrder: 3, profitLabel: 'Est. margin: $3 / order' },
+        { id: 'spirulina', name: 'Spirulina • $10.4', profitPerOrder: 2.1, profitLabel: 'Est. margin: $2.1 / order' },
+        { id: 'reishi', name: 'Reishi Gano • $57', profitPerOrder: 11.4, profitLabel: 'Est. margin: $11.4 / order' },
       ],
       buyerRateLabel: 'Monthly Audience Buyer Rate',
       buyerRateUnit: 'of followers',
       audienceLabel: 'Follower Audience Size',
       followersUnit: 'followers',
       sliderAria: 'Follower audience size',
-      monthlyEstimateLabel: 'Estimated Monthly Retail Profit (80%)',
+      monthlyEstimateLabel: 'Estimated Monthly Retail Profit',
       monthlyBuyersLabel: 'Estimated Monthly Orders',
       annualEstimateLabel: 'Annual Retail Estimate',
       calcTeamBonusNote:
-        'Team commissions (up to 37%, scaling to 71% with bonuses) from followers who register as members come on top of this.',
+        'Network commissions (up to 37%) plus bonuses & incentives are earned on top when meeting monthly 100 PV qualification under the approved marketing plan.',
       disclaimerStrong: 'Official Disclaimer:',
       disclaimerBody:
-        'These figures are purely illustrative retail estimates and do not guarantee fixed income. Actual earnings depend on audience engagement, content quality, market availability, and compliance with the official DXN marketing plan terms.',
+        'These figures are purely illustrative retail estimates and do not guarantee fixed income. Retail margins and actual earnings vary by product, market, sales mechanism, audience engagement, and compliance with the official DXN marketing plan terms.',
     },
     roadmap: {
       sectionLabel: 'Your First 90-Day Roadmap',
@@ -1832,8 +1866,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       closeAria: 'Close Executive Brief',
       metrics: [
         { value: '$0', label: 'Setup Cost', sub: '0 mandatory purchase' },
-        { value: '80%', label: 'of Retail Profit', sub: 'Direct on every order' },
-        { value: '37% — 71%', label: 'Team & Bonus Plan', sub: 'With official incentives' },
+        { value: '37%', label: 'Commission up to 37%', sub: 'Official marketing plan' },
+        { value: '0 PV', label: 'Retail Profit Term', sub: 'No 100 PV required' },
         { value: '180+ / 23M+', label: 'Countries & Members', sub: 'Established 1993' },
       ],
       tracksHeading: 'Eligibility & Admission Tracks',

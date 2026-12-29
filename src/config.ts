@@ -13,6 +13,8 @@ export const BRAND_CONFIG = {
   certificatesUrl:
     'https://drive.google.com/file/d/1IJ8L-B526pQCqtFPyKXLpLbl_JultfAU/view?usp=drivesdk',
   awardsUrl: 'https://www.dxn2u.com/award/index.php',
+  investorPresentationUrl:
+    'https://www.dxn2u.com/investor-relations/src/ir-presentations/DXN%202QFY2027%20Analyst%20Briefing%20%26%20IR%20Presentation.pdf#page=8',
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {

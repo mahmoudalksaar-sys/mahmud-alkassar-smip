@@ -70,16 +70,16 @@ export function MobileBottomDock() {
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
-          className="no-print pointer-events-none fixed inset-x-3 bottom-3 z-50 flex justify-center md:hidden"
+          className="mobile-dock-shell no-print pointer-events-none fixed inset-x-3 bottom-2.5 z-50 flex justify-center md:hidden"
         >
-          <div className="mobile-glass-dock pointer-events-auto flex w-full max-w-[390px] items-center gap-2 rounded-full p-1.5 shadow-[0_16px_42px_rgba(0,0,0,0.48)]">
+          <div className="mobile-glass-dock pointer-events-auto flex w-full max-w-[360px] items-center gap-1.5 rounded-full p-1 shadow-[0_14px_36px_rgba(0,0,0,0.48)]">
             {/* Primary Royal Gold CTA: Jump to Google Meet Booking */}
             <button
               type="button"
               onClick={handleBookClick}
-              className="btn-royal-gold gold-shimmer-sweep flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 font-display text-[13.5px] font-bold cursor-pointer"
+              className="btn-royal-gold gold-shimmer-sweep flex flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-2 font-display text-[12.5px] font-bold cursor-pointer"
             >
-              <CalendarClock className="relative z-10 h-4 w-4 shrink-0" />
+              <CalendarClock className="relative z-10 h-3.5 w-3.5 shrink-0" />
               <span className="relative z-10 truncate">{t.floating.mobileBookBtn}</span>
             </button>
 
@@ -90,7 +90,7 @@ export function MobileBottomDock() {
               rel="noopener noreferrer"
               aria-label={t.floating.whatsappAria}
               onClick={() => triggerHaptic(10)}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#28D49E]/45 bg-gradient-to-br from-[#0E7C5B] to-[#084D38] text-[#F4DC96] shadow-[0_4px_14px_rgba(14,124,91,0.4)]"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#28D49E]/45 bg-gradient-to-br from-[#0E7C5B] to-[#084D38] text-[#F4DC96] shadow-[0_4px_14px_rgba(14,124,91,0.4)]"
             >
               <MessageCircle className="h-4 w-4" />
             </a>
@@ -103,7 +103,7 @@ export function MobileBottomDock() {
                 triggerHaptic(8);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="mobile-dock-top-btn relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full cursor-pointer"
+              className="mobile-dock-top-btn relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full cursor-pointer"
             >
               <svg className="absolute inset-0 -rotate-90" viewBox="0 0 40 40">
                 <circle

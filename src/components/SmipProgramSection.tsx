@@ -46,7 +46,7 @@ export function SmipProgramSection() {
         {/* Staggered 3-Row Editorial Bento Grid (Row 1: 5+7 | Row 2: 7+5 | Row 3: 12) */}
         <div className="space-y-5">
           {/* ROW 1: Free Join (5 cols, Gold Accent) + Ready Personal Storefront (7 cols) */}
-          <div className="grid gap-5 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
             {/* Card 1: 100% Free to Join */}
             <Reveal delay={0.04} className="lg:col-span-5">
               <TiltCard className="bento-gold-card flex h-full flex-col justify-between rounded-3xl p-6 sm:p-7">
@@ -122,7 +122,7 @@ export function SmipProgramSection() {
           </div>
 
           {/* ROW 2: Full Support & Direct Mentorship (7 cols) + Core Values (5 cols) */}
-          <div className="grid gap-5 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
             {/* Card 3: Full Support & Direct Mentorship */}
             <Reveal delay={0.1} className="lg:col-span-7">
               <TiltCard className="glass-emerald h-full rounded-3xl p-6 sm:p-7">
@@ -192,7 +192,7 @@ export function SmipProgramSection() {
           {/* ROW 3: Full-Width Markets & Eligibility Banner + Inset Special Track Box */}
           <Reveal delay={0.16}>
             <div className="bento-gold-card rounded-3xl p-6 sm:p-8">
-              <div className="grid items-center gap-6 lg:grid-cols-12">
+              <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
                 {/* Markets + Official 50K+ SMIP Condition (7 cols) */}
                 <div className="lg:col-span-7">
                   <div className="inline-flex items-center gap-2 font-ui text-xs font-bold text-[#DFB963]">

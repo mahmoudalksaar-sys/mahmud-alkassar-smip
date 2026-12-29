@@ -17,17 +17,22 @@ import { triggerHaptic } from '../utils/haptics';
 
 const PILLAR_ICONS = [Coins, Users, Award, Handshake];
 const PRESET_FOLLOWERS = [10000, 100000, 250000, 500000];
+const PRESET_RATES = [0.5, 1.0, 2.0, 3.0];
 
 export function EarningsSimulatorSection() {
   const { t, isRtl } = useLanguage();
   const er = t.earnings;
   const [followers, setFollowers] = useState(50000);
+  const [buyerRatePct, setBuyerRatePct] = useState(0.5);
+  const [productIdx, setProductIdx] = useState(0);
 
-  // Approved formula: 0.5% monthly buyers × $3 average retail profit
-  const estimatedBuyers = Math.round(followers * 0.005);
-  const monthlyUsd = Math.round(estimatedBuyers * 3);
+  const activeProduct = er.calcProducts[productIdx] ?? er.calcProducts[0];
+  const estimatedBuyers = Math.round(followers * (buyerRatePct / 100));
+  const monthlyUsd = Math.round(estimatedBuyers * activeProduct.profitPerOrder);
   const annualUsd = monthlyUsd * 12;
+
   const sliderPct = ((followers - 10000) / (500000 - 10000)) * 100;
+  const rateSliderPct = ((buyerRatePct - 0.1) / (3.0 - 0.1)) * 100;
   const fillDir = isRtl ? 'to left' : 'to right';
 
   return (
@@ -61,36 +66,63 @@ export function EarningsSimulatorSection() {
           </p>
         </Reveal>
 
-        {/* Centered Signature Horizontal 37% Commission Feature Card */}
-        <Reveal delay={0.05} className="mx-auto max-w-3xl">
+        {/* Centered Signature Dual-Jewel Banner: 80% Retail Profit + 37%→71% Team & Bonuses */}
+        <Reveal delay={0.05} className="mx-auto max-w-5xl">
           <div className="luxury-border-glow">
             <div className="luxury-border-inner bento-gold-card gold-shimmer-sweep overflow-hidden p-5 sm:p-7">
-              <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:gap-7 sm:text-start">
-                {/* Sculpted 37% Metric Jewel Tile */}
-                <div className="earnings-jewel-box flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-2xl shadow-[0_12px_28px_rgba(0,0,0,0.28)] sm:h-28 sm:w-28">
-                  <span
-                    className="font-ui text-3xl font-black leading-none text-gold-gradient sm:text-[34px]"
-                    dir="ltr"
-                  >
-                    37%
-                  </span>
-                  <span className="mt-1.5 font-ui text-[11px] font-bold text-[#28D49E]">
-                    {er.commissionUpTo}
-                  </span>
+              <div className="grid divide-y divide-[#DFB963]/18 lg:grid-cols-2 lg:divide-x lg:divide-y-0 lg:rtl:divide-x-reverse">
+                {/* Jewel 1: 80% Retail Profit */}
+                <div className="flex flex-col items-center gap-4 pb-5 text-center sm:flex-row sm:gap-5 sm:text-start lg:pb-0 lg:pe-6">
+                  <div className="earnings-jewel-box flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-2xl sm:h-26 sm:w-26">
+                    <span
+                      className="font-ui text-3xl font-black leading-none text-[#28D49E] sm:text-[34px]"
+                      dir="ltr"
+                    >
+                      80%
+                    </span>
+                    <span className="mt-1 font-ui text-[10.5px] font-bold text-[#F4DC96]">
+                      {isRtl ? 'ربح تجزئة' : 'Retail Share'}
+                    </span>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="inline-flex items-center gap-1.5 font-ui text-[11.5px] font-bold text-[#28D49E]">
+                      <Coins className="h-3.5 w-3.5 shrink-0" />
+                      <span>{er.retailJewelSub}</span>
+                    </div>
+                    <h3 className="mt-1 font-display text-lg font-extrabold text-[#F6F2E9] sm:text-xl">
+                      {er.retailJewelTitle}
+                    </h3>
+                    <p className="mt-1 font-body text-[13.5px] leading-[1.75] text-[#D7E5DE]">
+                      {er.retailJewelDesc}
+                    </p>
+                  </div>
                 </div>
 
-                {/* Official DXN Commission Copy */}
-                <div className="min-w-0 flex-1">
-                  <div className="inline-flex items-center gap-1.5 font-ui text-xs font-bold text-[#28D49E]">
-                    <TrendingUp className="h-3.5 w-3.5 shrink-0" />
-                    <span>{er.commissionSub}</span>
+                {/* Jewel 2: 37% Team Commission -> Up to 71% with Bonuses & Incentives */}
+                <div className="flex flex-col items-center gap-4 pt-5 text-center sm:flex-row sm:gap-5 sm:text-start lg:ps-6 lg:pt-0">
+                  <div className="earnings-jewel-box flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-2xl sm:h-26 sm:w-26">
+                    <span
+                      className="font-ui text-2xl font-black leading-none text-gold-gradient sm:text-[26px]"
+                      dir="ltr"
+                    >
+                      37%→71%
+                    </span>
+                    <span className="mt-1 font-ui text-[10.5px] font-bold text-[#28D49E]">
+                      {isRtl ? 'فريق + علاوات' : 'Team + Bonus'}
+                    </span>
                   </div>
-                  <h3 className="mt-1.5 font-display text-xl font-extrabold text-[#F6F2E9] sm:text-2xl">
-                    {er.commissionLabel}
-                  </h3>
-                  <p className="mt-1.5 font-body text-[14px] leading-[1.8] text-[#D7E5DE] sm:text-[15px]">
-                    {er.commissionDesc}
-                  </p>
+                  <div className="min-w-0 flex-1">
+                    <div className="inline-flex items-center gap-1.5 font-ui text-[11.5px] font-bold text-[#DFB963]">
+                      <TrendingUp className="h-3.5 w-3.5 shrink-0" />
+                      <span>{er.teamJewelSub}</span>
+                    </div>
+                    <h3 className="mt-1 font-display text-lg font-extrabold text-[#F6F2E9] sm:text-xl">
+                      {er.teamJewelTitle}
+                    </h3>
+                    <p className="mt-1 font-body text-[13.5px] leading-[1.75] text-[#D7E5DE]">
+                      {er.teamJewelDesc}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -107,7 +139,6 @@ export function EarningsSimulatorSection() {
             <span className="h-1.5 w-1.5 rounded-full bg-[#28D49E]" />
           </div>
 
-          {/* Sculpted Gold-to-Emerald Dual Branching Connector SVG */}
           <svg
             aria-hidden="true"
             viewBox="0 0 260 40"
@@ -124,30 +155,26 @@ export function EarningsSimulatorSection() {
                 <stop offset="100%" stopColor="#28D49E" stopOpacity="0.7" />
               </linearGradient>
             </defs>
-            {/* Central vertical stem */}
             <path d="M 130 0 L 130 14" stroke="#DFB963" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.75" />
-            {/* Right curve */}
             <path
               d="M 130 14 C 130 28, 180 26, 244 37"
               stroke="url(#branchRightGold)"
               strokeWidth="2"
               strokeLinecap="round"
             />
-            {/* Left curve */}
             <path
               d="M 130 14 C 130 28, 80 26, 16 37"
               stroke="url(#branchLeftEmerald)"
               strokeWidth="2"
               strokeLinecap="round"
             />
-            {/* Glowing Center Jewel Node */}
             <circle cx="130" cy="14" r="3.8" fill="#F4DC96" />
             <circle cx="130" cy="14" r="7" fill="#DFB963" fillOpacity="0.22" />
           </svg>
         </Reveal>
 
-        {/* Symmetrical 2x2 Editorial Pillar Grid (Spacious, Readable & 3D Spotlight Tilt) */}
-        <div className="mb-12 grid gap-5 md:grid-cols-2">
+        {/* Symmetrical 2x2 Editorial Pillar Grid */}
+        <div className="mb-12 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
           {er.pillars.map((pillar, idx) => {
             const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
             const isPrimaryGoldCard = idx === 0;
@@ -196,14 +223,14 @@ export function EarningsSimulatorSection() {
           })}
         </div>
 
-        {/* Interactive USD ($) Income Simulator with GPU-Safe Breathing Ambient Aura & Rolling Digits */}
+        {/* Interactive USD ($) 80% Retail Profit Simulator with Product Tabs + 2 Sliders + Rolling Digits */}
         <Reveal delay={0.1} className="relative">
           <div
             aria-hidden="true"
             className="animate-luxury-breathe pointer-events-none absolute -inset-5 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_center,rgba(27,196,142,0.14),rgba(223,185,99,0.11)_50%,transparent_74%)]"
           />
-          <div className="glass-emerald-strong rounded-3xl p-6 sm:p-8 md:p-10">
-            <div className="grid items-center gap-8 lg:grid-cols-12">
+          <div className="glass-emerald-strong rounded-3xl p-4 sm:p-8 md:p-10">
+            <div className="grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#1BC48E]/30 bg-[#03130E]/75 px-3.5 py-1 font-ui text-xs font-semibold text-[#28D49E]">
                   <Calculator className="h-3.5 w-3.5" />
@@ -216,77 +243,179 @@ export function EarningsSimulatorSection() {
                 <p className="mt-2 font-body text-[14.5px] leading-[1.8] text-[#C8DBD2] sm:text-[15.5px]">
                   {er.calcDescBeforePct}{' '}
                   <strong className="text-[#F6F2E9]" dir="ltr">
-                    0.5%
+                    {buyerRatePct.toFixed(1)}%
                   </strong>{' '}
                   {er.calcDescBetween}{' '}
                   <strong className="text-[#F4DC96]" dir="ltr">
-                    $3
+                    ${activeProduct.profitPerOrder}
                   </strong>{' '}
                   {er.calcDescAfterProfit}
                 </p>
 
-                <div className="mt-7 rounded-2xl border border-[#DFB963]/18 bg-[#03130E]/75 p-5">
-                  <div className="mb-3 flex items-center justify-between gap-3">
-                    <span className="font-ui text-sm font-semibold text-[#D7E5DE]">
-                      {er.audienceLabel}
-                    </span>
-                    <div className="flex items-baseline gap-1.5">
-                      <RollingNumber
-                        value={followers}
-                        className="font-ui text-2xl font-extrabold sm:text-3xl"
-                        digitClassName="text-gold-gradient"
-                      />
-                      <span className="font-ui text-xs font-medium text-[#A4BCB2]">
-                        {er.followersUnit}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Dynamically matched slider direction: RTL in Arabic, LTR in English */}
-                  <input
-                    type="range"
-                    dir={isRtl ? 'rtl' : 'ltr'}
-                    data-cursor-label={isRtl ? 'اسحب' : 'Slide'}
-                    min={10000}
-                    max={500000}
-                    step={5000}
-                    value={followers}
-                    aria-label={er.sliderAria}
-                    onChange={(e) => {
-                      setFollowers(Number(e.target.value));
-                      triggerHaptic(6);
-                    }}
-                    style={{
-                      background: `linear-gradient(${fillDir}, #1BC48E 0%, #DFB963 ${sliderPct}%, rgba(246, 242, 233, 0.14) ${sliderPct}%, rgba(246, 242, 233, 0.14) 100%)`,
-                    }}
-                    className="luxury-slider"
-                  />
-
-                  <div
-                    dir={isRtl ? 'rtl' : 'ltr'}
-                    className="mt-3 flex items-center justify-between font-ui text-xs text-[#A4BCB2]"
-                  >
-                    {PRESET_FOLLOWERS.map((val) => {
-                      const isSelected = followers === val;
+                {/* 3 Official Product Presets (80% Retail Profit per Order) */}
+                <div className="mt-5">
+                  <span className="mb-2 block font-ui text-xs font-semibold text-[#A4BCB2]">
+                    {er.calcProductLabel}
+                  </span>
+                  <div className="grid gap-2 sm:grid-cols-3">
+                    {er.calcProducts.map((prod, idx) => {
+                      const active = productIdx === idx;
                       return (
                         <button
-                          key={val}
+                          key={prod.id}
                           type="button"
                           onClick={() => {
-                            setFollowers(val);
                             triggerHaptic(8);
+                            setProductIdx(idx);
                           }}
-                          className={`rounded-md px-1.5 py-0.5 tabular-nums transition-colors cursor-pointer ${
-                            isSelected
-                              ? 'bg-[#DFB963]/20 font-bold text-[#F4DC96]'
-                              : 'hover:text-[#F6F2E9]'
+                          className={`rounded-xl px-3 py-2.5 text-center transition-all cursor-pointer ${
+                            active ? 'gateway-pill-active-gold' : 'gateway-pill-idle'
                           }`}
-                          dir="ltr"
                         >
-                          {val.toLocaleString('en-US')}
+                          <span className="block font-ui text-xs font-bold">{prod.name}</span>
+                          <span
+                            className="mt-0.5 block font-ui text-[10.5px] font-semibold opacity-85"
+                            dir="ltr"
+                          >
+                            {prod.profitLabel}
+                          </span>
                         </button>
                       );
                     })}
+                  </div>
+                </div>
+
+                {/* Slider 1: Audience Size + Slider 2: Monthly Buyer Conversion Rate */}
+                <div className="mt-5 space-y-5 rounded-2xl border border-[#DFB963]/18 bg-[#03130E]/75 p-5">
+                  {/* Audience Slider */}
+                  <div>
+                    <div className="mb-2.5 flex items-center justify-between gap-3">
+                      <span className="font-ui text-sm font-semibold text-[#D7E5DE]">
+                        {er.audienceLabel}
+                      </span>
+                      <div className="flex items-baseline gap-1.5">
+                        <RollingNumber
+                          value={followers}
+                          className="font-ui text-2xl font-extrabold sm:text-3xl"
+                          digitClassName="text-gold-gradient"
+                        />
+                        <span className="font-ui text-xs font-medium text-[#A4BCB2]">
+                          {er.followersUnit}
+                        </span>
+                      </div>
+                    </div>
+
+                    <input
+                      type="range"
+                      dir={isRtl ? 'rtl' : 'ltr'}
+                      data-cursor-label={isRtl ? 'اسحب' : 'Slide'}
+                      min={10000}
+                      max={500000}
+                      step={5000}
+                      value={followers}
+                      aria-label={er.sliderAria}
+                      onChange={(e) => {
+                        setFollowers(Number(e.target.value));
+                        triggerHaptic(6);
+                      }}
+                      style={{
+                        background: `linear-gradient(${fillDir}, #1BC48E 0%, #DFB963 ${sliderPct}%, rgba(246, 242, 233, 0.14) ${sliderPct}%, rgba(246, 242, 233, 0.14) 100%)`,
+                      }}
+                      className="luxury-slider"
+                    />
+
+                    <div
+                      dir={isRtl ? 'rtl' : 'ltr'}
+                      className="mt-2.5 flex items-center justify-between font-ui text-xs text-[#A4BCB2]"
+                    >
+                      {PRESET_FOLLOWERS.map((val) => {
+                        const isSelected = followers === val;
+                        return (
+                          <button
+                            key={val}
+                            type="button"
+                            onClick={() => {
+                              setFollowers(val);
+                              triggerHaptic(8);
+                            }}
+                            className={`rounded-md px-1.5 py-0.5 tabular-nums transition-colors cursor-pointer ${
+                              isSelected
+                                ? 'bg-[#DFB963]/20 font-bold text-[#F4DC96]'
+                                : 'hover:text-[#F6F2E9]'
+                            }`}
+                            dir="ltr"
+                          >
+                            {val.toLocaleString('en-US')}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Buyer Conversion Rate Slider (0.1% - 3.0%) */}
+                  <div className="border-t border-[#DFB963]/14 pt-4">
+                    <div className="mb-2.5 flex items-center justify-between gap-3">
+                      <span className="font-ui text-xs font-semibold text-[#D7E5DE] sm:text-sm">
+                        {er.buyerRateLabel}
+                      </span>
+                      <div className="flex items-baseline gap-1.5">
+                        <span
+                          className="font-ui text-lg font-extrabold text-[#28D49E] tabular-nums sm:text-xl"
+                          dir="ltr"
+                        >
+                          {buyerRatePct.toFixed(1)}%
+                        </span>
+                        <span className="font-ui text-[11px] text-[#A4BCB2]">
+                          {er.buyerRateUnit}
+                        </span>
+                      </div>
+                    </div>
+
+                    <input
+                      type="range"
+                      dir={isRtl ? 'rtl' : 'ltr'}
+                      data-cursor-label={isRtl ? 'اسحب' : 'Slide'}
+                      min={0.1}
+                      max={3.0}
+                      step={0.1}
+                      value={buyerRatePct}
+                      aria-label={er.buyerRateLabel}
+                      onChange={(e) => {
+                        setBuyerRatePct(Number(e.target.value));
+                        triggerHaptic(6);
+                      }}
+                      style={{
+                        background: `linear-gradient(${fillDir}, #28D49E 0%, #DFB963 ${rateSliderPct}%, rgba(246, 242, 233, 0.14) ${rateSliderPct}%, rgba(246, 242, 233, 0.14) 100%)`,
+                      }}
+                      className="luxury-slider"
+                    />
+
+                    <div
+                      dir={isRtl ? 'rtl' : 'ltr'}
+                      className="mt-2.5 flex items-center justify-between font-ui text-xs text-[#A4BCB2]"
+                    >
+                      {PRESET_RATES.map((rate) => {
+                        const isSelected = Math.abs(buyerRatePct - rate) < 0.05;
+                        return (
+                          <button
+                            key={rate}
+                            type="button"
+                            onClick={() => {
+                              setBuyerRatePct(rate);
+                              triggerHaptic(8);
+                            }}
+                            className={`rounded-md px-1.5 py-0.5 tabular-nums transition-colors cursor-pointer ${
+                              isSelected
+                                ? 'bg-[#1BC48E]/20 font-bold text-[#28D49E]'
+                                : 'hover:text-[#F6F2E9]'
+                            }`}
+                            dir="ltr"
+                          >
+                            {rate.toFixed(1)}%
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -327,6 +456,11 @@ export function EarningsSimulatorSection() {
                         />
                       </div>
                     </div>
+                  </div>
+
+                  <div className="mt-4 rounded-xl border border-[#1BC48E]/25 bg-[#1BC48E]/10 px-3.5 py-2.5 font-body text-[12px] leading-relaxed text-[#DCE7E1]">
+                    <span className="font-ui font-bold text-[#28D49E]">+ </span>
+                    {er.calcTeamBonusNote}
                   </div>
                 </div>
               </div>

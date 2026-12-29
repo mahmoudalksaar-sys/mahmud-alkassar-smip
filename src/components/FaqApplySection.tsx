@@ -11,6 +11,7 @@ import {
   Loader2,
   Share2,
   Check,
+  Copy,
   Sparkles,
   Video,
   ClipboardCheck,
@@ -81,6 +82,18 @@ export function FaqApplySection({ onOpenBrief }: FaqApplySectionProps) {
   const [emailError, setEmailError] = useState<string | null>(null);
   const [submittedChannel, setSubmittedChannel] = useState<'whatsapp' | 'email' | null>(null);
   const [copied, setCopied] = useState(false);
+  const [copiedSponsor, setCopiedSponsor] = useState(false);
+
+  const handleCopySponsorCode = async () => {
+    triggerHaptic(10);
+    try {
+      await navigator.clipboard.writeText(BRAND_CONFIG.sponsorCode);
+      setCopiedSponsor(true);
+      window.setTimeout(() => setCopiedSponsor(false), 2400);
+    } catch {
+      // Ignore clipboard errors
+    }
+  };
 
   const selectedCountry = f.countries[countryIdx] ?? f.countries[0];
   const selectedNiche = f.niches[nicheIdx] ?? f.niches[0];
@@ -346,17 +359,17 @@ export function FaqApplySection({ onOpenBrief }: FaqApplySectionProps) {
             </div>
           </Reveal>
 
-          {/* Equal-Height Symmetrical 2-Card Gateway (Zero Empty Space) */}
-          <Reveal delay={0.08} className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+          {/* Equal-Height Symmetrical 2-Card Gateway (Zero Empty Space, Zero Mobile Clipping) */}
+          <Reveal delay={0.08} className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12 lg:items-stretch">
             {/* RIGHT CARD (RTL) / LEFT CARD (LTR): Direct Guidance, Owner Identity & Direct DXN Registration */}
-            <div className="order-2 lg:order-1 lg:col-span-5">
-              <div className="bento-gold-card flex h-full flex-col justify-between rounded-3xl p-6 sm:p-7">
+            <div className="order-2 min-w-0 w-full lg:order-1 lg:col-span-5">
+              <div className="bento-gold-card flex h-full w-full min-w-0 flex-col justify-between rounded-3xl p-4 sm:p-7">
                 <div className="space-y-4">
                   {/* Top Badge + Quick 30s Executive Brief Trigger */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="bento-sub-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-ui text-xs font-bold text-[#F4DC96]">
-                      <Sparkles className="h-3.5 w-3.5 text-[#DFB963]" />
-                      <span>{f.gatewayBadge}</span>
+                    <span className="bento-sub-pill inline-flex max-w-full items-center gap-1.5 rounded-full px-3 py-1 font-ui text-[11.5px] font-bold text-[#F4DC96] sm:px-3.5 sm:text-xs">
+                      <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#DFB963]" />
+                      <span className="truncate">{f.gatewayBadge}</span>
                     </span>
 
                     <button
@@ -365,27 +378,27 @@ export function FaqApplySection({ onOpenBrief }: FaqApplySectionProps) {
                         triggerHaptic(10);
                         onOpenBrief();
                       }}
-                      className="bento-sub-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-ui text-[11px] font-bold text-[#28D49E] transition-colors hover:border-[#1BC48E]/60 cursor-pointer"
+                      className="bento-sub-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 font-ui text-[11px] font-bold text-[#28D49E] transition-colors hover:border-[#1BC48E]/60 cursor-pointer sm:px-3"
                     >
-                      <FileText className="h-3.5 w-3.5" />
+                      <FileText className="h-3.5 w-3.5 shrink-0" />
                       <span>{t.floating.briefTriggerShort} • PDF</span>
                     </button>
                   </div>
 
                   {/* Nested Owner + DXN Identity Card */}
-                  <div className="gateway-inset-box rounded-2xl p-4 sm:p-5">
-                    <div className="flex items-center gap-3.5">
+                  <div className="gateway-inset-box rounded-2xl p-3.5 sm:p-5">
+                    <div className="flex items-center gap-3 sm:gap-3.5">
                       <img
                         src={BRAND_CONFIG.logoPath}
                         alt={t.meta.ownerName}
-                        className="h-16 w-16 shrink-0 rounded-full border-2 border-[#DFB963]/65 object-cover shadow-[0_8px_22px_rgba(0,0,0,0.4)]"
+                        className="h-14 w-14 shrink-0 rounded-full border-2 border-[#DFB963]/65 object-cover shadow-[0_8px_22px_rgba(0,0,0,0.4)] sm:h-16 sm:w-16"
                       />
-                      <div className="min-w-0">
-                        <h2 className="font-display text-xl font-bold text-gold-gradient sm:text-2xl">
+                      <div className="min-w-0 flex-1">
+                        <h2 className="font-display text-lg font-bold leading-snug text-gold-gradient sm:text-2xl">
                           {t.meta.ownerName}
                         </h2>
                         <p
-                          className="mt-0.5 truncate font-ui text-[11px] font-semibold text-[#C8DBD2]"
+                          className="mt-0.5 break-words font-ui text-[10.5px] font-semibold leading-snug text-[#C8DBD2] sm:text-[11px]"
                           dir="ltr"
                         >
                           {BRAND_CONFIG.ownerNameEn} • {BRAND_CONFIG.taglineEn}
@@ -393,8 +406,8 @@ export function FaqApplySection({ onOpenBrief }: FaqApplySectionProps) {
                       </div>
                     </div>
 
-                    <div className="mt-4 flex items-center gap-3 border-t border-[#DFB963]/14 pt-3.5">
-                      <DxnOfficialLogo className="h-9 w-auto" />
+                    <div className="mt-3.5 flex flex-wrap items-center gap-2.5 border-t border-[#DFB963]/14 pt-3.5 sm:mt-4 sm:gap-3">
+                      <DxnOfficialLogo className="h-8 w-auto sm:h-9" />
                       <span className="font-ui text-xs font-bold text-[#F4DC96]">
                         {f.dxnPartnerBadge}
                       </span>
@@ -402,40 +415,72 @@ export function FaqApplySection({ onOpenBrief }: FaqApplySectionProps) {
                   </div>
 
                   {/* Nested Personal Quote Card */}
-                  <div className="gateway-inset-box rounded-2xl p-4 sm:p-5">
-                    <p className="font-body text-[14.5px] leading-[1.85] text-[#E3ECE8]">
+                  <div className="gateway-inset-box rounded-2xl p-3.5 sm:p-5">
+                    <p className="font-body text-[13.5px] leading-[1.8] text-[#E3ECE8] sm:text-[14.5px] sm:leading-[1.85]">
                       {f.ownerBio}
                     </p>
                   </div>
 
                   {/* 3 Direct Mentorship Promises */}
-                  <ul className="space-y-3 pt-1">
+                  <ul className="space-y-2.5 pt-1 sm:space-y-3">
                     {f.ownerBullets.map((bullet) => (
                       <li
                         key={bullet}
-                        className="flex items-start gap-2.5 font-ui text-[14px] font-medium leading-[1.75] text-[#DCE7E1]"
+                        className="flex items-start gap-2 font-ui text-[13px] font-medium leading-[1.7] text-[#DCE7E1] sm:gap-2.5 sm:text-[14px] sm:leading-[1.75]"
                       >
                         <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#28D49E]" />
-                        <span>{bullet}</span>
+                        <span className="min-w-0 flex-1">{bullet}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                {/* Stacked Bottom Royal Action Suite: Email Pill + Imperial DXN CTA + WhatsApp + Share */}
-                <div className="mt-6 space-y-3">
+                {/* Stacked Bottom Royal Action Suite: Email Pill + Sponsor Code + Imperial DXN CTA + WhatsApp + Share */}
+                <div className="mt-5 space-y-2.5 sm:mt-6 sm:space-y-3">
                   <a
                     href={buildMailtoUrl(f.directEmailSubject, f.directMessageText)}
-                    className="bento-sub-pill group flex w-full items-center justify-between gap-2 rounded-2xl px-4 py-3 font-ui text-[13.5px] font-semibold text-[#F6F2E9] transition-all hover:-translate-y-[1px] hover:border-[#DFB963]/60"
+                    className="bento-sub-pill group flex w-full items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 font-ui text-[13px] font-semibold text-[#F6F2E9] transition-all hover:-translate-y-[1px] hover:border-[#DFB963]/60 sm:px-4 sm:py-3 sm:text-[13.5px]"
                   >
-                    <span className="inline-flex items-center gap-2.5" dir="ltr">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#DFB963]/35 bg-[#DFB963]/14 text-[#F4DC96]">
+                    <span className="inline-flex min-w-0 items-center gap-2 sm:gap-2.5" dir="ltr">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DFB963]/35 bg-[#DFB963]/14 text-[#F4DC96]">
                         <Mail className="h-3.5 w-3.5 shrink-0" />
                       </span>
-                      <span>{BRAND_CONFIG.email}</span>
+                      <span className="truncate">{BRAND_CONFIG.email}</span>
                     </span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#A4BCB2] transition-transform group-hover:-translate-y-0.5" />
                   </a>
+
+                  {/* Official Sponsor Code 1-Click Copy Pill */}
+                  <div className="bento-sub-pill flex w-full items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 sm:px-4">
+                    <div className="min-w-0">
+                      <span className="block truncate font-ui text-[10px] font-semibold text-[#A4BCB2] sm:text-[10.5px]">
+                        {f.sponsorCodeLabel}
+                      </span>
+                      <span
+                        className="font-ui text-sm font-extrabold text-gold-gradient tabular-nums select-all"
+                        dir="ltr"
+                      >
+                        {BRAND_CONFIG.sponsorCode}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleCopySponsorCode}
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#DFB963]/38 bg-[#DFB963]/14 px-2.5 py-1.5 font-ui text-[11px] font-bold text-[#F4DC96] transition-colors hover:bg-[#DFB963]/24 cursor-pointer sm:px-3"
+                    >
+                      {copiedSponsor ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-[#28D49E]" />
+                          <span>{f.copiedSponsorBtn}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          <span>{f.copySponsorBtn}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
 
                   {/* Royal Imperial Emerald & Gold Direct DXN Registration CTA */}
                   <a
@@ -443,16 +488,16 @@ export function FaqApplySection({ onOpenBrief }: FaqApplySectionProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => triggerHaptic(12)}
-                    className="btn-royal-emerald gold-shimmer-sweep flex w-full flex-col items-center justify-center rounded-2xl px-5 py-4 text-center"
+                    className="btn-royal-emerald gold-shimmer-sweep flex w-full flex-col items-center justify-center rounded-2xl px-3.5 py-3.5 text-center sm:px-5 sm:py-4"
                   >
-                    <span className="relative z-10 inline-flex items-center gap-2.5 font-display text-[15.5px] font-bold sm:text-[17px]">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#F4DC96]/45 bg-[#F4DC96]/15">
+                    <span className="relative z-10 inline-flex flex-wrap items-center justify-center gap-2 font-display text-[14px] font-bold leading-snug sm:gap-2.5 sm:text-[17px]">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#F4DC96]/45 bg-[#F4DC96]/15 sm:h-7 sm:w-7">
                         <UserPlus className="h-3.5 w-3.5 shrink-0 text-[#F4DC96]" />
                       </span>
                       <span>{f.dxnRegisterTitle}</span>
                       <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-90" />
                     </span>
-                    <span className="gateway-dxn-cta-sub relative z-10 mt-1 font-ui text-[11.5px] font-medium">
+                    <span className="gateway-dxn-cta-sub relative z-10 mt-1 font-ui text-[11px] font-medium leading-relaxed sm:text-[11.5px]">
                       {f.dxnRegisterSub}
                     </span>
                   </a>
@@ -463,9 +508,9 @@ export function FaqApplySection({ onOpenBrief }: FaqApplySectionProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => triggerHaptic(10)}
-                    className="btn-royal-glass-emerald flex w-full items-center justify-center gap-2.5 rounded-2xl px-4 py-3 font-display text-[14.5px] font-bold"
+                    className="btn-royal-glass-emerald flex w-full items-center justify-center gap-2 rounded-2xl px-3.5 py-3 font-display text-[13.5px] font-bold sm:gap-2.5 sm:px-4 sm:text-[14.5px]"
                   >
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#28D49E]/40 bg-[#1BC48E]/16">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#28D49E]/40 bg-[#1BC48E]/16">
                       <MessageCircle className="h-3.5 w-3.5 shrink-0" />
                     </span>
                     <span>{f.directWhatsappBtn}</span>
@@ -475,9 +520,9 @@ export function FaqApplySection({ onOpenBrief }: FaqApplySectionProps) {
                   <button
                     type="button"
                     onClick={handleShare}
-                    className="btn-royal-glass-gold flex w-full items-center justify-center gap-2.5 rounded-2xl px-4 py-3 font-display text-[14.5px] font-bold cursor-pointer"
+                    className="btn-royal-glass-gold flex w-full items-center justify-center gap-2 rounded-2xl px-3.5 py-3 font-display text-[13.5px] font-bold cursor-pointer sm:gap-2.5 sm:px-4 sm:text-[14.5px]"
                   >
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#DFB963]/42 bg-[#DFB963]/14">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#DFB963]/42 bg-[#DFB963]/14">
                       {copied ? (
                         <Check className="h-3.5 w-3.5 shrink-0" />
                       ) : (
@@ -491,23 +536,23 @@ export function FaqApplySection({ onOpenBrief }: FaqApplySectionProps) {
             </div>
 
             {/* LEFT CARD (RTL) / RIGHT CARD (LTR): Streamlined Google Meet & Application Form */}
-            <div className="order-1 lg:order-2 lg:col-span-7">
-              <div className="bento-gold-card flex h-full flex-col justify-between rounded-3xl p-6 sm:p-7">
-                <div>
+            <div className="order-1 min-w-0 w-full lg:order-2 lg:col-span-7">
+              <div className="bento-gold-card flex h-full w-full min-w-0 flex-col justify-between rounded-3xl p-4 sm:p-7">
+                <div className="min-w-0">
                   {/* Header */}
                   <div className="mb-5">
-                    <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#1BC48E]/38 bg-[#1BC48E]/14 px-3.5 py-1 font-ui text-xs font-bold text-[#28D49E]">
-                      <Video className="h-3.5 w-3.5" />
-                      <span>{f.formBadge}</span>
+                    <div className="mb-2.5 inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#1BC48E]/38 bg-[#1BC48E]/14 px-3 py-1 font-ui text-[11.5px] font-bold text-[#28D49E] sm:px-3.5 sm:text-xs">
+                      <Video className="h-3.5 w-3.5 shrink-0" />
+                      <span className="truncate">{f.formBadge}</span>
                     </div>
-                    <h3 className="font-display text-2xl font-bold leading-snug text-[#F6F2E9] sm:text-3xl">
+                    <h3 className="font-display text-xl font-bold leading-snug text-[#F6F2E9] sm:text-3xl">
                       {f.formTitlePrefix}{' '}
                       <span className="text-gold-gradient" dir="ltr">
                         {f.formTitleHighlight}
                       </span>{' '}
                       {f.formTitleSuffix}
                     </h3>
-                    <p className="mt-1.5 font-body text-[14px] leading-[1.75] text-[#C8DBD2] sm:text-[15px]">
+                    <p className="mt-1.5 font-body text-[13.5px] leading-[1.75] text-[#C8DBD2] sm:text-[15px]">
                       {f.formSubtitle}
                     </p>
                   </div>

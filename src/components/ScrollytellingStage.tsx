@@ -391,7 +391,7 @@ export function ScrollytellingStage() {
               </div>
               <div className="px-2 text-center">
                 <p className="hero-stats-num font-ui text-xl font-extrabold text-[#28D49E] sm:text-3xl" dir="ltr">
-                  37%
+                  80%
                 </p>
                 <p className="mt-1 font-ui text-[11px] font-medium text-[#C8DBD2] sm:text-xs">
                   {t.hero.stats.commissionLabel}

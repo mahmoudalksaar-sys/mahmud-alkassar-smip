@@ -255,6 +255,9 @@ export function ExecutiveBriefModal({ open, onClose }: ExecutiveBriefModalProps)
                   <Phone className="h-3.5 w-3.5" />
                   <span>{BRAND_CONFIG.whatsappDisplay}</span>
                 </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/35 bg-[#DFB963]/12 px-2.5 py-0.5 font-ui font-bold text-[#F4DC96]" dir="ltr">
+                  <span>Sponsor: {BRAND_CONFIG.sponsorCode}</span>
+                </span>
               </div>
               <a
                 href={BRAND_CONFIG.dxnRegistrationUrl}

@@ -48,6 +48,19 @@ html[lang="en"] {
     overflow-x: clip;
   }
 
+  /* Universal Responsive Grid & Flex Anti-Overflow Lock (Prevents Any Horizontal Clipping on 320px-430px Phones) */
+  section .grid > *,
+  #main-content-sheet .grid > * {
+    min-width: 0;
+  }
+
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+    min-width: 0;
+  }
+
   /* Harmonious optical sizing for body & explanation copy */
   .font-body {
     font-size: max(0.95rem, 1em);
@@ -783,6 +796,19 @@ html[data-theme="light"] .luxury-card-sheen {
   }
   .stage-scroll-cue {
     display: none !important;
+  }
+  /* Hide bottom mobile dock in short landscape so reading space stays 100% unobstructed */
+  .mobile-dock-shell {
+    display: none !important;
+  }
+}
+
+/* Compact Phones (<= 410px width): Crisp Breathing Room & Zero Text Clipping */
+@media (max-width: 410px) {
+  .bento-gold-card,
+  .glass-emerald,
+  .glass-emerald-strong {
+    border-radius: 1.25rem;
   }
 }
 

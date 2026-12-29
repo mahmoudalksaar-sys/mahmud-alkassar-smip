@@ -172,6 +172,12 @@ export interface SiteTranslations {
     leadStrong: string;
     leadRest: string;
     leadParagraph: string;
+    retailJewelSub: string;
+    retailJewelTitle: string;
+    retailJewelDesc: string;
+    teamJewelSub: string;
+    teamJewelTitle: string;
+    teamJewelDesc: string;
     commissionSub: string;
     commissionUpTo: string;
     commissionLabel: string;
@@ -183,12 +189,17 @@ export interface SiteTranslations {
     calcDescBeforePct: string;
     calcDescBetween: string;
     calcDescAfterProfit: string;
+    calcProductLabel: string;
+    calcProducts: { id: string; name: string; profitPerOrder: number; profitLabel: string }[];
+    buyerRateLabel: string;
+    buyerRateUnit: string;
     audienceLabel: string;
     followersUnit: string;
     sliderAria: string;
     monthlyEstimateLabel: string;
     monthlyBuyersLabel: string;
     annualEstimateLabel: string;
+    calcTeamBonusNote: string;
     disclaimerStrong: string;
     disclaimerBody: string;
   };
@@ -203,6 +214,7 @@ export interface SiteTranslations {
       points: string[];
     }[];
     aboutBadge: string;
+    aboutMotto: string;
     aboutHeadlinePrefix: string;
     aboutHeadlineHighlight: string;
     aboutP1BeforeDxn: string;
@@ -241,6 +253,9 @@ export interface SiteTranslations {
     ownerBullets: string[];
     dxnRegisterTitle: string;
     dxnRegisterSub: string;
+    sponsorCodeLabel: string;
+    copySponsorBtn: string;
+    copiedSponsorBtn: string;
     directWhatsappBtn: string;
     directMessageBtn: string;
     directEmailBtn: string;
@@ -400,10 +415,10 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       ctaPrimary: 'قدّم طلب الانضمام',
       ctaSecondary: 'احسب عائدك المتوقع',
       stats: {
-        zeroLabel: 'شراء إجباري',
-        commissionLabel: 'عمولة تصل إلى 37%',
+        zeroLabel: 'شراء إجباري أو رسوم',
+        commissionLabel: 'من ربح التجزئة + عمولات حتى 71%',
         minutesValue: '3 دقائق',
-        minutesLabel: 'للتسجيل والتقديم',
+        minutesLabel: 'للتقديم • التحقق خلال 24 ساعة',
       },
       scrollHint: 'مرّر للأسفل لاستكشاف محتوى الموقع',
       keepScrollingHint: 'استمر بالتمرير للأسفل للوصول لمحتوى الموقع',
@@ -461,7 +476,9 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         '192 صنفاً صحياً ومكملاً',
         'شهادات ISO 9001 • 14001 • 22716',
         '0$ رسوم تأسيس وشراء إجباري',
-        'عمولة تصل إلى 37%',
+        '80% من ربح التجزئة',
+        'عمولة فريق 37% وتصل 71% مع العلاوات',
+        'عالم واحد، سوق واحدة • One World One Market',
       ],
     },
     creatorFit: {
@@ -469,7 +486,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       titlePrefix: 'هل حسابي يناسب',
       titleHighlight: 'برنامج المؤثرين SMIP',
       titleSuffix: '؟',
-      lead: 'صُمّم برنامج دعم المؤثرين (SMIP) لصنّاع المحتوى الذين يمتلكون 50,000 متابع فأكثر على إحدى منصات التواصل الاجتماعي، ممن يجمعون بين المصداقية، جودة المحتوى، والتفاعل الحقيقي مع الجمهور.',
+      lead: 'صُمّم برنامج دعم المؤثرين (SMIP) لصنّاع المحتوى الذين يمتلكون 50,000 متابع على الأقل على حساب واحد (Instagram أو TikTok أو YouTube أو Facebook أو Snapchat)، ممن يجمعون بين المصداقية والتفاعل الحقيقي.',
       profiles: [
         {
           title: 'لايف ستايل ويوميات',
@@ -643,9 +660,9 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       freeJoinPill: '0$ رسوم تأسيس • 0 شراء إجباري',
       storefrontTitle: 'موقعك الشخصي الجاهز (Link in Bio)',
       storefrontDesc:
-        'تحصل على متجرك ورابطك الشخصي مجاناً فور القبول مع إمكانية اختيار حتى 12 منتجاً لإبرازها في واجهة متجرك بما يلائم محتواك. وتتولى DXN المخزون، الشحن، التوصيل، والتسعير تلقائياً.',
+        'تحصل على متجرك ورابطك الشخصي ورمز QR الجاهز مجاناً فور القبول مع إمكانية اختيار حتى 12 منتجاً لإبرازها في واجهة متجرك. تتكيّف الأسعار والمخزون تلقائياً لكل متابع، وتتولى DXN الشحن والتوصيل والدفع بالكامل.',
       storefrontPills: [
-        'حتى 12 منتجاً بواجهتك',
+        'حتى 12 منتجاً + رمز QR',
         '0 مخزون وشحن',
         'حرية تامة بلا شروط جزائية',
       ],
@@ -673,7 +690,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       marketsLabel: 'الأسواق المتاحة ومسارات القبول',
       pilotHeadline: 'البرنامج التجريبي الرسمي (SMIP) لنخبة المؤثرين (+50 ألف متابع)',
       eligibilityNote:
-        'يُشترط للقبول الرسمي في برنامج المؤثرين والحصول على رابط المتجر وجود 50,000 متابع على الأقل على إحدى المنصات.',
+        'يُشترط للقبول الرسمي في برنامج المؤثرين امتلاك 50,000 متابع على الأقل على حساب واحد (التحقق خلال 24 ساعة). وإن كانت لديك عضوية DXN مسبقاً يُضاف البرنامج مباشرةً لحسابك الحالي بنفس رمز عضويتك.',
       comingSoonBadge: 'باقي الدول قريباً',
       markets: ['الإمارات', 'السعودية', 'الكويت', 'قطر', 'البحرين', 'عُمان', 'الأردن'],
       activeAccountsTitle: 'مسار خاص بإشراف المدرب محمود الكسار',
@@ -735,28 +752,36 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       leadRest:
         '— نظام شفاف يفصل بين الربح المباشر من التجزئة وبين عمولات ومكافآت بناء الشبكة وفق الخطة المعتمدة.',
       leadParagraph:
-        'أرباح متنامية مع نمو المبيعات وتوسّع نشاطك التجاري. يجمع البرنامج بين فرص الربح بالتجزئة وعمولات بناء شبكة العمل والحوافز وفق الخطة المعتمدة.',
+        'أرباح متنامية مع نمو المبيعات وتوسّع نشاطك التجاري. يجمع البرنامج بين 80% من ربح التجزئة المباشر وبين عمولات الفريق التي تصل إلى 37% وحتى 71% مع العلاوات والحوافز وفق الخطة المالية المعتمدة.',
+      retailJewelSub: 'ربح مباشر من كل طلب تجزئة',
+      retailJewelTitle: '80% من ربح التجزئة',
+      retailJewelDesc:
+        'الفرق بين سعر التجزئة وسعر العضو على كل طلب مباشر عبر رابط متجرك الشخصي — بدون اشتراط 100 PV شهرياً.',
+      teamJewelSub: 'الخطة المالية الرسمية لشركة DXN',
+      teamJewelTitle: 'عمولة فريق حتى 37% وتصل 71%',
+      teamJewelDesc:
+        'عمولة الفريق تصل إلى 37% ويمكن أن تصل حتى 71% مع العلاوات والحوافز القيادية حسب الخطة المالية المعتمدة من DXN.',
       commissionSub: 'الخطة التسويقية الرسمية لشركة DXN',
       commissionUpTo: 'تصل إلى',
-      commissionLabel: 'عمولة تصل إلى 37%',
+      commissionLabel: 'عمولة فريق حتى 37% وتصل 71%',
       commissionDesc:
-        'تخضع نسب العمولات للخطة التسويقية الرسمية لشركة DXN، وتعتمد الأرباح الفعلية على الجهد الجماعي وحجم المبيعات.',
+        'تخضع نسب العمولات والعلاوات للخطة المالية الرسمية لشركة DXN، وتعتمد الأرباح الفعلية على الجهد الجماعي وحجم المبيعات.',
       twoStreamsBadge: 'مصدران للأرباح بشروط مختلفة',
       pillars: [
         {
-          badge: 'بدون شرط 100 PV',
+          badge: '80% من الربح • بدون شرط 100 PV',
           title: 'الربح بالتجزئة',
-          desc: 'ربح مباشر من فرق سعر العضوية وسعر البيع بالتجزئة، وتختلف نسبته بحسب المنتج والسوق وآلية البيع. لا يشترط الربح بالتجزئة عبر الرابط الشخصي تحقيق 100 PV شهرياً.',
+          desc: 'تربح 80% من ربح التجزئة (الفرق بين سعر التجزئة وسعر العضو) على كل طلب عبر رابطك الشخصي، وتختلف قيمته بحسب المنتج والسوق — دون اشتراط تحقيق 100 PV شهرياً.',
         },
         {
-          badge: 'تأهيل 100 PV شهرياً',
-          title: 'عمولات شبكة العمل',
-          desc: 'تأهّل للعمولات والمكافآت والترقيات وفق نشاط الشبكة والخطة التسويقية المعتمدة. يشترط استحقاق عمولات ومكافآت الخطة الاعتيادية تحقيق التأهيل الشخصي الشهري البالغ 100 PV (ويمكن تحقيقه كمؤثر من مشتريات جمهورك المؤهلة عبر رابطك دون شراء شخصي).',
+          badge: '37% وتصل 71% • تأهيل 100 PV',
+          title: 'عمولات شبكة العمل والفريق',
+          desc: 'عمولة الفريق تصل إلى 37% وقد تصل حتى 71% مع العلاوات والحوافز حسب الخطة المالية المعتمدة. المتابع الذي ينضم كعضو يُوضع تلقائياً تحت رمز عضويتك دون أعباء إدارة فريق، ويمكن تحقيق تأهيل 100 PV الشهري من مشتريات جمهورك المؤهلة عبر رابطك دون شراء شخصي.',
         },
         {
           badge: 'الرتب والرحلات • Crown Ambassador',
           title: 'المكافآت والحوافز',
-          desc: 'ترقيات قيادية، حوافز نقدية، ورحلات دولية تحفيزية وفق شروط الخطة المعتمدة وصولاً إلى رتبة السفير الملكي (Crown Ambassador).',
+          desc: 'ترقيات قيادية، علاوات إضافية، حوافز نقدية، ورحلات دولية تحفيزية وفق شروط الخطة المعتمدة وصولاً إلى رتبة السفير الملكي (Crown Ambassador).',
         },
         {
           badge: 'قيمة مشتركة للجميع',
@@ -764,17 +789,27 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           desc: 'يحصل متابعك على منتجات استهلاكية عالمية أصلية بسهولة وشفافية، وتبني أنت دخلاً متراكماً ومستداماً مبنياً على الثقة.',
         },
       ],
-      calcBadge: 'حاسبة العائد التقديري بالتجزئة (USD)',
-      calcTitle: 'حرّك المؤشر لتقدير أثر جمهورك',
-      calcDescBeforePct: 'مثال توضيحي مبني على معدل شراء شهري محافظ بنسبة',
-      calcDescBetween: 'من المتابعين بمتوسط ربح تجزئة',
-      calcDescAfterProfit: 'للطلب الواحد.',
+      calcBadge: 'حاسبة ربح التجزئة التقديرية (80% للمؤثر • USD)',
+      calcTitle: 'حرّك المؤشرات لتقدير أثر جمهورك',
+      calcDescBeforePct: 'تقدير توضيحي لربح التجزئة (80% من فرق السعر للمؤثر) بناءً على نسبة مشترين شهرية',
+      calcDescBetween: 'بمتوسط صافي ربح',
+      calcDescAfterProfit: 'للطلب الواحد على المنتج المختار.',
+      calcProductLabel: 'اختر نموذج المنتج للمحاكاة:',
+      calcProducts: [
+        { id: 'coffee', name: 'قهوة لينجزي • $15', profitPerOrder: 3, profitLabel: 'ربحك (80%): $3 / طلب' },
+        { id: 'spirulina', name: 'سبيرولينا • $10.4', profitPerOrder: 2.1, profitLabel: 'ربحك (80%): $2.1 / طلب' },
+        { id: 'reishi', name: 'ريشي جانو • $57', profitPerOrder: 11.4, profitLabel: 'ربحك (80%): $11.4 / طلب' },
+      ],
+      buyerRateLabel: 'نسبة المشترين شهرياً من جمهورك',
+      buyerRateUnit: 'من المتابعين',
       audienceLabel: 'حجم الجمهور المتابع',
       followersUnit: 'متابع',
       sliderAria: 'حجم الجمهور المتابع',
-      monthlyEstimateLabel: 'تقدير الربح الشهري بالتجزئة',
-      monthlyBuyersLabel: 'المشترون شهرياً (0.5%)',
-      annualEstimateLabel: 'التقدير السنوي',
+      monthlyEstimateLabel: 'تقدير ربح التجزئة الشهري (80%)',
+      monthlyBuyersLabel: 'الطلبات الشهرية التقديرية',
+      annualEstimateLabel: 'التقدير السنوي بالتجزئة',
+      calcTeamBonusNote:
+        'تُضاف فوق هذا التقدير عمولات الفريق (حتى 37% وتصل 71% مع العلاوات) من المتابعين الذين ينضمون كأعضاء تحت رمزك.',
       disclaimerStrong: 'تنويه رسمي:',
       disclaimerBody:
         'هذه الأرقام تقديرية وتوضيحية للربح بالتجزئة فقط ولا تُعد ضماناً لدخل ثابت. تختلف النتائج الفعلية حسب تفاعل الجمهور، جودة المحتوى، السوق المستهدف، والالتزام بشروط الخطة التسويقية المعتمدة من شركة DXN.',
@@ -813,6 +848,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         },
       ],
       aboutBadge: 'عن شركة DXN العالمية',
+      aboutMotto: 'عالم واحد، سوق واحدة • One World One Market',
       aboutHeadlinePrefix: '«خبرة عالمية ورؤية تصنع',
       aboutHeadlineHighlight: 'فرصًا للمستقبل.»',
       aboutP1BeforeDxn: 'تأسست شركة',
@@ -917,6 +953,9 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       ],
       dxnRegisterTitle: 'سجّل عضويتك الآن فوراً في DXN',
       dxnRegisterSub: 'رابط التسجيل الرسمي المباشر تحت إشراف المدرب محمود الكسار',
+      sponsorCodeLabel: 'رمز الراعي الرسمي (Sponsor Code)',
+      copySponsorBtn: 'نسخ الرمز',
+      copiedSponsorBtn: 'تم النسخ',
       directWhatsappBtn: 'تواصل مباشر عبر واتساب',
       directMessageBtn: 'واتساب / هاتف',
       directEmailBtn: 'البريد الإلكتروني',
@@ -964,7 +1003,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'تركيا',
         'دولة أخرى',
       ],
-      accountUrlLabel: 'رابط الحساب الرئيسي (Instagram / TikTok / YouTube) *',
+      accountUrlLabel: 'رابط الحساب الرئيسي (Instagram / TikTok / YouTube / Facebook / Snapchat) *',
       nicheLabel: 'مجال المحتوى *',
       niches: [
         'لايف ستايل ويوميات',
@@ -1043,14 +1082,14 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       closeAria: 'إغلاق الملخص التنفيذي',
       metrics: [
         { value: '0$', label: 'رسوم التأسيس', sub: 'وصفر شراء إجباري' },
-        { value: '37%', label: 'عمولة تصل إلى', sub: 'مع ربح تجزئة متراكم' },
-        { value: '743 / 192', label: 'صنف عالمي وصحي', sub: 'عرض مستثمري Q2 FY27' },
+        { value: '80%', label: 'من ربح التجزئة', sub: 'مباشرة على كل طلب' },
+        { value: '37% — 71%', label: 'عمولات الفريق والعلاوات', sub: 'وفق الخطة المالية المعتمدة' },
         { value: '+180 / +23M', label: 'دولة وعضو عالمياً', sub: 'منذ تأسيس 1993' },
       ],
       tracksHeading: 'شروط القبول ومسارات الانضمام',
-      track1Title: '1) برنامج المؤثرين الرسمي (SMIP): +50,000 متابع',
+      track1Title: '1) برنامج المؤثرين الرسمي (SMIP): +50,000 متابع على حساب واحد',
       track1Desc:
-        'يُشترط للقبول الرسمي والحصول على رابط ومتجر المؤثرين المخصّص امتلاك 50,000 متابع على الأقل على إحدى المنصات، بعد موافقة الإدارة العليا.',
+        'يُشترط للقبول الرسمي والحصول على رابط ومتجر المؤثرين ورمز QR المخصّص امتلاك 50,000 متابع على الأقل على حساب واحد (التحقق خلال 24 ساعة بعد رفع الطلب وموافقة الإدارة).',
       track2Title: '2) مسار التدريب والتأهيل الخاص (أقل من 50,000 متابع)',
       track2Desc:
         'لصنّاع المحتوى ذوي التفاعل القوي أقل من 50 ألف متابع، تتوفر تدريبات ومرافقة عملية مباشرة مع المدرب محمود الكسار لتأسيس المشروع بغض النظر عن رابط المؤثرين.',
@@ -1126,10 +1165,10 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       ctaPrimary: 'Book Your Briefing',
       ctaSecondary: 'Estimate Your Earnings',
       stats: {
-        zeroLabel: 'Mandatory Purchase',
-        commissionLabel: 'Up to 37% Commission',
+        zeroLabel: 'Mandatory Purchase or Fees',
+        commissionLabel: 'of Retail Profit + Up to 71% Plan',
         minutesValue: '3 Mins',
-        minutesLabel: 'To Apply',
+        minutesLabel: 'To Apply • 24h Verification',
       },
       scrollHint: 'Scroll Down to Explore the Full Site',
       keepScrollingHint: 'Keep Scrolling Down for Full Website Content',
@@ -1187,7 +1226,9 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         '192 Health & Supplement SKUs',
         'ISO 9001 • 14001 • 22716 Certified',
         '$0 Setup Fee & Zero Mandatory Purchase',
-        'Up to 37% Commission',
+        '80% of Retail Profit on Every Order',
+        '37% Team Commission — Up to 71% with Bonuses',
+        'One World One Market',
       ],
     },
     creatorFit: {
@@ -1195,7 +1236,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       titlePrefix: 'Is My Account Right for',
       titleHighlight: 'DXN SMIP',
       titleSuffix: '?',
-      lead: 'The DXN Social Media Influencer Program (SMIP) is designed for content creators with at least 50,000 followers on any social media platform who combine authenticity, content quality, and genuine audience engagement.',
+      lead: 'The DXN Social Media Influencer Program (SMIP) is designed for creators with at least 50,000 followers on one account (Instagram, TikTok, YouTube, Facebook, or Snapchat) who combine authenticity with real engagement.',
       profiles: [
         {
           title: 'Lifestyle & Daily Vlogs',
@@ -1369,9 +1410,9 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       freeJoinPill: '$0 Setup Fees • 0 Mandatory Purchase',
       storefrontTitle: 'Your Ready Personal Storefront (Link in Bio)',
       storefrontDesc:
-        'Receive your branded storefront link free upon acceptance, with up to 12 curated products matched to your niche. DXN automatically handles inventory, fulfillment, shipping, and pricing.',
+        'Receive your branded storefront link and ready QR code free upon approval, with up to 12 curated products. Prices and stock adapt automatically for every follower while DXN handles fulfillment, shipping, and payouts.',
       storefrontPills: [
-        'Up to 12 Featured Products',
+        'Up to 12 Products + QR Code',
         '0 Inventory & Shipping',
         'Full Freedom, Zero Penalties',
       ],
@@ -1399,7 +1440,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       marketsLabel: 'Active Markets & Admission Pathways',
       pilotHeadline: 'Official SMIP Program for Elite Creators (50K+ Followers)',
       eligibilityNote:
-        'Official admission to the Influencer Program and dedicated storefront link requires at least 50,000 followers on any social platform.',
+        'Official admission requires at least 50,000 followers on one account (manual verification within 24 hours). Already a DXN member? The Influencer Program is added directly to your existing account under your same member code.',
       comingSoonBadge: 'More Countries Soon',
       markets: ['UAE', 'Saudi Arabia', 'Kuwait', 'Qatar', 'Bahrain', 'Oman', 'Jordan'],
       activeAccountsTitle: 'Dedicated Track Mentored by Coach Mahmud Alkassar',
@@ -1461,28 +1502,36 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       leadRest:
         '— transparently separating direct retail profit from standard marketing plan network commissions and incentives.',
       leadParagraph:
-        'Growing rewards as sales and business activity expand. The program combines direct retail profit with network commissions and official performance incentives.',
+        'Growing rewards as sales and business activity expand. Combine 80% of direct retail profit with team commissions up to 37% — scaling up to 71% with leadership bonuses and incentives under DXN’s official marketing plan.',
+      retailJewelSub: 'Direct Earnings on Every Retail Order',
+      retailJewelTitle: '80% of Retail Profit',
+      retailJewelDesc:
+        'Earn 80% of the difference between retail price and member price on every direct order via your link — no 100 PV required.',
+      teamJewelSub: 'Official DXN Financial Plan',
+      teamJewelTitle: '37% Team Commission — Up to 71%',
+      teamJewelDesc:
+        'Team commissions reach up to 37% and scale up to 71% with bonuses & incentives under DXN’s approved marketing plan.',
       commissionSub: 'Official DXN Marketing Plan',
       commissionUpTo: 'Up to',
-      commissionLabel: 'Commission Up to 37%',
+      commissionLabel: '37% Team Commission — Up to 71%',
       commissionDesc:
-        'Commission tiers follow DXN’s official marketing plan; actual earnings depend on team effort and overall sales volume.',
+        'Commission tiers and bonuses follow DXN’s official marketing plan; actual earnings depend on team effort and overall sales volume.',
       twoStreamsBadge: 'Two Income Streams with Distinct Terms',
       pillars: [
         {
-          badge: 'No 100 PV Required',
+          badge: '80% Retail Profit • No 100 PV',
           title: 'Retail Profit',
-          desc: 'Direct profit from the margin between member price and retail price (varying by product, market, and sales method). Retail profit via your personal link does not require 100 PV monthly.',
+          desc: 'Earn 80% of the retail profit (the difference between retail and member price) on every order placed through your personal storefront link — without requiring 100 PV monthly.',
         },
         {
-          badge: '100 PV Monthly Qual.',
-          title: 'Network Commissions',
-          desc: 'Qualify for commissions, bonuses, and promotions based on network activity and the approved plan. Standard plan bonuses require 100 PV monthly qualification — which influencers can fulfill through qualifying audience purchases via their link with zero personal buying.',
+          badge: '37% to 71% • 100 PV Monthly',
+          title: 'Team & Network Commissions',
+          desc: 'Team commissions reach up to 37% and scale up to 71% with bonuses & incentives under the approved plan. Followers who join as members are placed automatically under your member code with zero team-management burden, and 100 PV qualification can be met through qualifying audience orders.',
         },
         {
           badge: 'Ranks & Trips • Crown Ambassador',
           title: 'Bonuses & Incentives',
-          desc: 'Leadership promotions, cash bonuses, and international travel incentives under official plan terms all the way up to Crown Ambassador.',
+          desc: 'Leadership promotions, extra bonuses, cash incentives, and international travel under official plan terms all the way up to Crown Ambassador.',
         },
         {
           badge: 'Shared Value for All',
@@ -1490,17 +1539,27 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           desc: 'Your audience gets authentic global daily wellness essentials with clarity, while you build compounding, trust-driven income.',
         },
       ],
-      calcBadge: 'Illustrative Retail Earnings Simulator (USD)',
+      calcBadge: 'Illustrative Retail Profit Simulator (80% Share • USD)',
       calcTitle: 'Slide to Estimate Your Audience Impact',
-      calcDescBeforePct: 'An illustrative retail example based on a conservative',
-      calcDescBetween: 'monthly buyer rate at an average',
-      calcDescAfterProfit: 'retail profit per order.',
+      calcDescBeforePct: 'Illustrative 80% retail profit estimate based on a monthly buyer rate of',
+      calcDescBetween: 'at an average creator profit of',
+      calcDescAfterProfit: 'per order on the selected product.',
+      calcProductLabel: 'Choose a sample product:',
+      calcProducts: [
+        { id: 'coffee', name: 'Lingzhi Coffee • $15', profitPerOrder: 3, profitLabel: 'Your 80%: $3 / order' },
+        { id: 'spirulina', name: 'Spirulina • $10.4', profitPerOrder: 2.1, profitLabel: 'Your 80%: $2.1 / order' },
+        { id: 'reishi', name: 'Reishi Gano • $57', profitPerOrder: 11.4, profitLabel: 'Your 80%: $11.4 / order' },
+      ],
+      buyerRateLabel: 'Monthly Audience Buyer Rate',
+      buyerRateUnit: 'of followers',
       audienceLabel: 'Follower Audience Size',
       followersUnit: 'followers',
       sliderAria: 'Follower audience size',
-      monthlyEstimateLabel: 'Estimated Monthly Retail Profit',
-      monthlyBuyersLabel: 'Monthly Buyers (0.5%)',
-      annualEstimateLabel: 'Annual Estimate',
+      monthlyEstimateLabel: 'Estimated Monthly Retail Profit (80%)',
+      monthlyBuyersLabel: 'Estimated Monthly Orders',
+      annualEstimateLabel: 'Annual Retail Estimate',
+      calcTeamBonusNote:
+        'Team commissions (up to 37%, scaling to 71% with bonuses) from followers who register as members come on top of this.',
       disclaimerStrong: 'Official Disclaimer:',
       disclaimerBody:
         'These figures are purely illustrative retail estimates and do not guarantee fixed income. Actual earnings depend on audience engagement, content quality, market availability, and compliance with the official DXN marketing plan terms.',
@@ -1539,6 +1598,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         },
       ],
       aboutBadge: 'About DXN Global',
+      aboutMotto: 'One World One Market • عالم واحد، سوق واحدة',
       aboutHeadlinePrefix: '“Global expertise and a vision that creates',
       aboutHeadlineHighlight: 'opportunities for the future.”',
       aboutP1BeforeDxn: 'Founded in',
@@ -1643,6 +1703,9 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       ],
       dxnRegisterTitle: 'Register Your DXN Membership Instantly',
       dxnRegisterSub: 'Official direct registration link mentored by Coach Mahmud Alkassar',
+      sponsorCodeLabel: 'Official Sponsor Code',
+      copySponsorBtn: 'Copy Code',
+      copiedSponsorBtn: 'Copied',
       directWhatsappBtn: 'Direct Chat on WhatsApp',
       directMessageBtn: 'WhatsApp / Phone',
       directEmailBtn: 'Email Us',
@@ -1690,7 +1753,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'Turkey',
         'Other Country',
       ],
-      accountUrlLabel: 'Main Account URL (Instagram / TikTok / YouTube) *',
+      accountUrlLabel: 'Main Account URL (Instagram / TikTok / YouTube / Facebook / Snapchat) *',
       nicheLabel: 'Content Niche *',
       niches: [
         'Lifestyle & Daily Vlogs',
@@ -1769,14 +1832,14 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       closeAria: 'Close Executive Brief',
       metrics: [
         { value: '$0', label: 'Setup Cost', sub: '0 mandatory purchase' },
-        { value: '37%', label: 'Commission Up To', sub: 'Plus retail margin' },
-        { value: '743 / 192', label: 'Global & Health SKUs', sub: 'FY27 Q2 Investor Deck' },
+        { value: '80%', label: 'of Retail Profit', sub: 'Direct on every order' },
+        { value: '37% — 71%', label: 'Team & Bonus Plan', sub: 'With official incentives' },
         { value: '180+ / 23M+', label: 'Countries & Members', sub: 'Established 1993' },
       ],
       tracksHeading: 'Eligibility & Admission Tracks',
-      track1Title: '1) Official SMIP Influencer Track: 50,000+ Followers',
+      track1Title: '1) Official SMIP Track: 50,000+ Followers on One Account',
       track1Desc:
-        'Official admission to the Influencer Program and dedicated personal storefront link requires at least 50,000 followers on any social platform, subject to senior management review.',
+        'Official admission for the dedicated personal storefront & QR code requires at least 50,000 followers on one account (manual verification within 24 hours upon review).',
       track2Title: '2) Dedicated Mentorship Track (Under 50,000 Followers)',
       track2Desc:
         'High-engagement creators under 50K followers qualify for specialized hands-on training and business onboarding mentored directly by Coach Mahmud Alkassar (independent of the SMIP link).',

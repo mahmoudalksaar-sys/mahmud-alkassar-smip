@@ -135,10 +135,15 @@ export function RoadmapAboutSection() {
         >
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#DFB963]/16 pb-6">
             <div>
-              <span className="inline-flex items-center gap-1.5 font-ui text-xs font-semibold text-[#28D49E]">
-                <Globe2 className="h-4 w-4" />
-                {rm.aboutBadge}
-              </span>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 font-ui text-xs font-semibold text-[#28D49E]">
+                  <Globe2 className="h-4 w-4" />
+                  {rm.aboutBadge}
+                </span>
+                <span className="bento-sub-pill rounded-full px-3 py-0.5 font-ui text-[11px] font-bold text-[#F4DC96]">
+                  {rm.aboutMotto}
+                </span>
+              </div>
               <h3 className="mt-2 font-display text-2xl font-bold leading-snug text-[#F6F2E9] sm:text-3xl md:text-4xl">
                 {rm.aboutHeadlinePrefix}{' '}
                 <span className="text-gold-gradient">{rm.aboutHeadlineHighlight}</span>

@@ -72,48 +72,51 @@ export function EarningsSimulatorSection() {
             </p>
 
             {/* Signature 37% Commission Callout Box in Royal Emerald & Gold */}
-            <div className="mt-7 luxury-border-glow">
-              <div className="luxury-border-inner bento-gold-card gold-shimmer-sweep p-5 sm:p-6">
-                <div className="flex items-center justify-between gap-4">
-                  <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-lg font-extrabold leading-snug text-[#F6F2E9] sm:text-xl">
-                      {er.commissionLabel}
-                    </h3>
-                    <p className="mt-1.5 font-body text-[13.5px] leading-[1.78] text-[#C8DBD2]">
-                      {er.commissionDesc}
-                    </p>
-                  </div>
+            <TiltCard className="mt-7 rounded-[1.55rem]">
+              <div className="luxury-border-glow">
+                <div className="luxury-border-inner bento-gold-card gold-shimmer-sweep p-5 sm:p-6">
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-display text-lg font-extrabold leading-snug text-[#F6F2E9] sm:text-xl">
+                        {er.commissionLabel}
+                      </h3>
+                      <p className="mt-1.5 font-body text-[13.5px] leading-[1.78] text-[#C8DBD2]">
+                        {er.commissionDesc}
+                      </p>
+                    </div>
 
-                  <div className="earnings-jewel-box flex h-[86px] w-[104px] shrink-0 flex-col items-center justify-center rounded-2xl px-2.5 sm:h-[94px] sm:w-[114px]">
-                    <span
-                      className="font-ui text-3xl font-black leading-none text-gold-gradient sm:text-[36px]"
-                      dir="ltr"
-                    >
-                      37%
-                    </span>
-                    <span className="mt-1 font-ui text-[10px] font-bold text-[#28D49E]">
-                      {er.commissionUpTo}
-                    </span>
+                    <div className="earnings-jewel-box flex h-[86px] w-[104px] shrink-0 flex-col items-center justify-center rounded-2xl px-2.5 sm:h-[94px] sm:w-[114px]">
+                      <span
+                        className="font-ui text-3xl font-black leading-none text-gold-gradient sm:text-[36px]"
+                        dir="ltr"
+                      >
+                        37%
+                      </span>
+                      <span className="mt-1 font-ui text-[10px] font-bold text-[#28D49E]">
+                        {er.commissionUpTo}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            </TiltCard>
           </Reveal>
 
-          {/* End Column (Left in RTL, Right in LTR): 4 Divided Official Pillars */}
-          <Reveal delay={0.07} className="lg:col-span-7">
-            <div className="glass-emerald-strong rounded-3xl px-5 py-2 sm:px-8 sm:py-3">
-              <div className="divide-y divide-[#DFB963]/16">
-                {er.pillars.map((pillar, idx) => {
-                  const isEmeraldCheck = idx % 2 === 0;
-                  return (
-                    <div
-                      key={pillar.title}
-                      className="flex items-start gap-3.5 py-5 sm:gap-4 sm:py-6"
-                    >
+          {/* End Column (Left in RTL, Right in LTR): 4 Separate 3D TiltCard Official Pillars */}
+          <div className="grid grid-cols-1 gap-4 lg:col-span-7">
+            {er.pillars.map((pillar, idx) => {
+              const isEmeraldCheck = idx % 2 === 0;
+              return (
+                <Reveal key={pillar.title} delay={0.05 + idx * 0.05}>
+                  <TiltCard
+                    className={`rounded-2xl p-5 sm:p-6 ${
+                      isEmeraldCheck ? 'glass-emerald-strong' : 'bento-gold-card'
+                    }`}
+                  >
+                    <div className="flex items-start gap-3.5 sm:gap-4">
                       <div
                         aria-hidden="true"
-                        className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${
+                        className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
                           isEmeraldCheck
                             ? 'border-[#1BC48E]/42 bg-[#1BC48E]/14 text-[#28D49E]'
                             : 'border-[#DFB963]/42 bg-[#DFB963]/14 text-[#F4DC96]'
@@ -145,11 +148,11 @@ export function EarningsSimulatorSection() {
                         </p>
                       </div>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-          </Reveal>
+                  </TiltCard>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
 
         {/* Dedicated 2-Card Stream Comparison: "مصدران للأرباح بشروط مختلفة" */}

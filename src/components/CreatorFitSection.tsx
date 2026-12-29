@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Reveal } from './Reveal';
+import { TiltCard } from './TiltCard';
 import { triggerHaptic } from '../utils/haptics';
 
 const PROFILE_ICONS = [Sun, HeartPulse, Wand2, BookOpen, Film, Briefcase];
@@ -66,25 +67,27 @@ export function CreatorFitSection({ onOpenBrief }: CreatorFitSectionProps) {
           </p>
         </Reveal>
 
-        {/* Sleek Compact 2x3 / 3x2 Creator Archetypes Grid */}
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Sleek Compact 2x3 / 3x2 Creator Archetypes 3D TiltCards Grid */}
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {t.creatorFit.profiles.map((item, idx) => {
             const Icon = PROFILE_ICONS[idx % PROFILE_ICONS.length];
             return (
               <Reveal key={item.title} delay={idx * 0.04}>
-                <div className="glass-emerald flex h-full items-start gap-3.5 rounded-2xl p-4 transition-colors hover:border-[#DFB963]/38">
-                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#DFB963]/24 bg-[#03130E]/85 text-[#F4DC96]">
-                    <Icon className="h-4 w-4" />
+                <TiltCard className="glass-emerald h-full rounded-2xl p-4 sm:p-5">
+                  <div className="flex h-full items-start gap-3.5">
+                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#DFB963]/24 bg-[#03130E]/85 text-[#F4DC96]">
+                      <Icon className="h-4 w-4" />
+                    </div>
+                    <div>
+                      <h3 className="font-ui text-sm font-bold text-[#F6F2E9] sm:text-[15px]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 font-body text-[13.5px] leading-[1.7] text-[#C8DBD2]">
+                        {item.desc}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-ui text-sm font-bold text-[#F6F2E9] sm:text-[15px]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 font-body text-[13.5px] leading-[1.7] text-[#C8DBD2]">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
+                </TiltCard>
               </Reveal>
             );
           })}

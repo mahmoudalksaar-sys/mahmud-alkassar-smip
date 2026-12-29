@@ -189,64 +189,60 @@ export function SmipProgramSection() {
             </Reveal>
           </div>
 
-          {/* ROW 3: Full-Width Markets & Eligibility Banner + Inset Special Track Box */}
-          <Reveal delay={0.16}>
-            <div className="bento-gold-card rounded-3xl p-6 sm:p-8">
-              <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-                {/* Markets + Official 50K+ SMIP Condition inside Royal Inner Frame (7 cols) */}
-                <div className="lg:col-span-7">
-                  <div className="bento-pilot-frame overflow-hidden rounded-2xl p-5 sm:p-6">
-                    {/* Subtle Top Royal Gold-Emerald Shimmer Line */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-l from-[#1BC48E]/70 via-[#DFB963] to-transparent"
-                    />
+          {/* ROW 3: Two Separate 3D TiltCards — Markets & 50K+ Pilot Card (7 cols) + Special Track Card (5 cols) */}
+          <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
+            {/* Markets + Official 50K+ SMIP Condition Card (7 cols) */}
+            <Reveal delay={0.15} className="lg:col-span-7">
+              <TiltCard className="bento-pilot-frame h-full overflow-hidden rounded-3xl p-6 sm:p-8">
+                {/* Subtle Top Royal Gold-Emerald Shimmer Line */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-l from-[#1BC48E]/70 via-[#DFB963] to-transparent"
+                />
 
-                    <div className="inline-flex items-center gap-2 rounded-full border border-[#DFB963]/32 bg-[#DFB963]/12 px-3 py-1 font-ui text-[11.5px] font-bold text-[#F4DC96]">
-                      <MapPin className="h-3.5 w-3.5 text-[#DFB963]" />
-                      <span>{s.marketsLabel}</span>
-                    </div>
-
-                    <h3 className="mt-3.5 text-balance font-display text-xl font-extrabold leading-[1.45] text-gold-gradient sm:text-2xl lg:text-[26px]">
-                      {s.pilotHeadline}
-                    </h3>
-
-                    <p className="mt-3 font-body text-[14.5px] leading-[1.82] text-[#DCE7E1]">
-                      {s.eligibilityNote}
-                    </p>
-
-                    <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#DFB963]/16 pt-4">
-                      {s.markets.map((country) => (
-                        <span
-                          key={country}
-                          className="bento-sub-pill inline-flex items-center rounded-full px-3.5 py-1.5 font-ui text-xs font-semibold text-[#E8E2D4]"
-                        >
-                          {country}
-                        </span>
-                      ))}
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1BC48E]/40 bg-[#1BC48E]/16 px-3.5 py-1.5 font-ui text-xs font-bold text-[#28D49E]">
-                        <Sparkles className="h-3.5 w-3.5" />
-                        <span>{s.comingSoonBadge}</span>
-                      </span>
-                    </div>
-                  </div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#DFB963]/32 bg-[#DFB963]/12 px-3 py-1 font-ui text-[11.5px] font-bold text-[#F4DC96]">
+                  <MapPin className="h-3.5 w-3.5 text-[#DFB963]" />
+                  <span>{s.marketsLabel}</span>
                 </div>
 
-                {/* Inset Emerald Special Track Box for <50K Creators (5 cols) */}
-                <div className="lg:col-span-5">
-                  <div className="bento-emerald-inset rounded-2xl p-5 sm:p-6">
-                    <div className="inline-flex items-center gap-2 font-ui text-xs font-bold text-[#28D49E] sm:text-[13px]">
-                      <Sparkles className="h-4 w-4 shrink-0 text-[#28D49E]" />
-                      <span>{s.activeAccountsTitle}</span>
-                    </div>
-                    <p className="mt-2.5 font-body text-[14.5px] leading-[1.85] text-[#DCE7E1]">
-                      {s.activeAccountsDesc}
-                    </p>
-                  </div>
+                <h3 className="mt-3.5 text-balance font-display text-xl font-extrabold leading-[1.45] text-gold-gradient sm:text-2xl lg:text-[26px]">
+                  {s.pilotHeadline}
+                </h3>
+
+                <p className="mt-3 font-body text-[14.5px] leading-[1.82] text-[#DCE7E1]">
+                  {s.eligibilityNote}
+                </p>
+
+                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#DFB963]/16 pt-4">
+                  {s.markets.map((country) => (
+                    <span
+                      key={country}
+                      className="bento-sub-pill inline-flex items-center rounded-full px-3.5 py-1.5 font-ui text-xs font-semibold text-[#E8E2D4]"
+                    >
+                      {country}
+                    </span>
+                  ))}
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1BC48E]/40 bg-[#1BC48E]/16 px-3.5 py-1.5 font-ui text-xs font-bold text-[#28D49E]">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>{s.comingSoonBadge}</span>
+                  </span>
                 </div>
-              </div>
-            </div>
-          </Reveal>
+              </TiltCard>
+            </Reveal>
+
+            {/* Separate Emerald Special Track Card for <50K Creators (5 cols) */}
+            <Reveal delay={0.19} className="lg:col-span-5">
+              <TiltCard className="bento-emerald-inset flex h-full flex-col justify-center rounded-3xl p-6 sm:p-8">
+                <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#1BC48E]/34 bg-[#1BC48E]/14 px-3 py-1 font-ui text-xs font-bold text-[#28D49E]">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#28D49E]" />
+                  <span>{s.activeAccountsTitle}</span>
+                </div>
+                <p className="mt-4 font-body text-[15px] leading-[1.88] text-[#DCE7E1]">
+                  {s.activeAccountsDesc}
+                </p>
+              </TiltCard>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

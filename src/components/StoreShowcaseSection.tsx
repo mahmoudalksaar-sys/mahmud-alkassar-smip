@@ -18,6 +18,7 @@ import { BRAND_CONFIG } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
 import { AnimatedCounter } from './AnimatedCounter';
 import { Reveal } from './Reveal';
+import { TiltCard } from './TiltCard';
 import { SmoothImage } from './SmoothImage';
 import { triggerHaptic } from '../utils/haptics';
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
@@ -253,45 +254,49 @@ export function StoreShowcaseSection() {
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {storeSamples.map((sample, idx) => (
-              <div
+              <TiltCard
                 key={sample.src}
                 onClick={() => {
                   triggerHaptic(8);
                   setZoomedIndex(idx);
                 }}
-                role="button"
-                tabIndex={0}
-                data-cursor-label={isRtl ? 'تكبير' : 'Zoom'}
-                onKeyDown={(e) => e.key === 'Enter' && setZoomedIndex(idx)}
-                className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#DFB963]/18 bg-[#03130E] transition-colors hover:border-[#DFB963]/42"
+                className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#DFB963]/20 bg-[#03130E]"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFB963]/14 bg-[#062018]/75 px-3.5 py-2.5">
-                  <span className="font-ui text-xs font-bold text-[#F6F2E9]">{sample.label}</span>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 font-ui text-[10.5px] font-semibold ${
-                      idx === 0
-                        ? 'border border-[#1BC48E]/35 bg-[#1BC48E]/14 text-[#28D49E]'
-                        : 'border border-[#DFB963]/30 bg-[#DFB963]/12 text-[#F4DC96]'
-                    }`}
-                  >
-                    {sample.tag}
-                  </span>
-                </div>
-                <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#03130E]">
-                  <SmoothImage
-                    src={sample.src}
-                    alt={sample.alt}
-                    wrapperClassName="h-full w-full"
-                    className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                  <div className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-[#03130E]/75 via-transparent to-transparent p-3.5 opacity-90 transition-opacity group-hover:opacity-100">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F6F2E9]/25 bg-[#03130E]/82 px-3 py-1.5 font-ui text-[11.5px] font-semibold text-[#F6F2E9] backdrop-blur-md">
-                      <ZoomIn className="h-3.5 w-3.5 text-[#F4DC96]" />
-                      {st.zoomHint}
+                <div
+                  role="button"
+                  tabIndex={0}
+                  data-cursor-label={isRtl ? 'تكبير' : 'Zoom'}
+                  onKeyDown={(e) => e.key === 'Enter' && setZoomedIndex(idx)}
+                  className="flex h-full flex-col"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFB963]/14 bg-[#062018]/75 px-3.5 py-2.5">
+                    <span className="font-ui text-xs font-bold text-[#F6F2E9]">{sample.label}</span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 font-ui text-[10.5px] font-semibold ${
+                        idx === 0
+                          ? 'border border-[#1BC48E]/35 bg-[#1BC48E]/14 text-[#28D49E]'
+                          : 'border border-[#DFB963]/30 bg-[#DFB963]/12 text-[#F4DC96]'
+                      }`}
+                    >
+                      {sample.tag}
                     </span>
                   </div>
+                  <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#03130E]">
+                    <SmoothImage
+                      src={sample.src}
+                      alt={sample.alt}
+                      wrapperClassName="h-full w-full"
+                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                    <div className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-[#03130E]/75 via-transparent to-transparent p-3.5 opacity-90 transition-opacity group-hover:opacity-100">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F6F2E9]/25 bg-[#03130E]/82 px-3 py-1.5 font-ui text-[11.5px] font-semibold text-[#F6F2E9] backdrop-blur-md">
+                        <ZoomIn className="h-3.5 w-3.5 text-[#F4DC96]" />
+                        {st.zoomHint}
+                      </span>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </TiltCard>
             ))}
           </div>
 
@@ -302,12 +307,12 @@ export function StoreShowcaseSection() {
           </p>
         </Reveal>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {st.steps.map((step, idx) => {
             const Icon = STEP_ICONS[idx % STEP_ICONS.length];
             return (
               <Reveal key={step.num} delay={idx * 0.06}>
-                <div className="glass-emerald relative h-full rounded-2xl p-5 transition-colors hover:border-[#1BC48E]/40">
+                <TiltCard className="glass-emerald relative h-full rounded-2xl p-5">
                   <div className="mb-4 flex items-center justify-between">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E7C5B]/22 text-[#28D49E]">
                       <Icon className="h-5 w-5" />
@@ -320,7 +325,7 @@ export function StoreShowcaseSection() {
                   <p className="mt-2 font-body text-[14.5px] leading-[1.8] text-[#C8DBD2] sm:text-[15px]">
                     {step.desc}
                   </p>
-                </div>
+                </TiltCard>
               </Reveal>
             );
           })}

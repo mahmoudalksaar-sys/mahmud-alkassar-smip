@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Coins,
   Users,
@@ -25,6 +26,7 @@ export function EarningsSimulatorSection() {
   const [followers, setFollowers] = useState(50000);
   const [buyerRatePct, setBuyerRatePct] = useState(0.5);
   const [productIdx, setProductIdx] = useState(0);
+  const [mobileStreamIdx, setMobileStreamIdx] = useState<0 | 1>(0);
 
   const activeProduct = er.calcProducts[productIdx] ?? er.calcProducts[0];
   const estimatedBuyers = Math.round(followers * (buyerRatePct / 100));
@@ -66,68 +68,68 @@ export function EarningsSimulatorSection() {
           </p>
         </Reveal>
 
-        {/* Centered Signature Dual-Jewel Banner: 80% Retail Profit + 37%→71% Team & Bonuses */}
-        <Reveal delay={0.05} className="mx-auto max-w-5xl">
+        {/* Centered Signature Dual-Jewel Banner: Headlines & Numbers ONLY (Explanations Live Below) */}
+        <Reveal delay={0.05} className="mx-auto max-w-4xl">
           <div className="luxury-border-glow">
-            <div className="luxury-border-inner bento-gold-card gold-shimmer-sweep overflow-hidden p-5 sm:p-7">
-              <div className="grid grid-cols-1 divide-y divide-[#DFB963]/18 lg:grid-cols-2 lg:divide-x lg:divide-y-0 lg:rtl:divide-x-reverse">
-                {/* Jewel 1: 80% Retail Profit */}
-                <div className="flex flex-col items-center gap-4 pb-6 text-center sm:flex-row sm:gap-5 sm:text-start lg:pb-0 lg:pe-8">
-                  <div className="earnings-jewel-box flex h-[108px] w-[124px] shrink-0 flex-col items-center justify-center rounded-2xl px-3">
-                    <span className="font-ui text-[10px] font-semibold text-[#A4BCB2]">
+            <div className="luxury-border-inner bento-gold-card gold-shimmer-sweep overflow-hidden p-4 sm:p-6">
+              <div className="grid grid-cols-1 divide-y divide-[#DFB963]/18 md:grid-cols-2 md:divide-x md:divide-y-0 md:rtl:divide-x-reverse">
+                {/* Jewel 1: 80% Retail Profit (Headline Only) */}
+                <div className="flex items-center gap-4 pb-4 md:pb-0 md:pe-7">
+                  <div className="earnings-jewel-box flex h-[88px] w-[108px] shrink-0 flex-col items-center justify-center rounded-2xl px-2.5 sm:h-[96px] sm:w-[116px]">
+                    <span className="font-ui text-[9.5px] font-semibold text-[#A4BCB2]">
                       {isRtl ? 'مباشرة' : 'Direct'}
                     </span>
                     <span
-                      className="mt-0.5 font-ui text-3xl font-black leading-none text-[#28D49E] sm:text-[34px]"
+                      className="mt-0.5 font-ui text-2xl font-black leading-none text-[#28D49E] sm:text-3xl"
                       dir="ltr"
                     >
                       80%
                     </span>
-                    <span className="mt-1.5 font-ui text-[10.5px] font-bold text-[#F4DC96]">
+                    <span className="mt-1 font-ui text-[10px] font-bold text-[#F4DC96]">
                       {isRtl ? 'ربح التجزئة' : 'Retail Share'}
                     </span>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="inline-flex items-center gap-1.5 font-ui text-[11.5px] font-bold text-[#28D49E]">
+                    <div className="inline-flex items-center gap-1.5 font-ui text-[11px] font-bold text-[#28D49E]">
                       <Coins className="h-3.5 w-3.5 shrink-0" />
                       <span>{er.retailJewelSub}</span>
                     </div>
-                    <h3 className="mt-1 font-display text-lg font-extrabold text-[#F6F2E9] sm:text-xl">
+                    <h3 className="mt-1 font-display text-lg font-extrabold leading-snug text-[#F6F2E9] sm:text-xl">
                       {er.retailJewelTitle}
                     </h3>
-                    <p className="mt-1 font-body text-[13.5px] leading-[1.75] text-[#D7E5DE]">
-                      {er.retailJewelDesc}
-                    </p>
+                    <span className="mt-2 inline-flex items-center rounded-full border border-[#1BC48E]/35 bg-[#1BC48E]/12 px-2.5 py-0.5 font-ui text-[10.5px] font-bold text-[#28D49E]">
+                      {isRtl ? 'بدون شرط 100 PV' : 'No 100 PV Required'}
+                    </span>
                   </div>
                 </div>
 
-                {/* Jewel 2: 37% Team Commission -> Up to 71% with Bonuses & Incentives */}
-                <div className="flex flex-col items-center gap-4 pt-6 text-center sm:flex-row sm:gap-5 sm:text-start lg:ps-8 lg:pt-0">
-                  <div className="earnings-jewel-box flex h-[108px] w-[124px] shrink-0 flex-col items-center justify-center rounded-2xl px-3">
-                    <span className="font-ui text-[10.5px] font-semibold text-[#C8DBD2]">
+                {/* Jewel 2: 37% Team Commission -> Up to 71% (Headline Only) */}
+                <div className="flex items-center gap-4 pt-4 md:ps-7 md:pt-0">
+                  <div className="earnings-jewel-box flex h-[88px] w-[108px] shrink-0 flex-col items-center justify-center rounded-2xl px-2.5 sm:h-[96px] sm:w-[116px]">
+                    <span className="font-ui text-[10px] font-semibold text-[#C8DBD2]">
                       {isRtl ? 'من 37% حتى' : 'From 37% to'}
                     </span>
                     <span
-                      className="mt-0.5 font-ui text-3xl font-black leading-none text-gold-gradient sm:text-[34px]"
+                      className="mt-0.5 font-ui text-2xl font-black leading-none text-gold-gradient sm:text-3xl"
                       dir="ltr"
                     >
                       71%
                     </span>
-                    <span className="mt-1.5 font-ui text-[10.5px] font-bold text-[#28D49E]">
+                    <span className="mt-1 font-ui text-[10px] font-bold text-[#28D49E]">
                       {isRtl ? 'مع العلاوات' : 'With Bonuses'}
                     </span>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="inline-flex items-center gap-1.5 font-ui text-[11.5px] font-bold text-[#DFB963]">
+                    <div className="inline-flex items-center gap-1.5 font-ui text-[11px] font-bold text-[#DFB963]">
                       <TrendingUp className="h-3.5 w-3.5 shrink-0" />
                       <span>{er.teamJewelSub}</span>
                     </div>
-                    <h3 className="mt-1 font-display text-lg font-extrabold text-[#F6F2E9] sm:text-xl">
+                    <h3 className="mt-1 font-display text-lg font-extrabold leading-snug text-[#F6F2E9] sm:text-xl">
                       {er.teamJewelTitle}
                     </h3>
-                    <p className="mt-1 font-body text-[13.5px] leading-[1.75] text-[#D7E5DE]">
-                      {er.teamJewelDesc}
-                    </p>
+                    <span className="mt-2 inline-flex items-center rounded-full border border-[#DFB963]/35 bg-[#DFB963]/12 px-2.5 py-0.5 font-ui text-[10.5px] font-bold text-[#F4DC96]">
+                      {isRtl ? 'تأهيل 100 PV شهرياً' : '100 PV Monthly Qual.'}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -136,7 +138,7 @@ export function EarningsSimulatorSection() {
         </Reveal>
 
         {/* Centered Architectural Dual-Branch Connector: "مصدران للأرباح بشروط مختلفة" */}
-        <Reveal delay={0.08} className="my-6 flex flex-col items-center">
+        <Reveal delay={0.08} className="my-5 flex flex-col items-center sm:my-6">
           <div className="bento-sub-pill inline-flex items-center gap-2 rounded-full px-5 py-1.5 shadow-[0_6px_20px_rgba(0,0,0,0.2)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#DFB963]" />
             <span className="font-ui text-xs font-bold text-[#F4DC96] sm:text-[13px]">
@@ -148,17 +150,17 @@ export function EarningsSimulatorSection() {
           <svg
             aria-hidden="true"
             viewBox="0 0 260 40"
-            className="mt-1 h-9 w-56 sm:h-10 sm:w-64"
+            className="mt-1 h-8 w-52 sm:h-10 sm:w-64"
             fill="none"
           >
             <defs>
               <linearGradient id="branchRightGold" x1="130" y1="0" x2="245" y2="38" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#DFB963" />
-                <stop offset="100%" stopColor="#F4DC96" stopOpacity="0.6" />
+                <stop offset="100%" stopColor="#F4DC96" stopOpacity="0.65" />
               </linearGradient>
               <linearGradient id="branchLeftEmerald" x1="130" y1="0" x2="15" y2="38" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#DFB963" />
-                <stop offset="100%" stopColor="#28D49E" stopOpacity="0.7" />
+                <stop offset="100%" stopColor="#28D49E" stopOpacity="0.75" />
               </linearGradient>
             </defs>
             <path d="M 130 0 L 130 14" stroke="#DFB963" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.75" />
@@ -179,8 +181,135 @@ export function EarningsSimulatorSection() {
           </svg>
         </Reveal>
 
-        {/* Symmetrical 2x2 Editorial Pillar Grid */}
-        <div className="mb-12 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
+        {/* MOBILE-BESPOKE INTERACTIVE EXPERIENCE (< md):
+            The two branches connect directly into 2 side-by-side interactive stream tabs! */}
+        <div className="mb-10 space-y-4 md:hidden">
+          {/* Side-by-Side 2-Stream Selector Tabs directly under the Left & Right Branches */}
+          <div className="grid grid-cols-2 gap-2.5">
+            {([0, 1] as const).map((idx) => {
+              const pillar = er.pillars[idx];
+              const Icon = PILLAR_ICONS[idx];
+              const active = mobileStreamIdx === idx;
+              return (
+                <button
+                  key={pillar.title}
+                  type="button"
+                  onClick={() => {
+                    triggerHaptic(8);
+                    setMobileStreamIdx(idx);
+                  }}
+                  aria-pressed={active}
+                  className={`flex flex-col items-center justify-center rounded-2xl px-3 py-3 text-center transition-all cursor-pointer ${
+                    active
+                      ? idx === 0
+                        ? 'gateway-pill-active-gold'
+                        : 'gateway-pill-active-emerald'
+                      : 'gateway-pill-idle'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5">
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span className="font-ui text-sm font-black" dir="ltr">
+                      {idx === 0 ? '80%' : '37%–71%'}
+                    </span>
+                  </div>
+                  <span className="mt-1 font-display text-[12.5px] font-bold leading-tight">
+                    {pillar.title}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Animated Active Stream Detail Card */}
+          <AnimatePresence mode="wait">
+            {(() => {
+              const activePillar = er.pillars[mobileStreamIdx];
+              const ActiveIcon = PILLAR_ICONS[mobileStreamIdx];
+              const isRetail = mobileStreamIdx === 0;
+              return (
+                <motion.div
+                  key={mobileStreamIdx}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2 }}
+                  className={`${
+                    isRetail ? 'bento-gold-card' : 'glass-emerald'
+                  } rounded-3xl p-5`}
+                >
+                  <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
+                        isRetail
+                          ? 'border-[#DFB963]/35 bg-[#DFB963]/14 text-[#F4DC96]'
+                          : 'border-[#1BC48E]/35 bg-[#1BC48E]/14 text-[#28D49E]'
+                      }`}
+                    >
+                      <ActiveIcon className="h-5 w-5" />
+                    </div>
+                    <span
+                      className={`inline-flex items-center rounded-full border px-3 py-1 font-ui text-[11px] font-bold ${
+                        isRetail
+                          ? 'border-[#1BC48E]/38 bg-[#1BC48E]/14 text-[#28D49E]'
+                          : 'border-[#DFB963]/38 bg-[#DFB963]/14 text-[#F4DC96]'
+                      }`}
+                    >
+                      {activePillar.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-lg font-bold text-[#F6F2E9]">
+                    {activePillar.title}
+                  </h3>
+                  <p className="mt-2 font-body text-[14px] leading-[1.85] text-[#D7E5DE]">
+                    {activePillar.desc}
+                  </p>
+                </motion.div>
+              );
+            })()}
+          </AnimatePresence>
+
+          {/* Compact Paired Cards for Incentives & Mutual Benefit on Mobile */}
+          <div className="space-y-3 pt-1">
+            {er.pillars.slice(2).map((pillar, offsetIdx) => {
+              const idx = offsetIdx + 2;
+              const Icon = PILLAR_ICONS[idx];
+              const isEmerald = idx === 3;
+              return (
+                <div key={pillar.title} className="glass-emerald rounded-2xl p-4">
+                  <div className="flex items-start gap-3">
+                    <div
+                      className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
+                        isEmerald
+                          ? 'border-[#1BC48E]/30 bg-[#1BC48E]/14 text-[#28D49E]'
+                          : 'border-[#DFB963]/34 bg-[#DFB963]/14 text-[#F4DC96]'
+                      }`}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="font-display text-base font-bold text-[#F6F2E9]">
+                          {pillar.title}
+                        </h3>
+                        <span className="bento-sub-pill rounded-full px-2.5 py-0.5 font-ui text-[10px] font-bold text-[#C8DBD2]">
+                          {pillar.badge}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 font-body text-[13.5px] leading-[1.78] text-[#D7E5DE]">
+                        {pillar.desc}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* DESKTOP & TABLET (>= md): Symmetrical 2x2 Editorial Pillar Grid */}
+        <div className="mb-12 hidden grid-cols-1 gap-4 sm:gap-5 md:grid md:grid-cols-2">
           {er.pillars.map((pillar, idx) => {
             const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
             const isPrimaryGoldCard = idx === 0;

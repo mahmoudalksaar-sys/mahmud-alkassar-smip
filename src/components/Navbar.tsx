@@ -46,11 +46,11 @@ export function Navbar() {
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="luxury-navbar-wrap safe-px fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4"
+      className="luxury-navbar-wrap safe-px fixed inset-x-0 top-0 z-50 px-2.5 pt-2.5 sm:px-6 sm:pt-4"
     >
       <nav
         aria-label={t.nav.ariaLabel}
-        className={`luxury-navbar-bar relative mx-auto flex max-w-6xl 2xl:max-w-[1380px] items-center justify-between gap-2 overflow-hidden rounded-2xl px-3.5 py-2.5 transition-all duration-300 sm:px-5 ${
+        className={`luxury-navbar-bar relative mx-auto flex max-w-6xl 2xl:max-w-[1380px] items-center justify-between gap-2 overflow-hidden rounded-2xl px-2.5 py-2 transition-all duration-300 sm:px-5 sm:py-2.5 ${
           useLightNavbar
             ? 'border border-[#9A7222]/25 bg-[#FAF6EE]/92 shadow-[0_14px_38px_rgba(8,36,27,0.12)] backdrop-blur-xl'
             : scrolled
@@ -59,7 +59,7 @@ export function Navbar() {
         }`}
       >
         {/* Brand Identity — Completely Unobstructed (NO CTA button in navbar) */}
-        <a href="#hero-scrollytelling" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+        <a href="#hero-scrollytelling" className="flex min-w-0 items-center gap-2 sm:gap-3">
           <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-[#DFB963]/55 bg-[#051F17] shadow-[0_0_20px_rgba(223,185,99,0.2)] sm:h-11 sm:w-11">
             <img
               src={BRAND_CONFIG.logoPath}
@@ -69,16 +69,17 @@ export function Navbar() {
           </div>
           <div className={`min-w-0 ${isRtl ? 'text-right' : 'text-left'}`}>
             <p
-              className={`truncate font-display text-sm font-bold leading-tight sm:text-lg ${
+              className={`whitespace-nowrap font-display text-[13.5px] font-bold leading-tight sm:text-lg ${
                 useLightNavbar ? 'text-[#08241B]' : 'text-[#F6F2E9]'
               }`}
             >
               {t.meta.ownerName}
             </p>
             <p
-              className={`truncate font-ui text-[10px] font-medium sm:text-[11px] ${
-                useLightNavbar ? 'text-[#8E6312]' : 'text-[#DFB963]'
-              }`}
+              dir="ltr"
+              className={`whitespace-nowrap font-ui text-[9px] font-medium tracking-tight sm:text-[11px] sm:tracking-normal ${
+                isRtl ? 'text-right' : 'text-left'
+              } ${useLightNavbar ? 'text-[#8E6312]' : 'text-[#DFB963]'}`}
             >
               {t.meta.ownerSubtitle}
             </p>
@@ -110,7 +111,7 @@ export function Navbar() {
             onClick={handleToggleTheme}
             title={isLight ? t.nav.switchToDarkAria : t.nav.switchToLightAria}
             aria-label={isLight ? t.nav.switchToDarkAria : t.nav.switchToLightAria}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-ui text-[11px] font-bold transition-all cursor-pointer sm:px-3 ${
+            className={`inline-flex h-8 w-8 items-center justify-center gap-1.5 rounded-full border font-ui text-[11px] font-bold transition-all cursor-pointer sm:h-auto sm:w-auto sm:px-3 sm:py-1.5 ${
               useLightNavbar
                 ? 'border-[#8A5F10]/45 bg-[#08241B] text-[#F4DC96] shadow-[0_4px_14px_rgba(8,36,27,0.2)] hover:bg-[#0D3628]'
                 : 'border-[#DFB963]/55 bg-[#DFB963]/16 text-[#F7E5AE] shadow-[0_0_16px_rgba(223,185,99,0.22)] hover:border-[#F4DC96] hover:bg-[#DFB963]/28'
@@ -121,20 +122,26 @@ export function Navbar() {
             ) : (
               <Sun className="h-3.5 w-3.5 shrink-0 text-[#F4DC96]" />
             )}
-            <span>{isLight ? t.nav.nightModeLabel : t.nav.dayModeLabel}</span>
+            <span className="hidden sm:inline">
+              {isLight ? t.nav.nightModeLabel : t.nav.dayModeLabel}
+            </span>
           </button>
 
           <button
             type="button"
             onClick={handleToggleLang}
             aria-label={t.nav.langSwitchAria}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-ui text-[11px] font-bold transition-colors cursor-pointer sm:px-3 ${
+            className={`inline-flex h-8 items-center justify-center gap-1 rounded-full border px-2.5 font-ui text-[11px] font-bold transition-colors cursor-pointer sm:h-auto sm:gap-1.5 sm:px-3 sm:py-1.5 ${
               useLightNavbar
                 ? 'border-[#0A6B4D]/35 bg-[#0A6B4D]/10 text-[#08241B] hover:bg-[#0A6B4D]/20'
                 : 'border-[#1BC48E]/38 bg-[#0A3024]/85 text-[#F6F2E9] hover:border-[#DFB963]/65 hover:bg-[#0E7C5B]/40'
             }`}
           >
-            <Globe className={`h-3.5 w-3.5 ${useLightNavbar ? 'text-[#0A6B4D]' : 'text-[#28D49E]'}`} />
+            <Globe
+              className={`hidden h-3.5 w-3.5 sm:block ${
+                useLightNavbar ? 'text-[#0A6B4D]' : 'text-[#28D49E]'
+              }`}
+            />
             <span>{t.nav.langSwitchLabel}</span>
           </button>
         </div>

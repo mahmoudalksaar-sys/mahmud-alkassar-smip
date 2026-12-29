@@ -34,10 +34,27 @@ function toCleanStoreSlug(raw: string, fallback: string): string {
 export function StoreShowcaseSection() {
   const { t, isRtl } = useLanguage();
   const st = t.store;
-  const [zoomed, setZoomed] = useState(false);
+  const [zoomedIndex, setZoomedIndex] = useState<number | null>(null);
   const [creatorInput, setCreatorInput] = useState('');
 
-  useLockBodyScroll(zoomed);
+  useLockBodyScroll(zoomedIndex !== null);
+
+  const storeSamples = [
+    {
+      src: '/products/store-preview-me.webp',
+      label: isRtl ? 'متجر المؤثرين — الشرق الأوسط (الإمارات)' : 'Influencer Storefront — Middle East (UAE)',
+      tag: isRtl ? 'من قلب منصة المؤثرين' : 'Official SMIP View',
+      alt: isRtl
+        ? 'نموذج حقيقي لمتجر المؤثرين الرسمي من DXN في الشرق الأوسط (الإمارات)'
+        : 'Real DXN Middle East (UAE) official influencer storefront preview',
+    },
+    {
+      src: '/products/store-preview.webp',
+      label: isRtl ? 'واجهة المتجر الرسمي — سوق تركيا' : 'Official Storefront — Turkey Market',
+      tag: isRtl ? 'واجهة متعددة الأسواق' : 'Multi-Market View',
+      alt: st.storeImgAlt,
+    },
+  ];
 
   const displayName = creatorInput.trim().replace(/^@+/, '');
   const slug = toCleanStoreSlug(creatorInput, st.previewDefaultSlug);
@@ -171,7 +188,7 @@ export function StoreShowcaseSection() {
 
             <button
               type="button"
-              onClick={() => setZoomed(true)}
+              onClick={() => setZoomedIndex(0)}
               className="inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/35 bg-[#DFB963]/14 px-3 py-1 font-ui text-[11px] font-bold text-[#F4DC96] transition-colors hover:bg-[#DFB963]/25 cursor-pointer"
             >
               <ZoomIn className="h-3.5 w-3.5" />
@@ -217,29 +234,55 @@ export function StoreShowcaseSection() {
             )}
           </AnimatePresence>
 
-          <div
-            onClick={() => setZoomed(true)}
-            role="button"
-            tabIndex={0}
-            data-cursor-label={isRtl ? 'تكبير' : 'Zoom'}
-            onKeyDown={(e) => e.key === 'Enter' && setZoomed(true)}
-            className="group relative cursor-pointer overflow-hidden rounded-2xl border border-[#DFB963]/16 bg-[#03130E]"
-          >
-            <SmoothImage
-              src="/products/store-preview.webp"
-              alt={st.storeImgAlt}
-              wrapperClassName="w-full"
-              className="w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-            />
-            <div className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-[#03130E]/65 via-transparent to-transparent p-4 opacity-90 transition-opacity group-hover:opacity-100">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F6F2E9]/25 bg-[#03130E]/80 px-3.5 py-1.5 font-ui text-xs font-semibold text-[#F6F2E9] backdrop-blur-md">
-                <ZoomIn className="h-3.5 w-3.5 text-[#F4DC96]" />
-                {st.zoomHint}
-              </span>
-            </div>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {storeSamples.map((sample, idx) => (
+              <div
+                key={sample.src}
+                onClick={() => {
+                  triggerHaptic(8);
+                  setZoomedIndex(idx);
+                }}
+                role="button"
+                tabIndex={0}
+                data-cursor-label={isRtl ? 'تكبير' : 'Zoom'}
+                onKeyDown={(e) => e.key === 'Enter' && setZoomedIndex(idx)}
+                className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#DFB963]/18 bg-[#03130E] transition-colors hover:border-[#DFB963]/42"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFB963]/14 bg-[#062018]/75 px-3.5 py-2.5">
+                  <span className="font-ui text-xs font-bold text-[#F6F2E9]">{sample.label}</span>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 font-ui text-[10.5px] font-semibold ${
+                      idx === 0
+                        ? 'border border-[#1BC48E]/35 bg-[#1BC48E]/14 text-[#28D49E]'
+                        : 'border border-[#DFB963]/30 bg-[#DFB963]/12 text-[#F4DC96]'
+                    }`}
+                  >
+                    {sample.tag}
+                  </span>
+                </div>
+                <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#03130E]">
+                  <SmoothImage
+                    src={sample.src}
+                    alt={sample.alt}
+                    wrapperClassName="h-full w-full"
+                    className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-[#03130E]/75 via-transparent to-transparent p-3.5 opacity-90 transition-opacity group-hover:opacity-100">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F6F2E9]/25 bg-[#03130E]/82 px-3 py-1.5 font-ui text-[11.5px] font-semibold text-[#F6F2E9] backdrop-blur-md">
+                      <ZoomIn className="h-3.5 w-3.5 text-[#F4DC96]" />
+                      {st.zoomHint}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
 
-          <p className="mt-3 text-center font-body text-xs text-[#A4BCB2]">{st.turkeyNote}</p>
+          <p className="mt-3.5 text-center font-body text-xs text-[#A4BCB2]">
+            {isRtl
+              ? 'لقطتان حقيقيتان من متجر المؤثرين الرسمي (الشرق الأوسط / الإمارات، وسوق تركيا)؛ تتكيّف العملة والأسعار والمنتجات المتاحة تلقائياً حسب دولة الزائر.'
+              : 'Two real official storefront views (Middle East / UAE & Turkey); currency, pricing, and available products adapt automatically to each visitor’s country.'}
+          </p>
         </Reveal>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -268,33 +311,60 @@ export function StoreShowcaseSection() {
       </div>
 
       <AnimatePresence>
-        {zoomed && (
+        {zoomedIndex !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setZoomed(false)}
-            className="fixed inset-0 z-[85] flex items-center justify-center bg-[#03130E]/92 p-4 backdrop-blur-md"
+            onClick={() => setZoomedIndex(null)}
+            className="fixed inset-0 z-[85] flex flex-col items-center justify-center gap-3 bg-[#03130E]/94 p-4 backdrop-blur-md"
           >
             <button
               type="button"
               aria-label={st.closeZoomAria}
-              onClick={() => setZoomed(false)}
-              className={`fixed top-5 flex h-11 w-11 items-center justify-center rounded-full border border-[#DFB963]/40 bg-[#062018] text-[#F6F2E9] cursor-pointer ${
+              onClick={() => setZoomedIndex(null)}
+              className={`fixed top-5 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[#DFB963]/40 bg-[#062018] text-[#F6F2E9] cursor-pointer ${
                 isRtl ? 'left-5' : 'right-5'
               }`}
             >
               <X className="h-5 w-5" />
             </button>
-            <motion.img
-              initial={{ scale: 0.92, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.92, opacity: 0 }}
-              src="/products/store-preview.webp"
-              alt={st.storeZoomAlt}
+
+            <div
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[88vh] max-w-[95vw] rounded-2xl border border-[#DFB963]/30 object-contain shadow-2xl"
-            />
+              className="flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#062018]/90 p-1.5"
+            >
+              {storeSamples.map((s, idx) => (
+                <button
+                  key={s.src}
+                  type="button"
+                  onClick={() => setZoomedIndex(idx)}
+                  className={`rounded-full px-3.5 py-1.5 font-ui text-xs font-bold transition-all cursor-pointer ${
+                    zoomedIndex === idx
+                      ? 'bg-gradient-to-l from-[#DFB963] to-[#F4DC96] text-[#03130E]'
+                      : 'text-[#C8DBD2] hover:text-[#F6F2E9]'
+                  }`}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[82vh] max-w-[95vw] overflow-y-auto rounded-2xl border border-[#DFB963]/30 bg-[#03130E] shadow-2xl"
+            >
+              <motion.img
+                key={storeSamples[zoomedIndex].src}
+                initial={{ scale: 0.96, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.96, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                src={storeSamples[zoomedIndex].src}
+                alt={storeSamples[zoomedIndex].alt}
+                className="block max-w-full object-contain"
+              />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

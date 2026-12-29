@@ -776,12 +776,12 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         {
           badge: '37% وتصل 71% • تأهيل 100 PV',
           title: 'عمولات شبكة العمل والفريق',
-          desc: 'عمولة الفريق تصل إلى 37% وقد تصل حتى 71% مع العلاوات والحوافز حسب الخطة المالية المعتمدة. المتابع الذي ينضم كعضو يُوضع تلقائياً تحت رمز عضويتك دون أعباء إدارة فريق، ويمكن تحقيق تأهيل 100 PV الشهري من مشتريات جمهورك المؤهلة عبر رابطك دون شراء شخصي.',
+          desc: 'تتنامى عمولة الفريق مع ترقّي رتبتك، وعند وصولك إلى رتبة السفير الملكي (Crown Ambassador) تصل نسبتك إلى 37% وتحصل على كافة العلاوات والحوافز حسب الخطة المالية المعتمدة (بإجمالي يصل حتى 71%). المتابع الذي ينضم كعضو يُوضع تلقائياً تحت رمز عضويتك دون أعباء إدارة فريق، ويمكن تحقيق تأهيل 100 PV الشهري من مشتريات جمهورك المؤهلة عبر رابطك دون شراء شخصي.',
         },
         {
           badge: 'الرتب والرحلات • Crown Ambassador',
           title: 'المكافآت والحوافز',
-          desc: 'ترقيات قيادية، علاوات إضافية، حوافز نقدية، ورحلات دولية تحفيزية وفق شروط الخطة المعتمدة وصولاً إلى رتبة السفير الملكي (Crown Ambassador).',
+          desc: 'ترقيات قيادية، علاوات إضافية، حوافز نقدية، ورحلات دولية تحفيزية؛ وعند وصولك إلى رتبة السفير الملكي (Crown Ambassador) تصل نسبتك إلى 37% وتحصل على كافة العلاوات حسب الخطة المالية المعتمدة.',
         },
         {
           badge: 'قيمة مشتركة للجميع',
@@ -906,7 +906,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         },
         {
           q: 'هل يمكن للمؤثر التأهل للرحلات الدولية والوصول إلى رتبة السفير الملكي؟',
-          a: 'نعم. يتمتع المؤثر بجميع الفرص والمزايا المتاحة لأعضاء DXN وفق شروط الخطة التسويقية المعتمدة، بما في ذلك بناء شبكة أعمال، والعمولات والمكافآت، والترقيات والرتب القيادية، والرحلات الدولية التحفيزية، وإمكانية الوصول إلى رتبة السفير الملكي Crown Ambassador عند استيفاء شروط التأهل.',
+          a: 'نعم. يتمتع المؤثر بجميع الفرص والمزايا المتاحة لأعضاء DXN وفق شروط الخطة المالية المعتمدة، بما في ذلك بناء شبكة أعمال، والترقيات والرتب القيادية، والرحلات الدولية التحفيزية؛ وعند وصولك إلى رتبة السفير الملكي (Crown Ambassador) تصل نسبتك إلى 37% وتحصل على كافة العلاوات حسب الخطة المالية.',
         },
         {
           q: 'هل يمكن للمؤثر الحصول على عينات مجانية من المنتجات؟',
@@ -1526,12 +1526,12 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         {
           badge: '37% to 71% • 100 PV Monthly',
           title: 'Team & Network Commissions',
-          desc: 'Team commissions reach up to 37% and scale up to 71% with bonuses & incentives under the approved plan. Followers who join as members are placed automatically under your member code with zero team-management burden, and 100 PV qualification can be met through qualifying audience orders.',
+          desc: 'Team commissions grow as you advance in rank — upon reaching Crown Ambassador, your commission rate reaches 37% and you unlock all bonuses & incentives under DXN’s official financial plan (up to 71% total). Followers who join as members are placed automatically under your member code with zero team-management burden, and 100 PV qualification can be met through qualifying audience orders.',
         },
         {
           badge: 'Ranks & Trips • Crown Ambassador',
           title: 'Bonuses & Incentives',
-          desc: 'Leadership promotions, extra bonuses, cash incentives, and international travel under official plan terms all the way up to Crown Ambassador.',
+          desc: 'Leadership promotions, extra bonuses, cash incentives, and international travel; upon reaching Crown Ambassador, your commission reaches 37% and you unlock all bonuses under the approved financial plan.',
         },
         {
           badge: 'Shared Value for All',
@@ -1656,7 +1656,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         },
         {
           q: 'Can influencers qualify for international trips and reach Crown Ambassador?',
-          a: 'Yes. Influencers enjoy all opportunities and benefits available to DXN members under the approved marketing plan — including team building, commissions, bonuses, leadership promotions, international incentive trips, and eligibility to reach Crown Ambassador upon meeting qualification criteria.',
+          a: 'Yes. Influencers enjoy all opportunities and benefits available to DXN members under the approved financial plan — including team building, leadership ranks, and international incentive trips; upon reaching Crown Ambassador, your commission reaches 37% and you receive all bonuses under the official financial plan.',
         },
         {
           q: 'Can influencers receive complimentary product samples?',

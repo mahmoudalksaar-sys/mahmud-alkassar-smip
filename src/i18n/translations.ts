@@ -482,9 +482,9 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       ],
     },
     creatorFit: {
-      badge: 'لمن صُمّم هذا البرنامج؟',
-      titlePrefix: 'هل حسابي يناسب',
-      titleHighlight: 'برنامج المؤثرين SMIP',
+      badge: 'برنامج دعم المؤثرين • SMIP',
+      titlePrefix: 'لمن صُمّم',
+      titleHighlight: 'هذا البرنامج',
       titleSuffix: '؟',
       lead: 'صُمّم برنامج دعم المؤثرين (SMIP) لصنّاع المحتوى الذين يمتلكون 50,000 متابع على الأقل على حساب واحد (Instagram أو TikTok أو YouTube أو Facebook أو Snapchat)، ممن يجمعون بين المصداقية والتفاعل الحقيقي.',
       profiles: [
@@ -1232,9 +1232,9 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       ],
     },
     creatorFit: {
-      badge: 'Who Is This Program For?',
-      titlePrefix: 'Is My Account Right for',
-      titleHighlight: 'DXN SMIP',
+      badge: 'DXN Influencer Program • SMIP',
+      titlePrefix: 'Who Is',
+      titleHighlight: 'This Program For',
       titleSuffix: '?',
       lead: 'The DXN Social Media Influencer Program (SMIP) is designed for creators with at least 50,000 followers on one account (Instagram, TikTok, YouTube, Facebook, or Snapchat) who combine authenticity with real engagement.',
       profiles: [

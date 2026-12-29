@@ -70,18 +70,21 @@ export function EarningsSimulatorSection() {
         <Reveal delay={0.05} className="mx-auto max-w-5xl">
           <div className="luxury-border-glow">
             <div className="luxury-border-inner bento-gold-card gold-shimmer-sweep overflow-hidden p-5 sm:p-7">
-              <div className="grid divide-y divide-[#DFB963]/18 lg:grid-cols-2 lg:divide-x lg:divide-y-0 lg:rtl:divide-x-reverse">
+              <div className="grid grid-cols-1 divide-y divide-[#DFB963]/18 lg:grid-cols-2 lg:divide-x lg:divide-y-0 lg:rtl:divide-x-reverse">
                 {/* Jewel 1: 80% Retail Profit */}
-                <div className="flex flex-col items-center gap-4 pb-5 text-center sm:flex-row sm:gap-5 sm:text-start lg:pb-0 lg:pe-6">
-                  <div className="earnings-jewel-box flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-2xl sm:h-26 sm:w-26">
+                <div className="flex flex-col items-center gap-4 pb-6 text-center sm:flex-row sm:gap-5 sm:text-start lg:pb-0 lg:pe-8">
+                  <div className="earnings-jewel-box flex h-[108px] w-[124px] shrink-0 flex-col items-center justify-center rounded-2xl px-3">
+                    <span className="font-ui text-[10px] font-semibold text-[#A4BCB2]">
+                      {isRtl ? 'مباشرة' : 'Direct'}
+                    </span>
                     <span
-                      className="font-ui text-3xl font-black leading-none text-[#28D49E] sm:text-[34px]"
+                      className="mt-0.5 font-ui text-3xl font-black leading-none text-[#28D49E] sm:text-[34px]"
                       dir="ltr"
                     >
                       80%
                     </span>
-                    <span className="mt-1 font-ui text-[10.5px] font-bold text-[#F4DC96]">
-                      {isRtl ? 'ربح تجزئة' : 'Retail Share'}
+                    <span className="mt-1.5 font-ui text-[10.5px] font-bold text-[#F4DC96]">
+                      {isRtl ? 'ربح التجزئة' : 'Retail Share'}
                     </span>
                   </div>
                   <div className="min-w-0 flex-1">
@@ -99,16 +102,19 @@ export function EarningsSimulatorSection() {
                 </div>
 
                 {/* Jewel 2: 37% Team Commission -> Up to 71% with Bonuses & Incentives */}
-                <div className="flex flex-col items-center gap-4 pt-5 text-center sm:flex-row sm:gap-5 sm:text-start lg:ps-6 lg:pt-0">
-                  <div className="earnings-jewel-box flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-2xl sm:h-26 sm:w-26">
+                <div className="flex flex-col items-center gap-4 pt-6 text-center sm:flex-row sm:gap-5 sm:text-start lg:ps-8 lg:pt-0">
+                  <div className="earnings-jewel-box flex h-[108px] w-[124px] shrink-0 flex-col items-center justify-center rounded-2xl px-3">
+                    <span className="font-ui text-[10.5px] font-semibold text-[#C8DBD2]">
+                      {isRtl ? 'من 37% حتى' : 'From 37% to'}
+                    </span>
                     <span
-                      className="font-ui text-2xl font-black leading-none text-gold-gradient sm:text-[26px]"
+                      className="mt-0.5 font-ui text-3xl font-black leading-none text-gold-gradient sm:text-[34px]"
                       dir="ltr"
                     >
-                      37%→71%
+                      71%
                     </span>
-                    <span className="mt-1 font-ui text-[10.5px] font-bold text-[#28D49E]">
-                      {isRtl ? 'فريق + علاوات' : 'Team + Bonus'}
+                    <span className="mt-1.5 font-ui text-[10.5px] font-bold text-[#28D49E]">
+                      {isRtl ? 'مع العلاوات' : 'With Bonuses'}
                     </span>
                   </div>
                   <div className="min-w-0 flex-1">

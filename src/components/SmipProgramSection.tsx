@@ -193,34 +193,42 @@ export function SmipProgramSection() {
           <Reveal delay={0.16}>
             <div className="bento-gold-card rounded-3xl p-6 sm:p-8">
               <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-                {/* Markets + Official 50K+ SMIP Condition (7 cols) */}
+                {/* Markets + Official 50K+ SMIP Condition inside Royal Inner Frame (7 cols) */}
                 <div className="lg:col-span-7">
-                  <div className="inline-flex items-center gap-2 font-ui text-xs font-bold text-[#DFB963]">
-                    <MapPin className="h-4 w-4 text-[#DFB963]" />
-                    <span>{s.marketsLabel}</span>
-                  </div>
+                  <div className="bento-pilot-frame overflow-hidden rounded-2xl p-5 sm:p-6">
+                    {/* Subtle Top Royal Gold-Emerald Shimmer Line */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-l from-[#1BC48E]/70 via-[#DFB963] to-transparent"
+                    />
 
-                  <h3 className="mt-2.5 font-display text-xl font-bold leading-snug text-[#F6F2E9] sm:text-2xl lg:text-[26px]">
-                    {s.pilotHeadline}
-                  </h3>
+                    <div className="inline-flex items-center gap-2 rounded-full border border-[#DFB963]/32 bg-[#DFB963]/12 px-3 py-1 font-ui text-[11.5px] font-bold text-[#F4DC96]">
+                      <MapPin className="h-3.5 w-3.5 text-[#DFB963]" />
+                      <span>{s.marketsLabel}</span>
+                    </div>
 
-                  <p className="mt-2 font-body text-[14px] leading-[1.75] text-[#C8DBD2]">
-                    {s.eligibilityNote}
-                  </p>
+                    <h3 className="mt-3.5 text-balance font-display text-xl font-extrabold leading-[1.45] text-gold-gradient sm:text-2xl lg:text-[26px]">
+                      {s.pilotHeadline}
+                    </h3>
 
-                  <div className="mt-5 flex flex-wrap items-center gap-2">
-                    {s.markets.map((country) => (
-                      <span
-                        key={country}
-                        className="bento-sub-pill inline-flex items-center rounded-full px-3.5 py-1.5 font-ui text-xs font-semibold text-[#E8E2D4]"
-                      >
-                        {country}
+                    <p className="mt-3 font-body text-[14.5px] leading-[1.82] text-[#DCE7E1]">
+                      {s.eligibilityNote}
+                    </p>
+
+                    <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#DFB963]/16 pt-4">
+                      {s.markets.map((country) => (
+                        <span
+                          key={country}
+                          className="bento-sub-pill inline-flex items-center rounded-full px-3.5 py-1.5 font-ui text-xs font-semibold text-[#E8E2D4]"
+                        >
+                          {country}
+                        </span>
+                      ))}
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1BC48E]/40 bg-[#1BC48E]/16 px-3.5 py-1.5 font-ui text-xs font-bold text-[#28D49E]">
+                        <Sparkles className="h-3.5 w-3.5" />
+                        <span>{s.comingSoonBadge}</span>
                       </span>
-                    ))}
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1BC48E]/40 bg-[#1BC48E]/16 px-3.5 py-1.5 font-ui text-xs font-bold text-[#28D49E]">
-                      <Sparkles className="h-3.5 w-3.5" />
-                      <span>{s.comingSoonBadge}</span>
-                    </span>
+                    </div>
                   </div>
                 </div>
 

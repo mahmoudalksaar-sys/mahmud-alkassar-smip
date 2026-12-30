@@ -374,12 +374,16 @@ export function ScrollytellingStage() {
               </div>
 
               <h1
-                className={`hero-main-h1 max-w-md font-display text-[25px] font-bold text-[#F6F2E9] [text-shadow:0_6px_26px_rgba(3,19,14,0.96),0_2px_8px_rgba(3,19,14,0.9)] sm:text-4xl lg:text-[42px] xl:text-[48px] ${
-                  isRtl ? 'leading-[1.32] lg:leading-[1.28]' : 'leading-[1.16]'
+                className={`hero-main-h1 max-w-md font-display text-[25px] font-bold text-[#F6F2E9] sm:text-4xl lg:text-[42px] xl:text-[48px] ${
+                  isRtl ? 'leading-[1.36] lg:leading-[1.3]' : 'leading-[1.18]'
                 }`}
               >
-                {t.hero.headlinePrefix}{' '}
-                <span className="text-gold-gradient">{t.hero.headlineHighlight}</span>
+                <span className="[text-shadow:0_6px_26px_rgba(3,19,14,0.96),0_2px_8px_rgba(3,19,14,0.9)]">
+                  {t.hero.headlinePrefix}
+                </span>{' '}
+                <span className="text-gold-gradient pb-0.5 [filter:drop-shadow(0_4px_18px_rgba(3,19,14,0.78))]">
+                  {t.hero.headlineHighlight}
+                </span>
               </h1>
             </div>
 

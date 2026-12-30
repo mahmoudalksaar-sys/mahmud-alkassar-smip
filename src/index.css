@@ -102,17 +102,21 @@ html[lang="en"] {
 
 /* Luxury Metallic Gold Gradient Text */
 .text-gold-gradient {
-  background: linear-gradient(135deg, #F7E5AE 0%, #DFB963 45%, #B88B35 100%);
+  background: linear-gradient(135deg, #FBEBB8 0%, #E7C26B 48%, #C99A3B 100%);
   -webkit-background-clip: text;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: transparent;
+  text-shadow: none !important;
 }
 
 .text-emerald-gold {
   background: linear-gradient(125deg, #F6F2E9 0%, #F4DC96 52%, #28D49E 100%);
   -webkit-background-clip: text;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: transparent;
+  text-shadow: none !important;
 }
 
 /* Velvet Editorial Glass Surfaces (GPU-safe: crisp metallic edge without redundant backdrop-filter readback) */

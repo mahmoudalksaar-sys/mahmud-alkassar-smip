@@ -329,7 +329,7 @@ export function ScrollytellingStage() {
             className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
               !isStageVisible
                 ? 'bg-gradient-to-b from-[#03130E]/54 via-[#03130E]/12 to-[#03130E]/64'
-                : 'bg-gradient-to-b from-[#03130E]/32 via-transparent to-[#03130E]/42'
+                : 'bg-[linear-gradient(to_top,rgba(3,19,14,0.92)_0%,rgba(3,19,14,0.62)_24%,rgba(3,19,14,0.14)_46%,transparent_66%,rgba(3,19,14,0.28)_100%)]'
             }`}
           />
           <div
@@ -468,9 +468,8 @@ export function ScrollytellingStage() {
           </div>
         </motion.div>
 
-        {/* 4 EQUAL-DURATION NARRATIVE STAGES
-            Kept permanently mounted in GPU compositor so backdrop-blur is 100% INSTANT from frame 0,
-            and dissolves smoothly before the lower content sheet glides up! */}
+        {/* 4 EQUAL-DURATION NARRATIVE STAGES — Bottom-Third Cinema Layout
+            Leaves the center 100% OPEN so the luxury product video shines completely unobstructed! */}
         <motion.div
           style={{
             opacity: stageExitOpacity,
@@ -483,127 +482,99 @@ export function ScrollytellingStage() {
           style={{
             opacity: isStageVisible ? 1 : 0,
             transform: isStageVisible
-              ? 'translate3d(0, 0px, 0) scale(1)'
-              : 'translate3d(0, 14px, 0) scale(0.985)',
-            transition: 'opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
+              ? 'translate3d(0, 0px, 0)'
+              : 'translate3d(0, 18px, 0)',
+            transition: 'opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1)',
             visibility: isStageVisible ? 'visible' : 'hidden',
           }}
-          className="stage-overlay-shell safe-px pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 pb-8 pt-20 will-change-[opacity,transform] sm:px-8"
+          className={`stage-overlay-shell safe-px pointer-events-none absolute inset-0 flex flex-col justify-end px-4 pb-[calc(1.1rem+env(safe-area-inset-bottom,0px))] pt-20 will-change-[opacity,transform] sm:px-8 sm:pb-8 lg:px-12 lg:pb-10 ${
+            isRtl ? 'text-right' : 'text-left'
+          }`}
         >
-          <div className="stage-layout-stack flex w-full max-w-3xl flex-col items-center text-center">
-            {/* Permanently Blurred Frosted Glass Word Frame — Instant Blur, ZERO Delay, ZERO text-stroke */}
-            <div
-              style={{
-                backdropFilter: 'blur(18px) saturate(135%)',
-                WebkitBackdropFilter: 'blur(18px) saturate(135%)',
-                transform: 'translateZ(0)',
-              }}
-              className="stage-word-pill rounded-3xl border border-[#F6F2E9]/20 bg-[#051B14]/42 px-8 py-3.5 shadow-[0_20px_54px_rgba(3,19,14,0.48)] sm:px-14 sm:py-4.5"
-            >
-              <motion.h2
-                key={displayStage.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="stage-word-title scrolly-frosted-word font-display text-5xl font-bold leading-tight sm:text-7xl md:text-8xl"
-              >
-                {displayStage.word}
-              </motion.h2>
-            </div>
-
-            {/* Visual Connector Line Linking Display Word to Explanation Card */}
-            <div className="stage-connector flex flex-col items-center">
-              <span className="h-2.5 w-2.5 rounded-full border border-[#F4DC96] bg-[#1BC48E] shadow-[0_0_14px_#1BC48E]" />
-              <div className="h-7 w-[1.5px] bg-gradient-to-b from-[#1BC48E] via-[#DFB963] to-[#DFB963]/30 sm:h-9" />
-            </div>
-
-            {/* Permanently Blurred Explanation Card — Instant Blur, GPU Progress Bar */}
-            <div
-              style={{
-                backdropFilter: 'blur(22px) saturate(140%)',
-                WebkitBackdropFilter: 'blur(22px) saturate(140%)',
-                transform: 'translateZ(0)',
-              }}
-              className={`stage-card-box w-full max-w-xl rounded-2xl border border-[#DFB963]/28 bg-[#041812]/74 p-5 shadow-[0_24px_64px_rgba(0,0,0,0.48)] sm:p-6 ${
-                isRtl ? 'text-right' : 'text-left'
-              }`}
-            >
+          <div className="stage-layout-stack mx-auto w-full max-w-6xl 2xl:max-w-[1380px]">
+            {/* Editorial Bottom-Third Copy Row — No heavy box blocking the video */}
+            <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-8">
               <motion.div
-                key={`card-${displayStage.id}`}
-                initial={{ opacity: 0, y: 8 }}
+                key={displayStage.id}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                className="min-w-0 flex-1"
               >
-                <div className="mb-2.5 flex items-center justify-between gap-3">
-                  <span className="font-ui text-xs font-bold text-[#F4DC96] sm:text-sm">
-                    {displayStage.subtitle}
-                  </span>
+                <div className="mb-1.5 flex flex-wrap items-center gap-2.5">
                   <span
-                    className="rounded-full border border-[#DFB963]/30 bg-[#03130E]/75 px-2.5 py-0.5 font-ui text-[11px] font-semibold text-[#28D49E] tabular-nums"
+                    className="rounded-full border border-[#DFB963]/38 bg-[#03130E]/72 px-2.5 py-0.5 font-ui text-[11px] font-bold text-[#28D49E] tabular-nums backdrop-blur-sm"
                     dir="ltr"
                   >
                     {displayStage.indexLabel}
                   </span>
+                  <span className="font-ui text-xs font-bold text-[#F4DC96] [text-shadow:0_2px_12px_rgba(3,19,14,0.95)] sm:text-sm">
+                    {displayStage.subtitle}
+                  </span>
                 </div>
 
-                <p className="stage-card-desc font-body text-[15.5px] leading-[1.85] text-[#E3ECE8] sm:text-[17px]">
+                <h2 className="stage-word-title font-display text-4xl font-extrabold leading-[1.12] text-gold-gradient drop-shadow-[0_6px_26px_rgba(3,19,14,0.92)] sm:text-6xl lg:text-7xl">
+                  {displayStage.word}
+                </h2>
+
+                <p className="stage-card-desc mt-2 max-w-2xl font-body text-[14.5px] leading-[1.78] text-[#F4F8F6] [text-shadow:0_2px_16px_rgba(3,19,14,0.98),0_1px_4px_rgba(3,19,14,0.95)] sm:text-[16.5px] lg:text-[17.5px]">
                   {displayStage.description}
                 </p>
               </motion.div>
 
-              {/* Thin Stage Progress Bar — Direct GPU scaleX (zero React re-renders!) */}
-              <div className="mt-4">
-                <div className="h-1 w-full overflow-hidden rounded-full bg-[#F6F2E9]/14">
-                  <div
-                    ref={progressFillRef}
-                    style={{
-                      transform: 'scaleX(0.06)',
-                      transformOrigin: isRtl ? '100% 50%' : '0% 50%',
-                    }}
-                    className="h-full w-full rounded-full bg-gradient-to-l from-[#1BC48E] via-[#DFB963] to-[#F7E5AE] will-change-transform"
-                  />
+              {/* Compact Keep-Scrolling & Jump Actions docked discreetly at bottom-end */}
+              <div className="stage-scroll-cue pointer-events-auto flex shrink-0 flex-wrap items-center gap-2 md:flex-col md:items-end">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/40 bg-[#041A13]/78 px-3.5 py-1.5 shadow-[0_8px_22px_rgba(0,0,0,0.42)] backdrop-blur-md">
+                  <motion.span
+                    animate={{ y: [0, 3, 0] }}
+                    transition={{ duration: 1.25, repeat: Infinity, ease: 'easeInOut' }}
+                    className="inline-flex text-[#28D49E]"
+                  >
+                    <ChevronsDown className="h-3.5 w-3.5" />
+                  </motion.span>
+                  <span className="font-ui text-[11px] font-bold text-[#F4DC96] sm:text-xs">
+                    {t.hero.keepScrollingHint}
+                  </span>
                 </div>
-                <div className="mt-2.5 flex items-center justify-between text-[11px] font-ui">
-                  {stages.map((st, i) => (
-                    <span
-                      key={st.id}
-                      className={
-                        i === activeStageIdx
-                          ? 'font-bold text-[#F4DC96]'
-                          : i < activeStageIdx
-                            ? 'text-[#1BC48E]'
-                            : 'text-[#A4BCB2]/55'
-                      }
-                    >
-                      {st.word}
-                    </span>
-                  ))}
-                </div>
+
+                <a
+                  href="#main-content-sheet"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#F6F2E9]/22 bg-[#03130E]/72 px-3 py-1 font-ui text-[11px] font-semibold text-[#C8DBD2] backdrop-blur-md transition-colors hover:border-[#28D49E]/60 hover:text-[#F6F2E9]"
+                >
+                  <span>{t.hero.jumpToContent}</span>
+                  <ChevronsDown className="h-3 w-3 text-[#DFB963]" />
+                </a>
               </div>
             </div>
 
-            {/* Clear Persistent Keep-Scrolling Indicator + Direct Jump Option During the 4 Video Stages */}
-            <div className="stage-scroll-cue pointer-events-auto mt-5 flex flex-wrap items-center justify-center gap-2.5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#DFB963]/45 bg-[#041A13]/82 px-4 py-1.5 shadow-[0_10px_28px_rgba(0,0,0,0.45)] backdrop-blur-md">
-                <motion.span
-                  animate={{ y: [0, 3.5, 0] }}
-                  transition={{ duration: 1.25, repeat: Infinity, ease: 'easeInOut' }}
-                  className="inline-flex text-[#28D49E]"
-                >
-                  <ChevronsDown className="h-4 w-4" />
-                </motion.span>
-                <span className="font-ui text-[11.5px] font-bold text-[#F4DC96] sm:text-xs">
-                  {t.hero.keepScrollingHint}
-                </span>
+            {/* Razor-Thin Cinema Timeline Bar — Direct GPU scaleX (zero React re-renders!) */}
+            <div className="mt-4 border-t border-[#F6F2E9]/14 pt-3 sm:mt-5">
+              <div className="h-[3px] w-full overflow-hidden rounded-full bg-[#F6F2E9]/18">
+                <div
+                  ref={progressFillRef}
+                  style={{
+                    transform: 'scaleX(0.06)',
+                    transformOrigin: isRtl ? '100% 50%' : '0% 50%',
+                  }}
+                  className="h-full w-full rounded-full bg-gradient-to-l from-[#1BC48E] via-[#DFB963] to-[#F7E5AE] will-change-transform"
+                />
               </div>
-
-              <a
-                href="#main-content-sheet"
-                className="inline-flex items-center gap-1 rounded-full border border-[#F6F2E9]/22 bg-[#03130E]/75 px-3.5 py-1.5 font-ui text-[11px] font-semibold text-[#C8DBD2] backdrop-blur-md transition-colors hover:border-[#28D49E]/60 hover:text-[#F6F2E9]"
-              >
-                <span>{t.hero.jumpToContent}</span>
-                <ChevronsDown className="h-3.5 w-3.5 text-[#DFB963]" />
-              </a>
+              <div className="mt-2 flex items-center justify-between gap-2 font-ui text-[11px] sm:text-xs">
+                {stages.map((st, i) => (
+                  <span
+                    key={st.id}
+                    className={`transition-colors ${
+                      i === activeStageIdx
+                        ? 'font-bold text-[#F4DC96]'
+                        : i < activeStageIdx
+                          ? 'font-medium text-[#28D49E]'
+                          : 'text-[#C8DBD2]/55'
+                    }`}
+                  >
+                    {st.word}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>

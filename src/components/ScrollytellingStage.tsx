@@ -344,7 +344,7 @@ export function ScrollytellingStage() {
             className="pointer-events-none absolute inset-0 bg-[#03130E]"
           />
 
-          {/* OPENING HERO OVERLAY (0% - 12%) — strictly hidden once Stage 1 begins */}
+          {/* OPENING HERO OVERLAY (0% - 12%) — Framed AROUND the iPhone Camera Lenses (0% center obstruction) */}
           <motion.div
             style={{
               opacity: heroOpacity,
@@ -354,53 +354,71 @@ export function ScrollytellingStage() {
               visibility: isHeroZone && !isStageVisible ? 'visible' : 'hidden',
             }}
             aria-hidden={!isHeroZone || isStageVisible}
-            className="hero-overlay-shell safe-px absolute inset-0 z-20 flex flex-col justify-between px-4 pb-6 pt-22 sm:px-6 sm:pb-10 sm:pt-28"
+            className="hero-overlay-shell safe-px absolute inset-0 z-20 flex flex-col justify-between px-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-20 sm:px-6 sm:pb-8 sm:pt-24 lg:px-10 lg:pt-28"
           >
-          <div className="relative mx-auto flex w-full max-w-5xl 2xl:max-w-6xl flex-1 flex-col items-center justify-center text-center">
-            {/* Soft invisible radial cushion scoped strictly behind text so bright video details never compete with reading */}
+          {/* Editorial Frame Around the Lens:
+              - Mobile (< lg): Headline ABOVE lenses, empty middle spacer over lenses, subcopy + CTAs BELOW lenses
+              - Desktop (lg+): 3-column split — Headline (Start) | OPEN LENS WINDOW (Center) | Subcopy + CTAs (End) */}
+          <div className="relative mx-auto flex w-full max-w-7xl 2xl:max-w-[1460px] flex-1 flex-col justify-between lg:grid lg:grid-cols-12 lg:items-center lg:gap-4">
+            {/* START GROUP: Badge + Headline (top on mobile, start margin on desktop) */}
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[340px] w-[112%] max-w-3xl -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(3,19,14,0.68)_0%,rgba(3,19,14,0.34)_52%,transparent_78%)] sm:h-[400px]"
-            />
-
-            <div className="hero-top-badge mb-4 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/38 bg-[#062018]/82 px-4 py-1.5 backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-[#DFB963]" />
-              <span className="font-ui text-[11px] font-semibold text-[#F4DC96] sm:text-xs">
-                {t.hero.badge}
-              </span>
-            </div>
-
-            <h1
-              className={`hero-main-h1 max-w-4xl font-display text-[30px] font-bold text-[#F6F2E9] drop-shadow-[0_6px_28px_rgba(3,19,14,0.92)] sm:text-5xl md:text-6xl lg:text-[64px] ${
-                isRtl ? 'leading-[1.38] sm:leading-[1.28]' : 'leading-[1.16]'
+              className={`flex flex-col items-center text-center lg:col-span-4 ${
+                isRtl ? 'lg:items-start lg:text-right' : 'lg:items-start lg:text-left'
               }`}
             >
-              {t.hero.headlinePrefix}{' '}
-              <span className="text-gold-gradient">{t.hero.headlineHighlight}</span>
-            </h1>
+              <div className="hero-top-badge mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/42 bg-[#062018]/82 px-3.5 py-1 backdrop-blur-md sm:mb-3.5 sm:px-4 sm:py-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-[#DFB963]" />
+                <span className="font-ui text-[10.5px] font-semibold text-[#F4DC96] sm:text-xs">
+                  {t.hero.badge}
+                </span>
+              </div>
 
-            <p className="hero-subcopy mt-4 max-w-2xl font-body text-[15.5px] leading-[1.85] text-[#F4F8F6] [text-shadow:0_2px_18px_rgba(3,19,14,0.96),0_1px_4px_rgba(3,19,14,0.9)] sm:mt-5 sm:text-[18px]">
-              {t.hero.subheadlineBeforeOwner}{' '}
-              <strong className="font-bold text-[#F4DC96]">{t.meta.ownerName}</strong>{' '}
-              {t.hero.subheadlineAfterOwner}
-            </p>
-
-            {/* Primary & Secondary CTAs */}
-            <div className="hero-cta-row mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:gap-3">
-              <MagneticButton
-                href="#apply-gateway"
-                className="hero-cta-btn btn-royal-gold gold-shimmer-sweep inline-flex min-w-[215px] items-center justify-center gap-2.5 rounded-full px-6 py-3 font-display text-[15px] font-bold sm:min-w-0 sm:px-8 sm:py-3.5 sm:text-base"
+              <h1
+                className={`hero-main-h1 max-w-md font-display text-[25px] font-bold text-[#F6F2E9] [text-shadow:0_6px_26px_rgba(3,19,14,0.96),0_2px_8px_rgba(3,19,14,0.9)] sm:text-4xl lg:text-[42px] xl:text-[48px] ${
+                  isRtl ? 'leading-[1.32] lg:leading-[1.28]' : 'leading-[1.16]'
+                }`}
               >
-                <span className="relative z-10">{t.hero.ctaPrimary}</span>
-                <CtaArrow className="relative z-10 h-4 w-4" />
-              </MagneticButton>
+                {t.hero.headlinePrefix}{' '}
+                <span className="text-gold-gradient">{t.hero.headlineHighlight}</span>
+              </h1>
+            </div>
 
-              <MagneticButton
-                href="#earnings"
-                className="hero-cta-btn btn-royal-glass-emerald inline-flex min-w-[215px] items-center justify-center gap-2 rounded-full px-5 py-2.5 font-display text-[15px] font-bold backdrop-blur-md sm:min-w-0 sm:px-7 sm:py-3.5 sm:text-base"
+            {/* OPEN CENTER WINDOW — Strictly empty so the 3 iPhone camera lenses shine 100% unobstructed */}
+            <div aria-hidden="true" className="min-h-[140px] flex-1 sm:min-h-[190px] lg:col-span-4 lg:min-h-0" />
+
+            {/* END GROUP: Subcopy + CTAs (below lenses on mobile, end margin on desktop) */}
+            <div
+              className={`mb-3 flex flex-col items-center text-center lg:col-span-4 lg:mb-0 ${
+                isRtl ? 'lg:items-end lg:text-left' : 'lg:items-end lg:text-right'
+              }`}
+            >
+              <p className="hero-subcopy max-w-md font-body text-[13.5px] leading-[1.72] text-[#F4F8F6] [text-shadow:0_2px_18px_rgba(3,19,14,0.98),0_1px_5px_rgba(3,19,14,0.95)] sm:text-[15.5px] lg:text-[16.5px] lg:leading-[1.82]">
+                {t.hero.subheadlineBeforeOwner}{' '}
+                <strong className="font-bold text-[#F4DC96]">{t.meta.ownerName}</strong>{' '}
+                {t.hero.subheadlineAfterOwner}
+              </p>
+
+              {/* Primary & Secondary CTAs */}
+              <div
+                className={`hero-cta-row mt-3.5 flex flex-wrap items-center justify-center gap-2 sm:mt-5 sm:gap-2.5 ${
+                  isRtl ? 'lg:justify-end' : 'lg:justify-end'
+                }`}
               >
-                <span>{t.hero.ctaSecondary}</span>
-              </MagneticButton>
+                <MagneticButton
+                  href="#apply-gateway"
+                  className="hero-cta-btn btn-royal-gold gold-shimmer-sweep inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-display text-[13.5px] font-bold sm:px-6 sm:py-3 sm:text-[15px]"
+                >
+                  <span className="relative z-10">{t.hero.ctaPrimary}</span>
+                  <CtaArrow className="relative z-10 h-4 w-4" />
+                </MagneticButton>
+
+                <MagneticButton
+                  href="#earnings"
+                  className="hero-cta-btn btn-royal-glass-emerald inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 font-display text-[13.5px] font-bold backdrop-blur-md sm:px-5 sm:py-3 sm:text-[15px]"
+                >
+                  <span>{t.hero.ctaSecondary}</span>
+                </MagneticButton>
+              </div>
             </div>
           </div>
 

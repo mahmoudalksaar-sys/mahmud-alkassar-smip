@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import {
-  Sparkles,
   Check,
   X,
   Film,
@@ -62,27 +61,19 @@ export function TransformationProductsSection() {
       id="transformation"
       className="relative overflow-x-clip border-t border-[#DFB963]/14 bg-[#03130E] py-14 sm:py-20"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-[#1BC48E]/8 blur-[120px]"
-      />
-
       <div className="mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
         {/* Section Header */}
         <Reveal className="mb-9 flex flex-col gap-3">
           <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#062018]/80 px-3.5 py-1">
-              <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
-                01
-              </span>
-              <span className="h-3 w-[1px] bg-[#DFB963]/30" />
-              <span className="font-ui text-xs font-medium text-[#C8DBD2]">
+            <div className="mb-3 inline-flex items-center gap-2.5">
+              <span aria-hidden="true" className="h-[1px] w-6 bg-[#DFB963]/70" />
+              <span className="font-ui text-xs font-semibold text-[#DFB963]">
                 {tr.sectionLabel}
               </span>
             </div>
             <h2 className="font-display text-2xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl lg:text-[42px]">
               {tr.titlePrefix}{' '}
-              <span className="text-gold-gradient">{tr.titleHighlight}</span>
+              <span className="text-[#E5C375]">{tr.titleHighlight}</span>
             </h2>
           </div>
           <p className="max-w-3xl font-body text-[15px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
@@ -233,7 +224,7 @@ export function TransformationProductsSection() {
                 </p>
                 <h3 className="mt-2 font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl md:text-4xl">
                   {tr.reishiTitlePrefix}{' '}
-                  <span className="text-gold-gradient">{tr.reishiTitleHighlight}</span>
+                  <span className="text-[#E5C375]">{tr.reishiTitleHighlight}</span>
                 </h3>
                 <p className="mt-4 font-body text-[15.5px] leading-[1.85] text-[#DCE7E1] sm:text-[17px]">
                   {tr.reishiDesc}
@@ -265,8 +256,7 @@ export function TransformationProductsSection() {
               </h3>
               <p className="mt-1 font-body text-sm text-[#A4BCB2]">{tr.productsSubtitle}</p>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1BC48E]/30 bg-[#062018] px-3.5 py-1 font-ui text-xs text-[#28D49E]">
-              <Sparkles className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 font-ui text-xs font-semibold text-[#28D49E]">
               {tr.productsBadge}
             </span>
           </div>

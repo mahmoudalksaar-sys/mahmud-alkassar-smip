@@ -11,7 +11,6 @@ import {
   Mail,
   Phone,
   ExternalLink,
-  Sparkles,
 } from 'lucide-react';
 import { BRAND_CONFIG } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -134,8 +133,7 @@ export function ExecutiveBriefModal({ open, onClose }: ExecutiveBriefModalProps)
                   className="h-14 w-14 shrink-0 rounded-2xl border-2 border-[#DFB963]/60 object-cover"
                 />
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1BC48E]/35 bg-[#1BC48E]/12 px-3 py-0.5 font-ui text-[11px] font-bold text-[#28D49E]">
-                    <Sparkles className="h-3 w-3" />
+                  <span className="inline-flex items-center gap-1.5 font-ui text-[11px] font-bold text-[#28D49E]">
                     <span>{eb.badge}</span>
                   </span>
                   <h2 className="mt-1.5 font-display text-xl font-bold text-[#F6F2E9] sm:text-2xl">

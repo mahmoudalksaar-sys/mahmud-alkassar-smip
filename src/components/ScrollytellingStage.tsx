@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useMotionValueEvent, useTransform } from 'framer-motion';
-import { ArrowDownLeft, ArrowDownRight, Sparkles, ChevronsDown } from 'lucide-react';
+import { ArrowDownLeft, ArrowDownRight, ChevronsDown } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { MagneticButton } from './MagneticButton';
 
@@ -366,9 +366,9 @@ export function ScrollytellingStage() {
                 isRtl ? 'lg:items-start lg:text-right' : 'lg:items-start lg:text-left'
               }`}
             >
-              <div className="hero-top-badge mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/42 bg-[#062018]/82 px-3.5 py-1 backdrop-blur-md sm:mb-3.5 sm:px-4 sm:py-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-[#DFB963]" />
-                <span className="font-ui text-[10.5px] font-semibold text-[#F4DC96] sm:text-xs">
+              <div className="hero-top-badge mb-2.5 inline-flex items-center gap-2">
+                <span aria-hidden="true" className="h-[1px] w-5 bg-[#DFB963]/80" />
+                <span className="font-ui text-[11px] font-semibold text-[#F4DC96] sm:text-xs">
                   {t.hero.badge}
                 </span>
               </div>
@@ -535,7 +535,7 @@ export function ScrollytellingStage() {
                   </span>
                 </div>
 
-                <h2 className="stage-word-title font-display text-4xl font-extrabold leading-[1.12] text-gold-gradient drop-shadow-[0_6px_26px_rgba(3,19,14,0.92)] sm:text-6xl lg:text-7xl">
+                <h2 className="stage-word-title font-display text-4xl font-extrabold leading-[1.12] text-[#E5C375] drop-shadow-[0_6px_26px_rgba(3,19,14,0.92)] sm:text-6xl lg:text-7xl">
                   {displayStage.word}
                 </h2>
 

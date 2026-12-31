@@ -6,7 +6,7 @@ import {
   ShieldCheck,
   CheckCircle2,
   MapPin,
-  Sparkles,
+  ArrowUpRight,
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TiltCard } from './TiltCard';
@@ -28,15 +28,12 @@ export function SmipProgramSection() {
 
       <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
         <Reveal className="mb-10">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#03130E]/75 px-3.5 py-1">
-            <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
-              02
-            </span>
-            <span className="h-3 w-[1px] bg-[#DFB963]/30" />
-            <span className="font-ui text-xs font-medium text-[#C8DBD2]">{s.sectionLabel}</span>
+          <div className="mb-3 inline-flex items-center gap-2.5">
+            <span aria-hidden="true" className="h-[1px] w-6 bg-[#DFB963]/70" />
+            <span className="font-ui text-xs font-semibold text-[#DFB963]">{s.sectionLabel}</span>
           </div>
           <h2 className="font-display text-2xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl lg:text-[42px]">
-            {s.titlePrefix} <span className="text-gold-gradient">{s.titleHighlight}</span>
+            {s.titlePrefix} <span className="text-[#E5C375]">{s.titleHighlight}</span>
           </h2>
           <p className="mt-3 max-w-3xl font-body text-[15.5px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
             {s.lead}
@@ -193,19 +190,13 @@ export function SmipProgramSection() {
           <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
             {/* Markets + Official 50K+ SMIP Condition Card (7 cols) */}
             <Reveal delay={0.15} className="lg:col-span-7">
-              <TiltCard className="bento-pilot-frame h-full overflow-hidden rounded-3xl p-6 sm:p-8">
-                {/* Subtle Top Royal Gold-Emerald Shimmer Line */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-l from-[#1BC48E]/70 via-[#DFB963] to-transparent"
-                />
-
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#DFB963]/32 bg-[#DFB963]/12 px-3 py-1 font-ui text-[11.5px] font-bold text-[#F4DC96]">
+              <TiltCard className="bento-pilot-frame h-full overflow-hidden rounded-2xl p-6 sm:p-8">
+                <div className="inline-flex items-center gap-2 font-ui text-xs font-bold text-[#E5C375]">
                   <MapPin className="h-3.5 w-3.5 text-[#DFB963]" />
                   <span>{s.marketsLabel}</span>
                 </div>
 
-                <h3 className="mt-3.5 text-balance font-display text-xl font-extrabold leading-[1.45] text-gold-gradient sm:text-2xl lg:text-[26px]">
+                <h3 className="mt-3 text-balance font-display text-xl font-extrabold leading-[1.45] text-[#F6F2E9] sm:text-2xl lg:text-[26px]">
                   {s.pilotHeadline}
                 </h3>
 
@@ -217,13 +208,13 @@ export function SmipProgramSection() {
                   {s.markets.map((country) => (
                     <span
                       key={country}
-                      className="bento-sub-pill inline-flex items-center rounded-full px-3.5 py-1.5 font-ui text-xs font-semibold text-[#E8E2D4]"
+                      className="bento-sub-pill inline-flex items-center rounded-lg px-3.5 py-1.5 font-ui text-xs font-semibold text-[#E8E2D4]"
                     >
                       {country}
                     </span>
                   ))}
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1BC48E]/40 bg-[#1BC48E]/16 px-3.5 py-1.5 font-ui text-xs font-bold text-[#28D49E]">
-                    <Sparkles className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#1BC48E]/40 bg-[#1BC48E]/14 px-3.5 py-1.5 font-ui text-xs font-bold text-[#28D49E]">
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                     <span>{s.comingSoonBadge}</span>
                   </span>
                 </div>
@@ -232,9 +223,9 @@ export function SmipProgramSection() {
 
             {/* Separate Emerald Special Track Card for <50K Creators (5 cols) */}
             <Reveal delay={0.19} className="lg:col-span-5">
-              <TiltCard className="bento-emerald-inset flex h-full flex-col justify-center rounded-3xl p-6 sm:p-8">
-                <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#1BC48E]/34 bg-[#1BC48E]/14 px-3 py-1 font-ui text-xs font-bold text-[#28D49E]">
-                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#28D49E]" />
+              <TiltCard className="bento-emerald-inset flex h-full flex-col justify-center rounded-2xl p-6 sm:p-8">
+                <div className="inline-flex w-fit items-center gap-2 font-ui text-xs font-bold text-[#28D49E]">
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#28D49E]" />
                   <span>{s.activeAccountsTitle}</span>
                 </div>
                 <p className="mt-4 font-body text-[15px] leading-[1.88] text-[#DCE7E1]">

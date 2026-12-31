@@ -1,4 +1,3 @@
-import { Sparkles } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export function LuxuryMarquee() {
@@ -31,7 +30,7 @@ export function LuxuryMarquee() {
                 <span className="whitespace-nowrap font-ui text-xs font-semibold text-[#E8E2D4] sm:text-sm">
                   {item}
                 </span>
-                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#DFB963]/80" />
+                <span aria-hidden="true" className="h-1 w-1 shrink-0 rounded-full bg-[#DFB963]/70" />
               </div>
             ))}
           </div>

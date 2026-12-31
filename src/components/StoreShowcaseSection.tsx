@@ -8,7 +8,6 @@ import {
   ZoomIn,
   X,
   Lock,
-  Sparkles,
   BadgeCheck,
   RotateCcw,
   FileText,
@@ -69,23 +68,15 @@ export function StoreShowcaseSection() {
       id="store-showcase"
       className="relative overflow-x-clip border-t border-[#DFB963]/14 bg-[#03130E] py-14 sm:py-20"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-1/4 h-96 w-96 rounded-full bg-[#DFB963]/8 blur-[120px]"
-      />
-
       <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
         <Reveal className="mb-9 grid items-end gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#062018]/80 px-3.5 py-1">
-              <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
-                03
-              </span>
-              <span className="h-3 w-[1px] bg-[#DFB963]/30" />
-              <span className="font-ui text-xs font-medium text-[#C8DBD2]">{st.sectionLabel}</span>
+            <div className="mb-3 inline-flex items-center gap-2.5">
+              <span aria-hidden="true" className="h-[1px] w-6 bg-[#DFB963]/70" />
+              <span className="font-ui text-xs font-semibold text-[#DFB963]">{st.sectionLabel}</span>
             </div>
             <h2 className="font-display text-2xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl lg:text-[40px]">
-              {st.titlePrefix} <span className="text-gold-gradient">{st.titleHighlight}</span>
+              {st.titlePrefix} <span className="text-[#E5C375]">{st.titleHighlight}</span>
             </h2>
             <p className="mt-3 font-body text-[15.5px] leading-[1.85] text-[#C8DBD2] sm:text-[17px]">
               {st.lead}
@@ -140,7 +131,7 @@ export function StoreShowcaseSection() {
           <div className="store-personalize-bar mb-3.5 flex flex-col gap-3 rounded-2xl p-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-4">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#DFB963]/35 bg-[#DFB963]/14 text-[#F4DC96]">
-                <Sparkles className="h-4 w-4" />
+                <BadgeCheck className="h-4 w-4" />
               </div>
               <div>
                 <label

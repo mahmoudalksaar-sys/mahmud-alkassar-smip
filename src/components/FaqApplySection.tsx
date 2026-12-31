@@ -12,7 +12,6 @@ import {
   Share2,
   Check,
   Copy,
-  Sparkles,
   Video,
   ClipboardCheck,
   BadgeCheck,
@@ -226,18 +225,16 @@ export function FaqApplySection({ onOpenBrief }: FaqApplySectionProps) {
       >
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <Reveal className="mb-8 text-center">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#03130E]/80 px-3.5 py-1">
-              <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
-                06
-              </span>
-              <span className="h-3 w-[1px] bg-[#DFB963]/30" />
-              <span className="font-ui text-xs font-medium text-[#C8DBD2]">
+            <div className="mb-3 inline-flex items-center gap-2.5">
+              <span aria-hidden="true" className="h-[1px] w-6 bg-[#DFB963]/70" />
+              <span className="font-ui text-xs font-semibold text-[#DFB963]">
                 {f.faqSectionLabel}
               </span>
+              <span aria-hidden="true" className="h-[1px] w-6 bg-[#DFB963]/70" />
             </div>
             <h2 className="font-display text-2xl font-bold text-[#F6F2E9] sm:text-4xl lg:text-[42px]">
               {f.faqTitlePrefix}{' '}
-              <span className="text-gold-gradient">{f.faqTitleHighlight}</span>
+              <span className="text-[#E5C375]">{f.faqTitleHighlight}</span>
             </h2>
           </Reveal>
 
@@ -325,7 +322,7 @@ export function FaqApplySection({ onOpenBrief }: FaqApplySectionProps) {
               </div>
               <h2 className="font-display text-2xl font-bold text-[#F6F2E9] sm:text-3xl md:text-4xl">
                 {f.admissionTitlePrefix}{' '}
-                <span className="text-gold-gradient">{f.admissionTitleHighlight}</span>
+                <span className="text-[#E5C375]">{f.admissionTitleHighlight}</span>
               </h2>
             </div>
 
@@ -367,8 +364,7 @@ export function FaqApplySection({ onOpenBrief }: FaqApplySectionProps) {
                 <div className="space-y-4">
                   {/* Top Badge + Quick 30s Executive Brief Trigger */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="bento-sub-pill inline-flex max-w-full items-center gap-1.5 rounded-full px-3 py-1 font-ui text-[11.5px] font-bold text-[#F4DC96] sm:px-3.5 sm:text-xs">
-                      <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#DFB963]" />
+                    <span className="inline-flex max-w-full items-center gap-1.5 font-ui text-xs font-bold text-[#E5C375]">
                       <span className="truncate">{f.gatewayBadge}</span>
                     </span>
 

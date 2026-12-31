@@ -47,23 +47,15 @@ export function RoadmapAboutSection() {
       id="roadmap"
       className="relative overflow-x-clip border-t border-[#DFB963]/14 bg-[#03130E] py-14 sm:py-20"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 right-0 h-96 w-96 rounded-full bg-[#1BC48E]/8 blur-[130px]"
-      />
-
       <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
         <Reveal className="mb-9">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/28 bg-[#062018]/80 px-3.5 py-1">
-            <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
-              05
-            </span>
-            <span className="h-3 w-[1px] bg-[#DFB963]/30" />
-            <span className="font-ui text-xs font-medium text-[#C8DBD2]">{rm.sectionLabel}</span>
+          <div className="mb-3 inline-flex items-center gap-2.5">
+            <span aria-hidden="true" className="h-[1px] w-6 bg-[#DFB963]/70" />
+            <span className="font-ui text-xs font-semibold text-[#DFB963]">{rm.sectionLabel}</span>
           </div>
           <h2 className="font-display text-2xl font-bold leading-tight text-[#F6F2E9] sm:text-4xl lg:text-[42px]">
             {rm.titlePrefix}{' '}
-            <span className="text-gold-gradient whitespace-nowrap">{rm.titleHighlight}</span>
+            <span className="text-[#E5C375] whitespace-nowrap">{rm.titleHighlight}</span>
           </h2>
         </Reveal>
 
@@ -80,7 +72,7 @@ export function RoadmapAboutSection() {
                   key={phase.days}
                   className="w-[85vw] max-w-[340px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink"
                 >
-                  <TiltCard className="glass-emerald rounded-3xl p-6">
+                  <TiltCard className="glass-emerald rounded-2xl p-6">
                     <div className="mb-5 flex items-center justify-between gap-2">
                       <span className="rounded-full border border-[#DFB963]/35 bg-[#DFB963]/14 px-3.5 py-1 font-ui text-xs font-bold text-[#F4DC96]">
                         {phase.days}

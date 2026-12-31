@@ -4,7 +4,6 @@ import {
   Coins,
   Calculator,
   Info,
-  Sparkles,
   TrendingUp,
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -41,30 +40,21 @@ export function EarningsSimulatorSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-editorial-grid opacity-40"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-20 left-1/3 h-80 w-80 rounded-full bg-[#DFB963]/7 blur-[130px]"
-      />
-
       <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
         {/* Top Editorial 2-Column Split: Header + 37% Callout (Start) | 4 Official Pillars (End) */}
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Start Column (Right in RTL, Left in LTR): Header + 37% Commission Callout */}
           <Reveal className="lg:col-span-5">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#DFB963]/30 bg-[#03130E]/82 px-4 py-1.5">
-              <span className="font-ui text-[11px] font-bold text-[#DFB963]" dir="ltr">
-                04
-              </span>
-              <span className="h-3 w-[1px] bg-[#DFB963]/30" />
-              <Sparkles className="h-3.5 w-3.5 text-[#DFB963]" />
-              <span className="font-ui text-xs font-semibold text-[#E3ECE8]">
+            <div className="mb-3 inline-flex items-center gap-2.5">
+              <span aria-hidden="true" className="h-[1px] w-6 bg-[#DFB963]/70" />
+              <span className="font-ui text-xs font-semibold text-[#DFB963]">
                 {er.sectionLabel}
               </span>
             </div>
 
             <h2 className="font-display text-3xl font-extrabold leading-[1.22] text-[#F6F2E9] sm:text-4xl lg:text-[42px]">
               <span className="block">{er.titlePrefix}</span>
-              <span className="mt-1 block text-gold-gradient">{er.titleHighlight}</span>
+              <span className="mt-1 block text-[#E5C375]">{er.titleHighlight}</span>
             </h2>
 
             <p className="mt-4 font-body text-[15px] leading-[1.88] text-[#C8DBD2] sm:text-[16.5px]">

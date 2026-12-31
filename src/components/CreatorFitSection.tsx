@@ -1,8 +1,7 @@
 import {
-  Sparkles,
   Sun,
   HeartPulse,
-  Wand2,
+  Compass,
   BookOpen,
   Film,
   Briefcase,
@@ -13,7 +12,7 @@ import { Reveal } from './Reveal';
 import { TiltCard } from './TiltCard';
 import { triggerHaptic } from '../utils/haptics';
 
-const PROFILE_ICONS = [Sun, HeartPulse, Wand2, BookOpen, Film, Briefcase];
+const PROFILE_ICONS = [Sun, HeartPulse, Compass, BookOpen, Film, Briefcase];
 
 interface CreatorFitSectionProps {
   onOpenBrief: () => void;
@@ -27,17 +26,12 @@ export function CreatorFitSection({ onOpenBrief }: CreatorFitSectionProps) {
       id="creator-fit"
       className="relative overflow-x-clip border-t border-[#DFB963]/14 bg-[#041711] py-12 sm:py-16"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/3 h-72 w-72 rounded-full bg-[#DFB963]/7 blur-[110px]"
-      />
-
       <div className="relative z-10 mx-auto max-w-6xl 2xl:max-w-[1380px] px-4 sm:px-6">
         <Reveal className="mb-7 flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#1BC48E]/32 bg-[#062018]/85 px-3.5 py-1">
-              <Sparkles className="h-3.5 w-3.5 text-[#28D49E]" />
-              <span className="font-ui text-xs font-semibold text-[#F4DC96]">
+            <div className="inline-flex items-center gap-2.5">
+              <span aria-hidden="true" className="h-[1px] w-6 bg-[#DFB963]/70" />
+              <span className="font-ui text-xs font-semibold text-[#DFB963]">
                 {t.creatorFit.badge}
               </span>
             </div>
@@ -57,7 +51,7 @@ export function CreatorFitSection({ onOpenBrief }: CreatorFitSectionProps) {
           <div>
             <h2 className="font-display text-2xl font-bold leading-tight text-[#F6F2E9] sm:text-3xl lg:text-[40px]">
               {t.creatorFit.titlePrefix}{' '}
-              <span className="text-gold-gradient">{t.creatorFit.titleHighlight}</span>
+              <span className="text-[#E5C375]">{t.creatorFit.titleHighlight}</span>
               {t.creatorFit.titleSuffix}
             </h2>
           </div>

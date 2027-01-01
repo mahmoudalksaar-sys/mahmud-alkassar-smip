@@ -54,6 +54,11 @@ const AdminInvitePage = lazy(() =>
     default: m.AdminInvitePage,
   })),
 );
+const VipMeetPage = lazy(() =>
+  import('./components/VipMeetPage').then((m) => ({
+    default: m.VipMeetPage,
+  })),
+);
 
 function SectionPlaceholder() {
   return <div className="min-h-[320px] w-full" aria-hidden="true" />;
@@ -87,6 +92,23 @@ export default function App() {
       <Suspense fallback={<div className="min-h-screen bg-[#03130E]" />}>
         <AdminInvitePage />
       </Suspense>
+    );
+  }
+
+  // Dedicated private ad & celebrity video + Google Meet booking funnel (/vip)
+  const isVipRoute =
+    typeof window !== 'undefined' &&
+    (window.location.pathname === '/vip' || window.location.pathname === '/vip/');
+
+  if (isVipRoute) {
+    return (
+      <ThemeProvider>
+        <LanguageProvider>
+          <Suspense fallback={<div className="min-h-screen bg-[#03130E]" />}>
+            <VipMeetPage />
+          </Suspense>
+        </LanguageProvider>
+      </ThemeProvider>
     );
   }
 

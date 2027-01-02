@@ -163,7 +163,7 @@ export function ScrollytellingStage() {
       if ('fetchPriority' in img) {
         (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority = priority;
       }
-      img.src = `${basePath}/frame_${padFrame(idx + 1)}.webp?v=3`;
+      img.src = `${basePath}/frame_${padFrame(idx + 1)}.webp?v=4`;
       img.onload = () => {
         if (cancelled) return;
         const commit = () => {

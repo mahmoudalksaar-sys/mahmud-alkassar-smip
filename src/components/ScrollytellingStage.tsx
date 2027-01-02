@@ -31,18 +31,6 @@ function padFrame(n: number) {
   return String(n).padStart(3, '0');
 }
 
-function getLiveClockStrings(isRtl: boolean) {
-  const now = new Date();
-  const hours = String(now.getHours()).padStart(2, '0');
-  const mins = String(now.getMinutes()).padStart(2, '0');
-  const dateStr = now.toLocaleDateString(isRtl ? 'ar-SA' : 'en-US', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-  });
-  return { time: `${hours}:${mins}`, date: dateStr };
-}
-
 export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
   const { t, isRtl } = useLanguage();
   const stages = t.hero.stages;
@@ -67,25 +55,16 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
   const [isPortraitMobile, setIsPortraitMobile] = useState<boolean>(checkIsPortraitMobile);
   const isPortraitMobileRef = useRef<boolean>(isPortraitMobile);
 
-  // iOS Lock-Screen Wake + Incoming Notification Choreography & Double Chime Sound
-  const [clock, setClock] = useState(() => getLiveClockStrings(isRtl));
-  const [screenAwake, setScreenAwake] = useState(false);
+  // Portrait Mobile Incoming Notification Choreography & Gentle Chime
   const [notif1Visible, setNotif1Visible] = useState(false);
   const [notif2Visible, setNotif2Visible] = useState(false);
-  const [islandExpanded, setIslandExpanded] = useState(false);
   const pendingChimeRef = useRef(false);
 
-  useEffect(() => {
-    setClock(getLiveClockStrings(isRtl));
-    const id = window.setInterval(() => setClock(getLiveClockStrings(isRtl)), 15000);
-    return () => window.clearInterval(id);
-  }, [isRtl]);
-
-  // Unlock browser AudioContext on first user gesture and play pending chime if initial autoplay was blocked
+  // Unlock browser AudioContext on first user gesture and play pending chime on portrait mobile if autoplay was blocked
   useEffect(() => {
     const handleUnlock = () => {
       unlockNotificationAudio();
-      if (pendingChimeRef.current) {
+      if (pendingChimeRef.current && isPortraitMobileRef.current) {
         pendingChimeRef.current = false;
         playNotificationChime('primary');
         window.setTimeout(() => {
@@ -101,31 +80,30 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
     };
   }, []);
 
-  // Trigger iOS Screen Wake -> Dynamic Island Pulse -> Notif #1 (+Chime 1) -> Notif #2 (+Chime 2) once ready
+  // Trigger Mobile Incoming Notifications once intro curtain completes
   useEffect(() => {
     if (!ready) return;
-    const tWake = window.setTimeout(() => setScreenAwake(true), 80);
     const tNotif1 = window.setTimeout(() => {
-      setIslandExpanded(true);
       setNotif1Visible(true);
-      triggerHaptic(12);
-      const played = playNotificationChime('primary');
-      if (!played) pendingChimeRef.current = true;
-    }, 300);
+      if (isPortraitMobileRef.current) {
+        triggerHaptic(12);
+        const played = playNotificationChime('primary');
+        if (!played) pendingChimeRef.current = true;
+      }
+    }, 240);
     const tNotif2 = window.setTimeout(() => {
       setNotif2Visible(true);
-      triggerHaptic(10);
-      if (!pendingChimeRef.current) {
-        playNotificationChime('secondary');
+      if (isPortraitMobileRef.current) {
+        triggerHaptic(10);
+        if (!pendingChimeRef.current) {
+          playNotificationChime('secondary');
+        }
       }
-    }, 640);
-    const tIslandClose = window.setTimeout(() => setIslandExpanded(false), 1650);
+    }, 560);
 
     return () => {
-      window.clearTimeout(tWake);
       window.clearTimeout(tNotif1);
       window.clearTimeout(tNotif2);
-      window.clearTimeout(tIslandClose);
     };
   }, [ready]);
 
@@ -134,21 +112,13 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
     offset: ['start start', 'end end'],
   });
 
-  // Opening Hero iOS Lock-Screen & 3D Perspective-Locked Notification Choreography:
-  // 1) 0.00 -> 0.012: Tilted at rotateY(15deg) skewY(1.2deg) glued INSIDE the iPhone glass screen
-  // 2) 0.012 -> 0.085: Lock-screen chrome fades; Notifications straighten to 0deg & glide RIGHT / LEFT out of the screen
-  // 3) 0.090 -> 0.135: As camera dives into the golden lens, both fade out cleanly (and reverse on scroll up!)
-  const heroSplitOpacity = useTransform(scrollYProgress, [0, 0.09, 0.135], [1, 0.92, 0]);
-  const lockChromeOpacity = useTransform(scrollYProgress, [0, 0.008, 0.03], [1, 0.85, 0]);
-  const heroGroupRightX = useTransform(scrollYProgress, [0, 0.012, 0.085, 0.135], ['0%', '0%', '136%', '172%']);
-  const heroGroupLeftX = useTransform(scrollYProgress, [0, 0.012, 0.085, 0.135], ['0%', '0%', '-136%', '-172%']);
-  const heroGroupRightY = useTransform(scrollYProgress, [0, 0.012, 0.085], [0, 0, 26]);
-  const heroGroupLeftY = useTransform(scrollYProgress, [0, 0.012, 0.085], [0, 0, -26]);
-  const heroScreenRotateY = useTransform(scrollYProgress, [0, 0.012, 0.075], [10, 10, 0]);
-  const heroScreenSkewY = useTransform(scrollYProgress, [0, 0.012, 0.075], [0.8, 0.8, 0]);
-  const heroNotifScale = useTransform(scrollYProgress, [0, 0.015, 0.085], [1, 1, 1.08]);
-  const heroStatsOpacity = useTransform(scrollYProgress, [0, 0.06, 0.115], [1, 0.84, 0]);
-  const heroStatsY = useTransform(scrollYProgress, [0, 0.115], [0, 24]);
+  // Desktop Opening Hero (Rear Golden iPhone Lenses -> Direct Lens Dive across 0.00 -> 0.085):
+  // Headline on Start (Right in RTL) | 100% Open Golden Lenses (Center) | Subcopy + CTA on End (Left in RTL)
+  const desktopHeroOpacity = useTransform(scrollYProgress, [0, 0.052, 0.085], [1, 0.9, 0]);
+  const desktopHeroY = useTransform(scrollYProgress, [0, 0.085], [0, -24]);
+  const desktopHeroScale = useTransform(scrollYProgress, [0, 0.085], [1, 0.975]);
+  const heroStatsOpacity = useTransform(scrollYProgress, [0, 0.05, 0.085], [1, 0.85, 0]);
+  const heroStatsY = useTransform(scrollYProgress, [0, 0.085], [0, 20]);
 
   // Portrait Mobile (Native 9:16 Rear-Lens Dive Video) faster notification split & fade:
   // Rear golden lenses dive fast (f001 -> f013 = 0.00 -> 0.095), so notifications split cleanly right/left & vanish into lens
@@ -273,10 +243,10 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
 
   // Preload & pre-decode all 120 crisp WebP frames:
   // Portrait phones load native 720x1280 9:16 vertical Full HD WebP (?v=7)
-  // Landscape phones, tablets, laptops & 4K load crisp 1600x900 widescreen HD WebP (?v=6)
+  // Landscape phones, tablets, laptops & 4K load crisp 1600x900 rear golden iPhone HD WebP (?v=8)
   useEffect(() => {
     const basePath = isPortraitMobile ? '/frames-mobile' : '/frames';
-    const frameVersion = isPortraitMobile ? 'v=7' : 'v=6';
+    const frameVersion = isPortraitMobile ? 'v=7' : 'v=8';
     framesRef.current = Array(TOTAL_FRAMES).fill(null);
     lastDrawnIdxRef.current = -1;
     let cancelled = false;
@@ -366,7 +336,7 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
     ensureSmoothLoop();
 
     const portrait = isPortraitMobileRef.current;
-    const heroCutoff = portrait ? MOBILE_HERO_END : 0.14;
+    const heroCutoff = portrait ? MOBILE_HERO_END : 0.085;
 
     if (clamped < heroCutoff) {
       if (scrollZoneRef.current !== 'hero') {
@@ -589,222 +559,71 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
               </motion.div>
             </div>
           ) : (
-            /* DESKTOP / LANDSCAPE HERO — 3D Perspective-Locked Full-Lit iPhone Front Glass Lock Screen
-               Pixel-matched to exact frame_001.webp glass bounds: centerX = 50% + 1.24dvh, size = 31.2dvh x 77dvh */
-            <div
-              style={{ perspective: '1000px' }}
-              className="pointer-events-none absolute inset-0 overflow-visible"
-            >
+            /* DESKTOP / LANDSCAPE HERO — Framed RIGHT & LEFT around the Golden Rear iPhone Lenses (0% center obstruction!)
+               3-column split: Headline (Start) | OPEN GOLDEN LENS WINDOW (Center) | Subcopy + Royal Gold CTA (End) */
             <motion.div
               style={{
-                left: 'calc(50% + 1.24dvh)',
-                top: '50.4%',
-                x: '-50%',
-                y: '-50%',
-                rotateY: heroScreenRotateY,
-                skewY: heroScreenSkewY,
-                transformStyle: 'preserve-3d',
+                opacity: desktopHeroOpacity,
+                y: desktopHeroY,
+                scale: desktopHeroScale,
               }}
-              className="pointer-events-auto absolute flex h-[77dvh] w-[min(74vw,31.2dvh)] flex-col items-center justify-between px-[1.6dvh] pb-[2.2dvh] pt-[2.4dvh] text-center"
+              className="pointer-events-none absolute inset-0 flex items-center px-6 pb-36 pt-24 will-change-[transform,opacity] lg:px-10 lg:pb-40 lg:pt-28"
             >
-              {/* 1. FULL IPHONE GLASS SCREEN ILLUMINATION — Lights up the ENTIRE screen when notifications arrive! */}
-              <motion.div
-                aria-hidden="true"
-                style={{ opacity: lockChromeOpacity }}
-                className="pointer-events-none absolute inset-0 overflow-hidden rounded-[4.2dvh]"
-              >
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={screenAwake ? { opacity: 1 } : { opacity: 0 }}
-                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative h-full w-full rounded-[4.2dvh] border border-[#F4DC96]/42 bg-[radial-gradient(ellipse_at_50%_22%,rgba(247,229,174,0.34)_0%,rgba(27,196,142,0.22)_38%,rgba(8,46,34,0.44)_76%,rgba(3,19,14,0.32)_100%)] shadow-[inset_0_0_36px_rgba(247,229,174,0.26),inset_0_1px_0_rgba(255,255,255,0.45),0_0_44px_rgba(223,185,99,0.24)]"
+              <div className="mx-auto grid w-full max-w-7xl grid-cols-12 items-center gap-4 2xl:max-w-[1460px]">
+                {/* START GROUP (Right in RTL, Left in LTR): Badge + Main Headline */}
+                <div
+                  className={`pointer-events-auto col-span-4 flex flex-col ${
+                    isRtl ? 'items-start text-right' : 'items-start text-left'
+                  }`}
                 >
-                  {/* Soft Diagonal Screen-Wake Light Sweep across the full glass */}
-                  <motion.div
-                    initial={{ x: '-120%', opacity: 0 }}
-                    animate={screenAwake ? { x: '130%', opacity: [0, 0.65, 0] } : { opacity: 0 }}
-                    transition={{ duration: 1.05, delay: 0.12, ease: 'easeOut' }}
-                    className="absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#F7E5AE]/40 to-transparent"
-                  />
-                </motion.div>
-              </motion.div>
+                  <div className="hero-top-badge mb-3 inline-flex items-center gap-2">
+                    <span aria-hidden="true" className="h-[1px] w-6 bg-[#DFB963]/85" />
+                    <span className="font-ui text-xs font-semibold text-[#F4DC96]">
+                      {t.hero.badge}
+                    </span>
+                  </div>
 
-              {/* Top Section inside glass: Dynamic Island + Live Visitor Clock */}
-              <div className="relative z-10 flex w-full flex-col items-center">
-                {/* 2. Interactive Mini Dynamic Island Pulse */}
-                <motion.div
-                  style={{ opacity: lockChromeOpacity }}
-                  className="mb-[1.2dvh] flex justify-center"
-                >
-                  <motion.div
-                    animate={{
-                      width: islandExpanded ? 116 : 62,
-                      borderColor: islandExpanded ? 'rgba(223,185,99,0.65)' : 'rgba(255,255,255,0.12)',
-                    }}
-                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                    className="flex h-[2.2dvh] min-h-[18px] items-center justify-center gap-1.5 overflow-hidden rounded-full border bg-[#020A07]/95 px-2.5 shadow-[0_4px_14px_rgba(0,0,0,0.75)]"
+                  <h1
+                    className={`hero-main-h1 max-w-md font-display text-3xl font-bold text-[#F6F2E9] md:text-4xl lg:text-[42px] xl:text-[48px] ${
+                      isRtl ? 'leading-[1.32]' : 'leading-[1.18]'
+                    }`}
                   >
-                    <span
-                      className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors ${
-                        islandExpanded
-                          ? 'bg-[#28D49E] shadow-[0_0_8px_#28D49E]'
-                          : 'bg-[#1BC48E]/45'
-                      }`}
-                    />
-                    {islandExpanded && (
-                      <motion.span
-                        initial={{ opacity: 0, scale: 0.85 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        className="whitespace-nowrap font-ui text-[9px] font-bold tracking-wider text-[#F4DC96]"
-                        dir="ltr"
-                      >
-                        DXN SMIP
-                      </motion.span>
-                    )}
-                  </motion.div>
-                </motion.div>
+                    <span className="[text-shadow:0_6px_26px_rgba(3,19,14,0.96),0_2px_8px_rgba(3,19,14,0.9)]">
+                      {t.hero.headlinePrefix}
+                    </span>{' '}
+                    <span className="text-gold-gradient pb-0.5 [filter:drop-shadow(0_4px_18px_rgba(3,19,14,0.78))]">
+                      {t.hero.headlineHighlight}
+                    </span>
+                  </h1>
+                </div>
 
-                {/* 3. Live Visitor iPhone Lock-Screen Clock & Date */}
-                <motion.div
-                  style={{ opacity: lockChromeOpacity }}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: screenAwake ? 1 : 0 }}
-                  transition={{ duration: 0.4 }}
-                  className="text-center select-none"
+                {/* OPEN CENTER WINDOW — Strictly empty so the 3 golden rear iPhone lenses shine 100% unobstructed */}
+                <div aria-hidden="true" className="col-span-4" />
+
+                {/* END GROUP (Left in RTL, Right in LTR): Subcopy + Royal Gold CTA */}
+                <div
+                  className={`pointer-events-auto col-span-4 flex flex-col ${
+                    isRtl ? 'items-end text-right' : 'items-end text-left'
+                  }`}
                 >
-                  <p className="font-ui text-[10px] font-medium text-[#F6F2E9]/88 [text-shadow:0_1px_10px_rgba(0,0,0,0.6)]">
-                    {clock.date}
+                  <p className="hero-subcopy max-w-md font-body text-[14.5px] leading-[1.78] text-[#F4F8F6] [text-shadow:0_2px_18px_rgba(3,19,14,0.98),0_1px_5px_rgba(3,19,14,0.95)] lg:text-[16.5px] lg:leading-[1.85]">
+                    {t.hero.subheadlineBeforeOwner}{' '}
+                    <strong className="font-bold text-[#F4DC96]">{t.meta.ownerName}</strong>{' '}
+                    {t.hero.subheadlineAfterOwner}
                   </p>
-                  <p
-                    dir="ltr"
-                    className="mt-0.5 font-ui text-[clamp(26px,4.2dvh,38px)] font-bold leading-none tracking-tight text-[#FFFFFF] [text-shadow:0_4px_22px_rgba(0,0,0,0.6)] tabular-nums"
-                  >
-                    {clock.time}
-                  </p>
-                </motion.div>
-              </div>
 
-              {/* 4. Stacked Incoming iOS Notifications — Centered Dead-Middle Inside the Full-Lit Glass */}
-              <div className="relative z-10 my-auto flex w-full flex-col items-center gap-2.5 sm:gap-3">
-                {/* NOTIFICATION #1 (Top): Headline Notification — Detaches RIGHT */}
-                <motion.div
-                  style={{
-                    x: heroGroupRightX,
-                    y: heroGroupRightY,
-                    scale: heroNotifScale,
-                    opacity: heroSplitOpacity,
-                  }}
-                  className="w-full will-change-transform"
-                >
-                  <motion.div
-                    initial={{ opacity: 0, y: -22, scale: 0.88 }}
-                    animate={
-                      notif1Visible
-                        ? { opacity: 1, y: 0, scale: 1 }
-                        : { opacity: 0, y: -22, scale: 0.88 }
-                    }
-                    transition={{ type: 'spring', stiffness: 360, damping: 25 }}
-                    className="rounded-[20px] border border-[#F7E5AE]/28 bg-[#051B14]/78 p-3 text-center shadow-[0_14px_34px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.24)] backdrop-blur-2xl sm:p-3.5"
-                  >
-                    <div className="mb-1.5 flex items-center justify-between gap-1.5">
-                      <div className="flex min-w-0 items-center gap-1.5">
-                        <img
-                          src={BRAND_CONFIG.logoPath}
-                          alt={t.meta.ownerName}
-                          className="h-4 w-4 shrink-0 rounded-[5px] border border-[#DFB963]/55 object-cover sm:h-4.5 sm:w-4.5"
-                        />
-                        <span className="truncate font-ui text-[9px] font-bold text-[#F4DC96] sm:text-[9.5px]">
-                          {t.hero.badge}
-                        </span>
-                      </div>
-                      <span className="shrink-0 font-ui text-[8.5px] font-medium text-[#C8DBD2]">
-                        {isRtl ? 'الآن' : 'now'}
-                      </span>
-                    </div>
-
-                    <h1
-                      className={`hero-main-h1 font-display text-[clamp(16px,2.2dvh,21px)] font-bold text-[#F6F2E9] ${
-                        isRtl ? 'leading-[1.32]' : 'leading-[1.18]'
-                      }`}
+                  <div className="hero-cta-row mt-5 flex flex-wrap items-center gap-2.5">
+                    <MagneticButton
+                      href="#apply-gateway"
+                      className="hero-cta-btn btn-royal-gold gold-shimmer-sweep inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display text-[14.5px] font-bold lg:text-[15px]"
                     >
-                      <span>{t.hero.headlinePrefix}</span>{' '}
-                      <span className="text-gold-gradient pb-0.5">{t.hero.headlineHighlight}</span>
-                    </h1>
-                  </motion.div>
-                </motion.div>
-
-                {/* NOTIFICATION #2 (Bottom): Invitation + CTA Notification — Detaches LEFT */}
-                <motion.div
-                  style={{
-                    x: heroGroupLeftX,
-                    y: heroGroupLeftY,
-                    scale: heroNotifScale,
-                    opacity: heroSplitOpacity,
-                  }}
-                  className="w-full will-change-transform"
-                >
-                  <motion.div
-                    initial={{ opacity: 0, y: -18, scale: 0.88 }}
-                    animate={
-                      notif2Visible
-                        ? { opacity: 1, y: 0, scale: 1 }
-                        : { opacity: 0, y: -18, scale: 0.88 }
-                    }
-                    transition={{ type: 'spring', stiffness: 330, damping: 25 }}
-                    className="rounded-[20px] border border-[#DFB963]/35 bg-[#051B14]/82 p-3 text-center shadow-[0_16px_38px_rgba(0,0,0,0.58),inset_0_1px_0_rgba(244,220,150,0.26)] backdrop-blur-2xl sm:p-3.5"
-                  >
-                    <div className="mb-1 flex items-center justify-between gap-1.5">
-                      <div className="flex min-w-0 items-center gap-1.5">
-                        <div className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] bg-white/95 p-0.5 sm:h-4.5 sm:w-4.5">
-                          <img
-                            src="/products/dxn-logo.webp"
-                            alt="DXN"
-                            className="h-full w-full object-contain"
-                          />
-                        </div>
-                        <span className="truncate font-ui text-[9.5px] font-bold text-[#F6F2E9] sm:text-[10px]">
-                          {t.meta.ownerName}
-                        </span>
-                      </div>
-                      <span className="shrink-0 font-ui text-[8.5px] font-medium text-[#28D49E]">
-                        {isRtl ? 'دعوة مباشرة' : 'Direct Invite'}
-                      </span>
-                    </div>
-
-                    <p className="hero-subcopy font-body text-[clamp(10.5px,1.35dvh,12px)] leading-[1.64] text-[#E3ECE8]">
-                      {t.hero.subheadlineBeforeOwner}{' '}
-                      <strong className="font-bold text-[#F4DC96]">{t.meta.ownerName}</strong>{' '}
-                      {t.hero.subheadlineAfterOwner}
-                    </p>
-
-                    <div className="hero-cta-row mt-2.5 flex justify-center">
-                      <MagneticButton
-                        href="#apply-gateway"
-                        className="hero-cta-btn btn-royal-gold gold-shimmer-sweep inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-1.5 font-display text-[12px] font-bold sm:py-2 sm:text-[13px]"
-                      >
-                        <span className="relative z-10">{t.hero.ctaPrimary}</span>
-                        <CtaArrow className="relative z-10 h-3.5 w-3.5" />
-                      </MagneticButton>
-                    </div>
-                  </motion.div>
-                </motion.div>
+                      <span className="relative z-10">{t.hero.ctaPrimary}</span>
+                      <CtaArrow className="relative z-10 h-4 w-4" />
+                    </MagneticButton>
+                  </div>
+                </div>
               </div>
-
-              {/* 5. Authentic iOS Lock-Screen Home Indicator inside bottom glass */}
-              <motion.div
-                style={{ opacity: lockChromeOpacity }}
-                className="relative z-10 flex flex-col items-center gap-1 select-none"
-              >
-                <span className="font-ui text-[9px] font-medium text-[#F6F2E9]/82 [text-shadow:0_1px_8px_rgba(0,0,0,0.65)]">
-                  {isRtl ? 'مرّر لفتح القصة' : 'Scroll to unlock'}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="block h-[3.5px] w-20 rounded-full bg-white/80 shadow-[0_0_12px_rgba(255,255,255,0.45)]"
-                />
-              </motion.div>
             </motion.div>
-          </div>
           )}
 
           {/* 3 Real Numbers Bar + Scroll Guide docked cleanly at bottom without pushing centered phone */}

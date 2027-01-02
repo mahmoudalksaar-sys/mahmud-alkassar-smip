@@ -437,8 +437,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           subtitle: 'ثقة جمهورك أصلٌ حقيقي',
           description:
             'بدلاً من استهلاك مصداقيتك في إعلانات عابرة تنتهي خلال ساعات، حوّل علاقتك بجمهورك إلى قيمة تجارية طويلة الأمد باسمك.',
-          start: 0.14,
-          end: 0.275,
+          start: 0.085,
+          end: 0.24,
         },
         {
           id: 'routine',
@@ -447,8 +447,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           subtitle: 'منتجات استهلاكية يومية طبيعية',
           description:
             'قهوة صحية، عناية يومية، وفطر ريشي ومكملات طبيعية تندمج بعفوية تامة في محتواك اليومي دون تصنّع أو تكلّف إعلاني.',
-          start: 0.275,
-          end: 0.565,
+          start: 0.24,
+          end: 0.56,
         },
         {
           id: 'sustainability',
@@ -457,8 +457,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           subtitle: 'دخل متراكم ينمو معك',
           description:
             'نموذج عمولات متكرر ينمو مع إعادة الطلب اليومي وتوسّع شبكتك، ليمنحك استقراراً مهنياً يتجاوز أجر الإعلان الواحد.',
-          start: 0.565,
-          end: 0.715,
+          start: 0.56,
+          end: 0.72,
         },
         {
           id: 'global',
@@ -467,7 +467,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           subtitle: 'منظومة ممتدة في +180 دولة',
           description:
             'بنية لوجستية وشحن دولي ومتجر إلكتروني جاهز باسمك يربط محتواك بشركة عالمية راسخة منذ عام 1993 دون أي أعباء تشغيلية.',
-          start: 0.715,
+          start: 0.72,
           end: 0.885,
         },
       ],
@@ -1201,8 +1201,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           subtitle: 'Audience trust is a real asset',
           description:
             'Instead of spending your credibility on one-off sponsored posts that fade in hours, convert your relationship with your audience into lasting equity under your own name.',
-          start: 0.14,
-          end: 0.275,
+          start: 0.085,
+          end: 0.24,
         },
         {
           id: 'routine',
@@ -1211,8 +1211,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           subtitle: 'Natural daily-use consumables',
           description:
             'Healthy coffee, daily personal care, and Red Reishi natural supplements that blend effortlessly into your lifestyle content without forced sales pitches.',
-          start: 0.275,
-          end: 0.565,
+          start: 0.24,
+          end: 0.56,
         },
         {
           id: 'sustainability',
@@ -1221,8 +1221,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           subtitle: 'Compounding income that grows with you',
           description:
             'A recurring commission model fueled by natural daily reorders and network expansion, giving you professional stability far beyond one-time ad payouts.',
-          start: 0.565,
-          end: 0.715,
+          start: 0.56,
+          end: 0.72,
         },
         {
           id: 'global',
@@ -1231,7 +1231,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           subtitle: 'Infrastructure across 180+ countries',
           description:
             'International logistics, fulfillment, and a turnkey storefront connecting your content to a global company established in 1993 — with zero operational overhead.',
-          start: 0.715,
+          start: 0.72,
           end: 0.885,
         },
       ],

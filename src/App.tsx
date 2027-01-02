@@ -123,7 +123,7 @@ export default function App() {
           <FloatingChapterRail onOpenBrief={openBrief} />
 
           <main className="main-site-flow">
-            <ScrollytellingStage />
+            <ScrollytellingStage ready={introDone} />
             {/* Elevated Velvet Content Sheet: glides smoothly UP over the receding cinema video,
                 and peels smoothly back DOWN when scrolling up so the video emerges cleanly in reverse! */}
             <div

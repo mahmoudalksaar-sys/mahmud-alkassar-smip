@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BRAND_CONFIG } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
+import { unlockNotificationAudio } from '../utils/notificationSound';
 
 const SEQUENCE: { text: string; isArabic: boolean; isFinal?: boolean; duration: number }[] = [
   { text: 'مرحباً', isArabic: true, duration: 500 },
@@ -143,7 +144,10 @@ export function IntroCurtain({ onComplete }: { onComplete: () => void }) {
 
             <button
               type="button"
-              onClick={finishIntro}
+              onClick={() => {
+                unlockNotificationAudio();
+                finishIntro();
+              }}
               className="rounded-full border border-[#DFB963]/20 bg-[#062018]/65 px-3.5 py-1 font-ui text-[11px] font-medium text-[#A4BCB2] transition-colors hover:border-[#DFB963]/45 hover:text-[#F6F2E9] cursor-pointer"
             >
               {t.intro.skip}

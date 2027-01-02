@@ -422,7 +422,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       ctaSecondary: 'احسب عائدك المتوقع',
       stats: {
         zeroLabel: 'شراء إجباري أو رسوم',
-        commissionLabel: 'عمولة تصل إلى 37% وفق الخطة المعتمدة',
+        commissionLabel: 'أرباح تصل إلى 71% عند السفير الملكي',
         minutesValue: '3 دقائق',
         minutesLabel: 'للتقديم • التحقق خلال 24 ساعة',
       },
@@ -483,7 +483,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'شهادات ISO 9001 • 14001 • 22716',
         '0$ رسوم تأسيس وشراء إجباري',
         'ربح مباشر بالتجزئة دون شرط 100 PV',
-        'عمولة تصل إلى 37% وفق الخطة المعتمدة',
+        'نسبة أرباح تصل إلى 71% عند السفير الملكي (Crown Ambassador)',
         'عالم واحد، سوق واحدة • One World One Market',
       ],
     },
@@ -768,11 +768,11 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       teamJewelTitle: '100 PV شهرياً',
       teamJewelDesc:
         'يشترط تحقيق التأهيل الشخصي الشهري البالغ 100 PV وفق شروط الخطة التسويقية المعتمدة.',
-      commissionSub: 'الخطة التسويقية الرسمية لشركة DXN',
+      commissionSub: 'الخطة المالية الرسمية لشركة DXN',
       commissionUpTo: 'تصل إلى',
-      commissionLabel: 'عمولة تصل إلى 37%',
+      commissionLabel: 'نسبة أرباح تصل إلى 71%',
       commissionDesc:
-        'تخضع نسب العمولات للخطة التسويقية الرسمية لشركة DXN، وتعتمد الأرباح الفعلية على الجهد الجماعي وحجم المبيعات.',
+        'تصل نسبة الأرباح إلى 71% عند الوصول إلى رتبة السفير الملكي (Crown Ambassador) وفق الخطة المالية الرسمية لشركة DXN، وتعتمد النتائج الفعلية على الجهد الجماعي وحجم المبيعات.',
       twoStreamsBadge: 'مصدران للأرباح بشروط مختلفة',
       twoStreamsHeading: 'مصدران للأرباح بشروط مختلفة',
       streamCards: {
@@ -829,7 +829,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       monthlyBuyersLabel: 'الطلبات الشهرية التقديرية',
       annualEstimateLabel: 'التقدير السنوي بالتجزئة',
       calcTeamBonusNote:
-        'تُضاف فوق هذا التقدير عمولات شبكة العمل (عمولة تصل إلى 37%) والمكافآت والحوافز عند استيفاء التأهيل الشهري (100 PV) وفق الخطة التسويقية المعتمدة.',
+        'تُضاف فوق هذا التقدير عمولات وعلاوات الخطة المالية (تصل إلى 71% عند الوصول إلى رتبة السفير الملكي Crown Ambassador) عند استيفاء التأهيل الشهري (100 PV) وفق الخطة المالية المعتمدة.',
       disclaimerStrong: 'تنويه رسمي:',
       disclaimerBody:
         'هذه الأرقام تقديرية وتوضيحية للربح بالتجزئة فقط ولا تُعد ضماناً لدخل ثابت. تختلف نسب التجزئة والنتائج الفعلية بحسب المنتج والسوق وآلية البيع وتفاعل الجمهور والالتزام بشروط الخطة التسويقية المعتمدة من شركة DXN.',
@@ -926,7 +926,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         },
         {
           q: 'هل يمكن للمؤثر التأهل للرحلات الدولية والوصول إلى رتبة السفير الملكي؟',
-          a: 'نعم. يتمتع المؤثر بجميع الفرص والمزايا المتاحة لأعضاء DXN وفق شروط الخطة المالية المعتمدة، بما في ذلك بناء شبكة أعمال، والترقيات والرتب القيادية، والرحلات الدولية التحفيزية؛ وعند وصولك إلى رتبة السفير الملكي (Crown Ambassador) تصل نسبتك إلى 37% وتحصل على كافة العلاوات حسب الخطة المالية.',
+          a: 'نعم. يتمتع المؤثر بجميع الفرص والمزايا المتاحة لأعضاء DXN وفق شروط الخطة المالية المعتمدة، بما في ذلك بناء شبكة أعمال، والترقيات والرتب القيادية، والرحلات الدولية التحفيزية؛ وتصل نسبة الأرباح إلى 71% عند الوصول إلى رتبة السفير الملكي (Crown Ambassador) وفق الخطة المالية المعتمدة.',
         },
         {
           q: 'هل يمكن للمؤثر الحصول على عينات مجانية من المنتجات؟',
@@ -1102,7 +1102,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       closeAria: 'إغلاق الملخص التنفيذي',
       metrics: [
         { value: '0$', label: 'رسوم التأسيس', sub: 'وصفر شراء إجباري' },
-        { value: '37%', label: 'عمولة تصل إلى 37%', sub: 'وفق الخطة المعتمدة' },
+        { value: '71%', label: 'أرباح تصل إلى 71%', sub: 'عند السفير الملكي Crown Ambassador' },
         { value: '0 PV', label: 'شرط أرباح التجزئة', sub: 'دون شرط 100 PV شهرياً' },
         { value: '+180 / +23M', label: 'دولة وعضو عالمياً', sub: 'منذ تأسيس 1993' },
       ],
@@ -1186,7 +1186,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       ctaSecondary: 'Estimate Your Earnings',
       stats: {
         zeroLabel: 'Mandatory Purchase or Fees',
-        commissionLabel: 'Commission Up to 37% (Official Plan)',
+        commissionLabel: 'Profits Up to 71% at Crown Ambassador',
         minutesValue: '3 Mins',
         minutesLabel: 'To Apply • 24h Verification',
       },
@@ -1247,7 +1247,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         'ISO 9001 • 14001 • 22716 Certified',
         '$0 Setup Fee & Zero Mandatory Purchase',
         'Direct Retail Profit — No 100 PV Required',
-        'Commission Up to 37% Under Official Plan',
+        'Profits Up to 71% at Crown Ambassador (Official Plan)',
         'One World One Market',
       ],
     },
@@ -1532,11 +1532,11 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       teamJewelTitle: '100 PV Monthly',
       teamJewelDesc:
         'Requires achieving the monthly personal qualification of 100 PV under the approved marketing plan terms.',
-      commissionSub: 'Official DXN Marketing Plan',
+      commissionSub: 'Official DXN Financial Plan',
       commissionUpTo: 'Up to',
-      commissionLabel: 'Commission up to 37%',
+      commissionLabel: 'Profits up to 71%',
       commissionDesc:
-        'Commission rates follow DXN’s official marketing plan, and actual earnings depend on team effort and overall sales volume.',
+        'Total profit share reaches up to 71% upon achieving the Crown Ambassador rank under DXN’s official financial plan, based on team effort and sales volume.',
       twoStreamsBadge: 'Two Income Streams with Different Terms',
       twoStreamsHeading: 'Two Income Streams with Different Terms',
       streamCards: {
@@ -1593,7 +1593,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       monthlyBuyersLabel: 'Estimated Monthly Orders',
       annualEstimateLabel: 'Annual Retail Estimate',
       calcTeamBonusNote:
-        'Network commissions (up to 37%) plus bonuses & incentives are earned on top when meeting monthly 100 PV qualification under the approved marketing plan.',
+        'Network commissions and bonuses (up to 71% upon reaching Crown Ambassador) are earned on top when meeting monthly 100 PV qualification under the official financial plan.',
       disclaimerStrong: 'Official Disclaimer:',
       disclaimerBody:
         'These figures are purely illustrative retail estimates and do not guarantee fixed income. Retail margins and actual earnings vary by product, market, sales mechanism, audience engagement, and compliance with the official DXN marketing plan terms.',
@@ -1690,7 +1690,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
         },
         {
           q: 'Can influencers qualify for international trips and reach Crown Ambassador?',
-          a: 'Yes. Influencers enjoy all opportunities and benefits available to DXN members under the approved financial plan — including team building, leadership ranks, and international incentive trips; upon reaching Crown Ambassador, your commission reaches 37% and you receive all bonuses under the official financial plan.',
+          a: 'Yes. Influencers enjoy all opportunities and benefits available to DXN members under the approved financial plan — including team building, leadership ranks, and international incentive trips; total profit share reaches up to 71% upon achieving Crown Ambassador under the official financial plan.',
         },
         {
           q: 'Can influencers receive complimentary product samples?',
@@ -1866,7 +1866,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       closeAria: 'Close Executive Brief',
       metrics: [
         { value: '$0', label: 'Setup Cost', sub: '0 mandatory purchase' },
-        { value: '37%', label: 'Commission up to 37%', sub: 'Official marketing plan' },
+        { value: '71%', label: 'Profits up to 71%', sub: 'At Crown Ambassador (Official Plan)' },
         { value: '0 PV', label: 'Retail Profit Term', sub: 'No 100 PV required' },
         { value: '180+ / 23M+', label: 'Countries & Members', sub: 'Established 1993' },
       ],

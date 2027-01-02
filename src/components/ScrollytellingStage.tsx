@@ -830,10 +830,10 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
                 </div>
                 <div className="flex items-center justify-center gap-1 px-1">
                   <span className="font-ui text-[13px] font-extrabold text-[#28D49E]" dir="ltr">
-                    37%
+                    71%
                   </span>
                   <span className="font-ui text-[10px] font-semibold text-[#D6E4DD]">
-                    {isRtl ? 'عمولة' : 'Share'}
+                    {isRtl ? 'أرباح' : 'Profits'}
                   </span>
                 </div>
                 <div className="flex items-center justify-center gap-1 px-1">
@@ -857,7 +857,7 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
                 </div>
                 <div className="px-2 text-center">
                   <p className="hero-stats-num font-ui text-xl font-extrabold text-[#28D49E] sm:text-3xl" dir="ltr">
-                    37%
+                    71%
                   </p>
                   <p className="mt-1 font-ui text-[11px] font-medium text-[#C8DBD2] sm:text-xs">
                     {t.hero.stats.commissionLabel}

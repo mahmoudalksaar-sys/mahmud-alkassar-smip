@@ -1,15 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Check,
   Coins,
   Calculator,
   Info,
   TrendingUp,
+  X,
+  ZoomIn,
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TiltCard } from './TiltCard';
 import { Reveal } from './Reveal';
 import { RollingNumber } from './RollingNumber';
+import { SmoothImage } from './SmoothImage';
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 import { triggerHaptic } from '../utils/haptics';
 
 const PRESET_FOLLOWERS = [10000, 100000, 250000, 500000];
@@ -21,6 +25,18 @@ export function EarningsSimulatorSection() {
   const [followers, setFollowers] = useState(50000);
   const [buyerRatePct, setBuyerRatePct] = useState(0.5);
   const [productIdx, setProductIdx] = useState(0);
+  const [planZoomOpen, setPlanZoomOpen] = useState(false);
+
+  useLockBodyScroll(planZoomOpen);
+
+  useEffect(() => {
+    if (!planZoomOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPlanZoomOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [planZoomOpen]);
 
   const activeProduct = er.calcProducts[productIdx] ?? er.calcProducts[0];
   const estimatedBuyers = Math.round(followers * (buyerRatePct / 100));
@@ -80,7 +96,7 @@ export function EarningsSimulatorSection() {
                         className="font-ui text-3xl font-black leading-none text-gold-gradient sm:text-[36px]"
                         dir="ltr"
                       >
-                        37%
+                        71%
                       </span>
                       <span className="mt-1 font-ui text-[10px] font-bold text-[#28D49E]">
                         {er.commissionUpTo}
@@ -202,6 +218,64 @@ export function EarningsSimulatorSection() {
                 {er.streamCards.plan.desc}
               </p>
             </TiltCard>
+          </div>
+        </Reveal>
+
+        {/* Official DXN Financial & Compensation Plan Visual Breakdown (up to 71% at Crown Ambassador) */}
+        <Reveal delay={0.11} className="mt-12 sm:mt-14">
+          <div className="luxury-border-glow rounded-[1.85rem]">
+            <div className="luxury-border-inner glass-emerald-strong rounded-[1.8rem] p-4 sm:p-7">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span className="font-ui text-xs font-bold text-[#28D49E]">
+                    {isRtl
+                      ? 'توضيح رسمي • الخطة المالية لشركة DXN'
+                      : 'Official Breakdown • DXN Financial Plan'}
+                  </span>
+                  <h3 className="mt-1 font-display text-xl font-extrabold text-[#F6F2E9] sm:text-2xl">
+                    {isRtl
+                      ? 'تفاصيل العلاوات والحوافز حتى 71% عند رتبة السفير الملكي (Crown Ambassador)'
+                      : 'Bonuses & Incentives Breakdown — Up to 71% at Crown Ambassador'}
+                  </h3>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerHaptic(8);
+                    setPlanZoomOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/45 bg-[#041A13]/85 px-3.5 py-1.5 font-ui text-xs font-bold text-[#F4DC96] transition hover:border-[#F4DC96] hover:bg-[#082B20] cursor-pointer"
+                >
+                  <ZoomIn className="h-3.5 w-3.5 text-[#28D49E]" />
+                  <span>{isRtl ? 'تكبير الصورة' : 'Zoom Chart'}</span>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  triggerHaptic(8);
+                  setPlanZoomOpen(true);
+                }}
+                aria-label={isRtl ? 'تكبير صورة الخطة المالية لشركة DXN' : 'Enlarge DXN Financial Plan chart'}
+                className="group relative block w-full overflow-hidden rounded-2xl border border-[#DFB963]/32 bg-white p-2 shadow-[0_18px_46px_rgba(3,19,14,0.45)] transition-transform duration-300 hover:scale-[1.005] cursor-zoom-in sm:p-3"
+              >
+                <SmoothImage
+                  src="/products/dxn-marketing-plan.webp"
+                  alt={
+                    isRtl
+                      ? 'مقدمة عن المكافأة والخطة التسويقية والمالية لشركة DXN — حتى 71% عند رتبة السفير الملكي Crown Ambassador'
+                      : 'Official DXN Marketing & Compensation Plan — up to 71% upon reaching Crown Ambassador'
+                  }
+                  className="h-auto w-full rounded-xl object-contain"
+                />
+                <span className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/55 bg-[#03130E]/88 px-3 py-1 font-ui text-[11px] font-bold text-[#F4DC96] opacity-90 shadow-lg backdrop-blur-md transition group-hover:opacity-100">
+                  <ZoomIn className="h-3.5 w-3.5 text-[#28D49E]" />
+                  <span>{isRtl ? 'اضغط للتكبير' : 'Tap to zoom'}</span>
+                </span>
+              </button>
+            </div>
           </div>
         </Reveal>
 
@@ -457,6 +531,40 @@ export function EarningsSimulatorSection() {
           </div>
         </Reveal>
       </div>
+
+      {/* Fullscreen Lightbox Modal for Official DXN Financial Plan Chart */}
+      {planZoomOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={isRtl ? 'عرض الخطة المالية لشركة DXN' : 'DXN Financial Plan Full View'}
+          onClick={() => setPlanZoomOpen(false)}
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#020B08]/92 p-3 backdrop-blur-md sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[92dvh] w-full max-w-5xl overflow-auto rounded-2xl border border-[#DFB963]/45 bg-white p-2 shadow-[0_24px_80px_rgba(0,0,0,0.75)] sm:p-3"
+          >
+            <button
+              type="button"
+              onClick={() => setPlanZoomOpen(false)}
+              aria-label={isRtl ? 'إغلاق' : 'Close'}
+              className="fixed right-4 top-4 z-[130] flex h-10 w-10 items-center justify-center rounded-full border border-[#DFB963]/55 bg-[#041A13]/92 text-[#F4DC96] shadow-xl transition hover:border-[#F4DC96] hover:bg-[#082B20] cursor-pointer sm:right-6 sm:top-6"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <img
+              src="/products/dxn-marketing-plan.webp"
+              alt={
+                isRtl
+                  ? 'الخطة التسويقية والمالية الرسمية لشركة DXN — حتى 71% عند رتبة السفير الملكي Crown Ambassador'
+                  : 'Official DXN Financial Plan — up to 71% at Crown Ambassador'
+              }
+              className="h-auto w-full rounded-xl object-contain"
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 }

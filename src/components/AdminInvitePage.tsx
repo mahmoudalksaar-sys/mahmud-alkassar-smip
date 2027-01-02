@@ -483,8 +483,8 @@ export function AdminInvitePage() {
                   </p>
                   <p>
                     {isPreviewAr
-                      ? '• مسارات الأرباح والعمولات حتى 37%'
-                      : '• Retail profit & network commissions up to 37%'}
+                      ? '• نسبة أرباح تصل إلى 71% عند السفير الملكي Crown Ambassador'
+                      : '• Retail profit & bonuses up to 71% at Crown Ambassador'}
                   </p>
                   <p>
                     {isPreviewAr

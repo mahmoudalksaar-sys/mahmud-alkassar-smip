@@ -430,13 +430,13 @@ export function VipMeetPage() {
     ? [
         { k: '$0', v: 'رسوم تأسيس وشراء إجباري' },
         { k: '80%', v: 'من ربح التجزئة المباشر' },
-        { k: '37%', v: 'عند Crown Ambassador + العلاوات' },
+        { k: '71%', v: 'عند السفير الملكي Crown Ambassador وفق الخطة المالية' },
         { k: '+50K', v: 'متابع • تحقق خلال 24 ساعة' },
       ]
     : [
         { k: '$0', v: 'Setup & mandatory buy' },
         { k: '80%', v: 'Direct retail profit' },
-        { k: '37%', v: 'At Crown Ambassador + bonuses' },
+        { k: '71%', v: 'At Crown Ambassador (Official Financial Plan)' },
         { k: '50K+', v: 'Followers • 24h verification' },
       ];
 

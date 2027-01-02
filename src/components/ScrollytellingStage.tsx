@@ -37,10 +37,10 @@ export function ScrollytellingStage() {
     offset: ['start start', 'end end'],
   });
 
-  // Hero fades out cleanly as camera dives into the iPhone lens before Stage 1 begins at 0.085
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.048, 0.082], [1, 0.85, 0]);
-  const heroY = useTransform(scrollYProgress, [0, 0.082], [0, -28]);
-  const heroScale = useTransform(scrollYProgress, [0, 0.082], [1, 0.97]);
+  // Hero stays crisp around the iPhone front screen, then fades smoothly as the phone rotates 180deg and dives into the gold lens (0.00 -> 0.125)
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.055, 0.12], [1, 0.88, 0]);
+  const heroY = useTransform(scrollYProgress, [0, 0.12], [0, -28]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.12], [1, 0.97]);
 
   // Silky reversible cinema curtain-recede exit (0.85 -> 0.98) after the Earth globe climax
   const cinemaScale = useTransform(scrollYProgress, [0.85, 0.98], [1, 0.88]);
@@ -163,7 +163,7 @@ export function ScrollytellingStage() {
       if ('fetchPriority' in img) {
         (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority = priority;
       }
-      img.src = `${basePath}/frame_${padFrame(idx + 1)}.webp?v=4`;
+      img.src = `${basePath}/frame_${padFrame(idx + 1)}.webp?v=5`;
       img.onload = () => {
         if (cancelled) return;
         const commit = () => {
@@ -241,7 +241,7 @@ export function ScrollytellingStage() {
     targetFrameRef.current = videoProgress * (TOTAL_FRAMES - 1);
     ensureSmoothLoop();
 
-    if (clamped < 0.085) {
+    if (clamped < 0.13) {
       if (scrollZoneRef.current !== 'hero') {
         scrollZoneRef.current = 'hero';
         setScrollZone('hero');

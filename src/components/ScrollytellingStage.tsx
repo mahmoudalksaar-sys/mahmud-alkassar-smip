@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useMotionValueEvent, useTransform } from 'framer-motion';
-import { ArrowDownLeft, ArrowDownRight, ChevronsDown, Volume2, VolumeX } from 'lucide-react';
+import { ArrowDownLeft, ArrowDownRight, ChevronsDown } from 'lucide-react';
 import { BRAND_CONFIG } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
 import { MagneticButton } from './MagneticButton';
@@ -73,13 +73,7 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
   const [notif1Visible, setNotif1Visible] = useState(false);
   const [notif2Visible, setNotif2Visible] = useState(false);
   const [islandExpanded, setIslandExpanded] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(true);
-  const soundEnabledRef = useRef(true);
   const pendingChimeRef = useRef(false);
-
-  useEffect(() => {
-    soundEnabledRef.current = soundEnabled;
-  }, [soundEnabled]);
 
   useEffect(() => {
     setClock(getLiveClockStrings(isRtl));
@@ -91,11 +85,11 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
   useEffect(() => {
     const handleUnlock = () => {
       unlockNotificationAudio();
-      if (pendingChimeRef.current && soundEnabledRef.current) {
+      if (pendingChimeRef.current) {
         pendingChimeRef.current = false;
         playNotificationChime('primary');
         window.setTimeout(() => {
-          if (soundEnabledRef.current) playNotificationChime('secondary');
+          playNotificationChime('secondary');
         }, 280);
       }
     };
@@ -115,15 +109,13 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
       setIslandExpanded(true);
       setNotif1Visible(true);
       triggerHaptic(12);
-      if (soundEnabledRef.current) {
-        const played = playNotificationChime('primary');
-        if (!played) pendingChimeRef.current = true;
-      }
+      const played = playNotificationChime('primary');
+      if (!played) pendingChimeRef.current = true;
     }, 300);
     const tNotif2 = window.setTimeout(() => {
       setNotif2Visible(true);
       triggerHaptic(10);
-      if (soundEnabledRef.current && !pendingChimeRef.current) {
+      if (!pendingChimeRef.current) {
         playNotificationChime('secondary');
       }
     }, 640);
@@ -136,20 +128,6 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
       window.clearTimeout(tIslandClose);
     };
   }, [ready]);
-
-  const handleToggleSound = () => {
-    unlockNotificationAudio();
-    const next = !soundEnabled;
-    setSoundEnabled(next);
-    soundEnabledRef.current = next;
-    pendingChimeRef.current = false;
-    if (next) {
-      setIslandExpanded(true);
-      playNotificationChime('primary');
-      window.setTimeout(() => playNotificationChime('secondary'), 260);
-      window.setTimeout(() => setIslandExpanded(false), 1100);
-    }
-  };
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -179,7 +157,6 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
   const mobileLeftX = useTransform(scrollYProgress, [0, 0.006, 0.058, 0.092], ['0%', '0%', '-115%', '-150%']);
   const mobileStatsOpacity = useTransform(scrollYProgress, [0, 0.045, 0.088], [1, 0.85, 0]);
   const mobileStatsY = useTransform(scrollYProgress, [0, 0.088], [0, 20]);
-  const mobileChromeOpacity = useTransform(scrollYProgress, [0, 0.01, 0.04], [1, 0.85, 0]);
 
   // Silky reversible cinema curtain-recede exit (0.85 -> 0.98) after the Earth globe climax
   const cinemaScale = useTransform(scrollYProgress, [0.85, 0.98], [1, 0.88]);
@@ -506,54 +483,19 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
             aria-hidden={!isHeroZone || isStageVisible}
             className="hero-overlay-shell safe-px absolute inset-0 z-20"
           >
-          {/* Discreet Sound Toggle Pill for Notification Chime */}
-          <motion.div
-            style={{ opacity: isPortraitMobile ? mobileChromeOpacity : lockChromeOpacity }}
-            className={`pointer-events-auto absolute z-30 ${
-              isPortraitMobile
-                ? isRtl
-                  ? 'left-3 top-[66px]'
-                  : 'right-3 top-[66px]'
-                : isRtl
-                  ? 'left-4 top-20 sm:left-8 sm:top-24'
-                  : 'right-4 top-20 sm:right-8 sm:top-24'
-            }`}
-          >
-            <button
-              type="button"
-              onClick={handleToggleSound}
-              aria-label={soundEnabled ? (isRtl ? 'كتم صوت الإشعار' : 'Mute chime') : (isRtl ? 'تشغيل صوت الإشعار' : 'Play chime')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/35 bg-[#041A13]/78 px-2.5 py-1.5 font-ui text-[10.5px] font-semibold text-[#F4DC96] backdrop-blur-md transition-all hover:border-[#F4DC96] hover:bg-[#082B20] cursor-pointer sm:px-3"
-            >
-              {soundEnabled ? (
-                <Volume2 className="h-3.5 w-3.5 text-[#28D49E]" />
-              ) : (
-                <VolumeX className="h-3.5 w-3.5 text-[#A4BCB2]" />
-              )}
-              <span className="hidden sm:inline">
-                {soundEnabled
-                  ? isRtl
-                    ? 'صوت الإشعار'
-                    : 'Chime On'
-                  : isRtl
-                    ? 'مكتوم'
-                    : 'Muted'}
-              </span>
-            </button>
-          </motion.div>
-
           {isPortraitMobile ? (
             /* PORTRAIT MOBILE HERO — Native 9:16 Rear Golden iPhone Lenses Frame:
-               Top emerald zone holds Notification #1, center (25%–54%) stays 100% OPEN for the 3 golden lenses,
-               and Notification #2 sits cleanly over the lower matte back — splitting RIGHT & LEFT into the lens dive! */
-            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-between px-4 pb-[calc(154px+env(safe-area-inset-bottom,0px))] pt-[104px]">
-              {/* NOTIFICATION #1 (Top Emerald Zone — above the golden lenses) -> Detaches RIGHT */}
+               Notification #1 sits cleanly in the top emerald sky (pt-[72px], 100% clear of the top golden lens!),
+               center stays 100% OPEN showcasing all 3 golden lenses, and Notification #2 sits cleanly above the
+               sleek single-row stats ribbon with generous breathing space (pb-[108px], zero overlap!). */
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-between px-4 pb-[calc(108px+env(safe-area-inset-bottom,0px))] pt-[72px]">
+              {/* NOTIFICATION #1 (Top Emerald Zone — completely clear above the 3 golden lenses) -> Detaches RIGHT */}
               <motion.div
                 style={{
                   x: mobileRightX,
                   opacity: mobileSplitOpacity,
                 }}
-                className="pointer-events-auto w-full max-w-[330px] will-change-transform"
+                className="pointer-events-auto w-full max-w-[336px] will-change-transform"
               >
                 <motion.div
                   initial={{ opacity: 0, y: -22, scale: 0.9 }}
@@ -563,9 +505,9 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
                       : { opacity: 0, y: -22, scale: 0.9 }
                   }
                   transition={{ type: 'spring', stiffness: 360, damping: 25 }}
-                  className="rounded-[20px] border border-[#F7E5AE]/30 bg-[#051B14]/76 px-3.5 py-3 text-center shadow-[0_14px_34px_rgba(0,0,0,0.52),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-xl"
+                  className="rounded-[18px] border border-[#F7E5AE]/30 bg-[#051B14]/76 px-3.5 py-2.5 text-center shadow-[0_14px_34px_rgba(0,0,0,0.52),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-xl"
                 >
-                  <div className="mb-1.5 flex items-center justify-between gap-1.5">
+                  <div className="mb-1 flex items-center justify-between gap-1.5">
                     <div className="flex min-w-0 items-center gap-1.5">
                       <img
                         src={BRAND_CONFIG.logoPath}
@@ -582,8 +524,8 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
                   </div>
 
                   <h1
-                    className={`hero-main-h1 font-display text-[19px] font-bold text-[#F6F2E9] ${
-                      isRtl ? 'leading-[1.32]' : 'leading-[1.18]'
+                    className={`hero-main-h1 font-display text-[18.5px] font-bold text-[#F6F2E9] ${
+                      isRtl ? 'leading-[1.3]' : 'leading-[1.18]'
                     }`}
                   >
                     <span>{t.hero.headlinePrefix}</span>{' '}
@@ -592,13 +534,13 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
                 </motion.div>
               </motion.div>
 
-              {/* NOTIFICATION #2 (Lower Matte Panel — below the golden lenses) -> Detaches LEFT */}
+              {/* NOTIFICATION #2 (Lower Matte Panel — below the 3 golden lenses, generous gap above stats ribbon) -> Detaches LEFT */}
               <motion.div
                 style={{
                   x: mobileLeftX,
                   opacity: mobileSplitOpacity,
                 }}
-                className="pointer-events-auto w-full max-w-[330px] will-change-transform"
+                className="pointer-events-auto w-full max-w-[336px] will-change-transform"
               >
                 <motion.div
                   initial={{ opacity: 0, y: 18, scale: 0.9 }}
@@ -608,7 +550,7 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
                       : { opacity: 0, y: 18, scale: 0.9 }
                   }
                   transition={{ type: 'spring', stiffness: 330, damping: 25 }}
-                  className="rounded-[20px] border border-[#DFB963]/36 bg-[#051B14]/82 px-3.5 py-3 text-center shadow-[0_16px_38px_rgba(0,0,0,0.58),inset_0_1px_0_rgba(244,220,150,0.24)] backdrop-blur-xl"
+                  className="rounded-[18px] border border-[#DFB963]/36 bg-[#051B14]/82 px-3.5 py-2.5 text-center shadow-[0_16px_38px_rgba(0,0,0,0.58),inset_0_1px_0_rgba(244,220,150,0.24)] backdrop-blur-xl"
                 >
                   <div className="mb-1 flex items-center justify-between gap-1.5">
                     <div className="flex min-w-0 items-center gap-1.5">
@@ -628,16 +570,16 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
                     </span>
                   </div>
 
-                  <p className="hero-subcopy font-body text-[11.5px] leading-[1.64] text-[#E3ECE8]">
+                  <p className="hero-subcopy font-body text-[11px] leading-[1.58] text-[#E3ECE8]">
                     {t.hero.subheadlineBeforeOwner}{' '}
                     <strong className="font-bold text-[#F4DC96]">{t.meta.ownerName}</strong>{' '}
                     {t.hero.subheadlineAfterOwner}
                   </p>
 
-                  <div className="hero-cta-row mt-2.5 flex justify-center">
+                  <div className="hero-cta-row mt-2 flex justify-center">
                     <MagneticButton
                       href="#apply-gateway"
-                      className="hero-cta-btn btn-royal-gold gold-shimmer-sweep inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-2 font-display text-[12.5px] font-bold"
+                      className="hero-cta-btn btn-royal-gold gold-shimmer-sweep inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-1.5 font-display text-[12.5px] font-bold"
                     >
                       <span className="relative z-10">{t.hero.ctaPrimary}</span>
                       <CtaArrow className="relative z-10 h-3.5 w-3.5" />
@@ -871,56 +813,90 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
               opacity: isPortraitMobile ? mobileStatsOpacity : heroStatsOpacity,
               y: isPortraitMobile ? mobileStatsY : heroStatsY,
             }}
-            className="absolute inset-x-0 bottom-[calc(0.6rem+env(safe-area-inset-bottom,0px))] z-20 mx-auto w-full max-w-4xl px-4 will-change-transform sm:bottom-4 sm:px-6"
+            className={`absolute inset-x-0 bottom-[calc(0.55rem+env(safe-area-inset-bottom,0px))] z-20 mx-auto w-full will-change-transform sm:bottom-4 sm:px-6 ${
+              isPortraitMobile ? 'max-w-[368px] px-4' : 'max-w-4xl px-4'
+            }`}
           >
-            <div className="hero-stats-bar glass-emerald-strong grid grid-cols-3 divide-x divide-[#DFB963]/18 rounded-2xl px-2 py-2 rtl:divide-x-reverse sm:px-6 sm:py-3">
-              <div className="px-2 text-center">
-                <p className="hero-stats-num font-ui text-xl font-extrabold text-gold-gradient sm:text-3xl" dir="ltr">
-                  0$
-                </p>
-                <p className="mt-1 font-ui text-[11px] font-medium text-[#C8DBD2] sm:text-xs">
-                  {t.hero.stats.zeroLabel}
-                </p>
+            {isPortraitMobile ? (
+              /* Sleek Single-Row Compact Stats Ribbon on Portrait Mobile (saves ~74px, zero crowding!) */
+              <div className="hero-stats-bar glass-emerald-strong grid grid-cols-3 divide-x divide-[#DFB963]/20 rounded-xl px-1.5 py-2 rtl:divide-x-reverse">
+                <div className="flex items-center justify-center gap-1 px-1">
+                  <span className="font-ui text-[13px] font-extrabold text-gold-gradient" dir="ltr">
+                    0$
+                  </span>
+                  <span className="font-ui text-[10px] font-semibold text-[#D6E4DD]">
+                    {isRtl ? 'رسوم' : 'Cost'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-center gap-1 px-1">
+                  <span className="font-ui text-[13px] font-extrabold text-[#28D49E]" dir="ltr">
+                    37%
+                  </span>
+                  <span className="font-ui text-[10px] font-semibold text-[#D6E4DD]">
+                    {isRtl ? 'عمولة' : 'Share'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-center gap-1 px-1">
+                  <span className="font-ui text-[12.5px] font-extrabold text-[#F6F2E9]">
+                    {t.hero.stats.minutesValue}
+                  </span>
+                  <span className="font-ui text-[10px] font-semibold text-[#D6E4DD]">
+                    {isRtl ? 'للتقديم' : 'Apply'}
+                  </span>
+                </div>
               </div>
-              <div className="px-2 text-center">
-                <p className="hero-stats-num font-ui text-xl font-extrabold text-[#28D49E] sm:text-3xl" dir="ltr">
-                  37%
-                </p>
-                <p className="mt-1 font-ui text-[11px] font-medium text-[#C8DBD2] sm:text-xs">
-                  {t.hero.stats.commissionLabel}
-                </p>
+            ) : (
+              <div className="hero-stats-bar glass-emerald-strong grid grid-cols-3 divide-x divide-[#DFB963]/18 rounded-2xl px-2 py-2 rtl:divide-x-reverse sm:px-6 sm:py-3">
+                <div className="px-2 text-center">
+                  <p className="hero-stats-num font-ui text-xl font-extrabold text-gold-gradient sm:text-3xl" dir="ltr">
+                    0$
+                  </p>
+                  <p className="mt-1 font-ui text-[11px] font-medium text-[#C8DBD2] sm:text-xs">
+                    {t.hero.stats.zeroLabel}
+                  </p>
+                </div>
+                <div className="px-2 text-center">
+                  <p className="hero-stats-num font-ui text-xl font-extrabold text-[#28D49E] sm:text-3xl" dir="ltr">
+                    37%
+                  </p>
+                  <p className="mt-1 font-ui text-[11px] font-medium text-[#C8DBD2] sm:text-xs">
+                    {t.hero.stats.commissionLabel}
+                  </p>
+                </div>
+                <div className="px-2 text-center">
+                  <p className="hero-stats-num font-ui text-xl font-extrabold text-[#F6F2E9] sm:text-3xl">
+                    {t.hero.stats.minutesValue}
+                  </p>
+                  <p className="mt-1 font-ui text-[11px] font-medium text-[#C8DBD2] sm:text-xs">
+                    {t.hero.stats.minutesLabel}
+                  </p>
+                </div>
               </div>
-              <div className="px-2 text-center">
-                <p className="hero-stats-num font-ui text-xl font-extrabold text-[#F6F2E9] sm:text-3xl">
-                  {t.hero.stats.minutesValue}
-                </p>
-                <p className="mt-1 font-ui text-[11px] font-medium text-[#C8DBD2] sm:text-xs">
-                  {t.hero.stats.minutesLabel}
-                </p>
-              </div>
-            </div>
+            )}
 
             {/* Prominent Animated Scroll-Down Guide Pill (Crystal-Clear on Mobile & Desktop) */}
-            <div className="hero-scroll-hint mt-3 flex justify-center">
+            <div className={`hero-scroll-hint flex justify-center ${isPortraitMobile ? 'mt-2' : 'mt-3'}`}>
               <button
                 type="button"
                 onClick={() => {
                   window.scrollBy({ top: window.innerHeight * 0.95, behavior: 'smooth' });
                 }}
-                className="group inline-flex items-center gap-2.5 rounded-full border border-[#DFB963]/55 bg-[#041A13]/85 px-4 py-2 text-[#F7E5AE] shadow-[0_8px_28px_rgba(3,19,14,0.65),0_0_20px_rgba(223,185,99,0.2)] backdrop-blur-md transition-all hover:border-[#F4DC96] hover:bg-[#082B20] cursor-pointer sm:px-5 sm:py-2"
+                className={`group inline-flex items-center gap-2 rounded-full border border-[#DFB963]/55 bg-[#041A13]/85 text-[#F7E5AE] shadow-[0_8px_28px_rgba(3,19,14,0.65),0_0_20px_rgba(223,185,99,0.2)] backdrop-blur-md transition-all hover:border-[#F4DC96] hover:bg-[#082B20] cursor-pointer ${
+                  isPortraitMobile ? 'px-3.5 py-1.5' : 'gap-2.5 px-4 py-2 sm:px-5 sm:py-2'
+                }`}
               >
                 {/* Animated Scroll Wheel / Touch Capsule */}
                 <span
                   aria-hidden="true"
-                  className="flex h-5 w-3.5 items-start justify-center rounded-full border border-[#F4DC96]/80 p-0.5"
+                  className="flex h-4.5 w-3 items-start justify-center rounded-full border border-[#F4DC96]/80 p-0.5 sm:h-5 sm:w-3.5"
                 >
                   <motion.span
-                    animate={{ y: [0, 7, 0], opacity: [1, 0.35, 1] }}
+                    animate={{ y: [0, 6, 0], opacity: [1, 0.35, 1] }}
                     transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
                     className="h-1.5 w-1 rounded-full bg-[#28D49E]"
                   />
                 </span>
-                <span className="font-ui text-xs font-bold tracking-normal text-[#F7E5AE] sm:text-[13px]">
+                <span className="font-ui text-[11.5px] font-bold tracking-normal text-[#F7E5AE] sm:text-[13px]">
                   {t.hero.scrollHint}
                 </span>
                 <motion.span
@@ -928,7 +904,7 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
                   transition={{ duration: 1.3, repeat: Infinity, ease: 'easeInOut' }}
                   className="inline-flex text-[#28D49E]"
                 >
-                  <ChevronsDown className="h-4 w-4" />
+                  <ChevronsDown className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </motion.span>
               </button>
             </div>

@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent, type MouseEvent as ReactMouseEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import {
   AlertCircle,
   CalendarClock,
@@ -10,6 +10,7 @@ import {
   Mail,
   Maximize,
   MessageCircle,
+  Minimize,
   Moon,
   Pause,
   Play,
@@ -25,8 +26,8 @@ import { useTheme } from '../theme/ThemeContext';
 import { DxnOfficialLogo } from './DxnOfficialLogo';
 import { triggerHaptic } from '../utils/haptics';
 
-const VIP_VIDEO_URL = '/videos/vip-intro.mp4';
-const VIP_VIDEO_POSTER = '/videos/vip-poster.webp';
+const VIP_HLS_URL = '/videos/hls/index.m3u8?v=1';
+const VIP_VIDEO_POSTER = '/videos/vip-poster.webp?v=2';
 
 function formatVideoTime(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return '00:00';
@@ -98,15 +99,105 @@ export function VipMeetPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [copiedUrl, setCopiedUrl] = useState(false);
 
-  // Bespoke Native HTML5 Luxury Video Player State (100% on-site, zero YouTube links)
+  // Bespoke Native Full HD 1080p HLS Video Player State (100% on-site, zero YouTube links)
   const videoRef = useRef<HTMLVideoElement>(null);
   const playerBoxRef = useRef<HTMLDivElement>(null);
+  const hideControlsTimerRef = useRef<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [controlsVisible, setControlsVisible] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(315);
   const [playbackRate, setPlaybackRate] = useState<1 | 1.25 | 1.5>(1);
+
+  // Attach crisp 1080p Full HD HLS stream (native on Safari/iOS, hls.js on Chrome/Edge/Android/Firefox)
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    let hlsInstance: { destroy: () => void } | null = null;
+    let cancelled = false;
+
+    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = VIP_HLS_URL;
+    } else {
+      import('hls.js')
+        .then(({ default: Hls }) => {
+          if (cancelled || !videoRef.current) return;
+          if (Hls.isSupported()) {
+            const hls = new Hls({
+              enableWorker: true,
+              capLevelToPlayerSize: false,
+              maxBufferLength: 30,
+              maxMaxBufferLength: 60,
+            });
+            hls.loadSource(VIP_HLS_URL);
+            hls.attachMedia(videoRef.current);
+            hlsInstance = hls;
+          } else {
+            videoRef.current.src = VIP_HLS_URL;
+          }
+        })
+        .catch(() => {
+          if (!cancelled && videoRef.current) {
+            videoRef.current.src = VIP_HLS_URL;
+          }
+        });
+    }
+
+    return () => {
+      cancelled = true;
+      hlsInstance?.destroy();
+    };
+  }, []);
+
+  // Track Fullscreen state & auto-unlock mobile screen orientation on exit
+  useEffect(() => {
+    const video = videoRef.current;
+    const syncFs = () => {
+      const doc = document as Document & { webkitFullscreenElement?: Element | null };
+      const fsActive = Boolean(doc.fullscreenElement || doc.webkitFullscreenElement);
+      setIsFullscreen(fsActive);
+      if (!fsActive) {
+        try {
+          (screen.orientation as ScreenOrientation & { unlock?: () => void })?.unlock?.();
+        } catch {
+          // Ignore on browsers that don't support orientation unlock
+        }
+      }
+    };
+
+    const onIosFsEnd = () => setIsFullscreen(false);
+    const onIosFsBegin = () => setIsFullscreen(true);
+
+    document.addEventListener('fullscreenchange', syncFs);
+    document.addEventListener('webkitfullscreenchange', syncFs);
+    video?.addEventListener('webkitbeginfullscreen', onIosFsBegin);
+    video?.addEventListener('webkitendfullscreen', onIosFsEnd);
+
+    return () => {
+      document.removeEventListener('fullscreenchange', syncFs);
+      document.removeEventListener('webkitfullscreenchange', syncFs);
+      video?.removeEventListener('webkitbeginfullscreen', onIosFsBegin);
+      video?.removeEventListener('webkitendfullscreen', onIosFsEnd);
+      if (hideControlsTimerRef.current !== null) {
+        window.clearTimeout(hideControlsTimerRef.current);
+      }
+    };
+  }, []);
+
+  const revealControlsTemporarily = () => {
+    setControlsVisible(true);
+    if (hideControlsTimerRef.current !== null) {
+      window.clearTimeout(hideControlsTimerRef.current);
+    }
+    hideControlsTimerRef.current = window.setTimeout(() => {
+      if (videoRef.current && !videoRef.current.paused) {
+        setControlsVisible(false);
+      }
+    }, 3200);
+  };
 
   const togglePlay = () => {
     const v = videoRef.current;
@@ -115,9 +206,25 @@ export function VipMeetPage() {
     if (v.paused) {
       setHasStarted(true);
       v.play().catch(() => {});
+      revealControlsTemporarily();
     } else {
       v.pause();
+      setControlsVisible(true);
     }
+  };
+
+  const handleVideoSurfacePointerUp = (e: ReactPointerEvent<HTMLVideoElement>) => {
+    if (e.pointerType === 'touch') {
+      if (!isPlaying) {
+        togglePlay();
+      } else if (!controlsVisible) {
+        revealControlsTemporarily();
+      } else {
+        setControlsVisible(false);
+      }
+      return;
+    }
+    togglePlay();
   };
 
   const toggleMute = () => {
@@ -125,6 +232,7 @@ export function VipMeetPage() {
     if (!v) return;
     v.muted = !v.muted;
     setIsMuted(v.muted);
+    revealControlsTemporarily();
   };
 
   const cycleSpeed = () => {
@@ -133,25 +241,80 @@ export function VipMeetPage() {
     const next: 1 | 1.25 | 1.5 = playbackRate === 1 ? 1.25 : playbackRate === 1.25 ? 1.5 : 1;
     v.playbackRate = next;
     setPlaybackRate(next);
+    revealControlsTemporarily();
   };
 
-  const handleSeek = (e: ReactMouseEvent<HTMLDivElement>) => {
+  const seekToClientX = (clientX: number, rect: DOMRect) => {
     const v = videoRef.current;
     if (!v || !duration) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
     v.currentTime = ratio * duration;
     setCurrentTime(v.currentTime);
+    revealControlsTemporarily();
   };
 
-  const handleFullscreen = () => {
-    const box = playerBoxRef.current;
-    const v = videoRef.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
-    if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
-    } else if (box?.requestFullscreen) {
-      box.requestFullscreen().catch(() => {});
-    } else if (v?.webkitEnterFullscreen) {
+  const handleFullscreen = async () => {
+    const box = playerBoxRef.current as
+      | (HTMLDivElement & { webkitRequestFullscreen?: () => Promise<void> | void })
+      | null;
+    const v = videoRef.current as
+      | (HTMLVideoElement & { webkitEnterFullscreen?: () => void })
+      | null;
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element | null;
+      webkitExitFullscreen?: () => Promise<void> | void;
+    };
+
+    revealControlsTemporarily();
+
+    if (doc.fullscreenElement || doc.webkitFullscreenElement) {
+      try {
+        if (doc.exitFullscreen) await doc.exitFullscreen();
+        else if (doc.webkitExitFullscreen) await doc.webkitExitFullscreen();
+      } catch {
+        // Ignore
+      }
+      try {
+        (screen.orientation as ScreenOrientation & { unlock?: () => void })?.unlock?.();
+      } catch {
+        // Ignore
+      }
+      return;
+    }
+
+    // Standard Fullscreen + automatic Landscape rotation on mobile phones
+    if (box?.requestFullscreen) {
+      try {
+        await box.requestFullscreen();
+        try {
+          await (
+            screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> }
+          )?.lock?.('landscape');
+        } catch {
+          // Desktop browsers or locked orientation ignore silently
+        }
+        return;
+      } catch {
+        // Fall through to WebKit fallback (iOS Safari)
+      }
+    } else if (box?.webkitRequestFullscreen) {
+      try {
+        await box.webkitRequestFullscreen();
+        try {
+          await (
+            screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> }
+          )?.lock?.('landscape');
+        } catch {
+          // Ignore
+        }
+        return;
+      } catch {
+        // Fall through to iOS native fullscreen
+      }
+    }
+
+    // iPhone / iPad Safari native full-screen landscape player
+    if (v?.webkitEnterFullscreen) {
       v.webkitEnterFullscreen();
     }
   };
@@ -387,28 +550,45 @@ export function VipMeetPage() {
               <div
                 ref={playerBoxRef}
                 onContextMenu={(e) => e.preventDefault()}
-                className="group relative aspect-video w-full overflow-hidden rounded-xl bg-[#03130E] select-none"
+                onMouseMove={() => {
+                  if (hasStarted) revealControlsTemporarily();
+                }}
+                className={`group relative w-full overflow-hidden select-none ${
+                  isFullscreen
+                    ? 'flex h-full items-center justify-center rounded-none bg-black'
+                    : 'aspect-video rounded-xl bg-[#03130E]'
+                }`}
               >
                 <video
                   ref={videoRef}
-                  src={VIP_VIDEO_URL}
                   poster={VIP_VIDEO_POSTER}
                   playsInline
                   preload="metadata"
                   controlsList="nodownload noplaybackrate"
                   disablePictureInPicture
-                  onClick={togglePlay}
+                  onPointerUp={handleVideoSurfacePointerUp}
                   onPlay={() => {
                     setIsPlaying(true);
                     setHasStarted(true);
+                    revealControlsTemporarily();
                   }}
-                  onPause={() => setIsPlaying(false)}
-                  onEnded={() => setIsPlaying(false)}
+                  onPause={() => {
+                    setIsPlaying(false);
+                    setControlsVisible(true);
+                  }}
+                  onEnded={() => {
+                    setIsPlaying(false);
+                    setControlsVisible(true);
+                  }}
                   onTimeUpdate={() => setCurrentTime(videoRef.current?.currentTime ?? 0)}
                   onLoadedMetadata={() => {
-                    if (videoRef.current?.duration) setDuration(videoRef.current.duration);
+                    if (videoRef.current?.duration && Number.isFinite(videoRef.current.duration)) {
+                      setDuration(videoRef.current.duration);
+                    }
                   }}
-                  className="h-full w-full cursor-pointer object-cover"
+                  className={`h-full w-full cursor-pointer ${
+                    isFullscreen ? 'object-contain' : 'object-cover'
+                  }`}
                 />
 
                 {/* Center Luxury Golden Play Overlay (before starting or while paused) */}
@@ -424,7 +604,7 @@ export function VipMeetPage() {
                     </span>
                     {!hasStarted && (
                       <span className="mt-3 rounded-full border border-[#DFB963]/45 bg-[#03130E]/85 px-3.5 py-1 font-ui text-xs font-bold text-[#F4DC96] backdrop-blur-md">
-                        {isRtl ? 'اضغط للمشاهدة المباشرة • 05:15' : 'Watch Direct • 05:15'}
+                        {isRtl ? 'اضغط للمشاهدة المباشرة • Full HD 1080p' : 'Watch Direct • Full HD 1080p'}
                       </span>
                     )}
                   </button>
@@ -434,11 +614,15 @@ export function VipMeetPage() {
                 {hasStarted && (
                   <div
                     dir="ltr"
-                    className={`absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#020B08]/95 via-[#020B08]/70 to-transparent px-3 pb-2.5 pt-7 transition-opacity duration-300 ${
-                      isPlaying ? 'opacity-0 group-hover:opacity-100' : 'opacity-100'
+                    className={`absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#020B08]/95 via-[#020B08]/72 to-transparent px-3 pb-3 pt-8 transition-opacity duration-300 ${
+                      isFullscreen ? 'sm:px-6 sm:pb-5' : ''
+                    } ${
+                      controlsVisible || !isPlaying
+                        ? 'pointer-events-auto opacity-100'
+                        : 'pointer-events-none opacity-0'
                     }`}
                   >
-                    {/* Interactive Seek Bar */}
+                    {/* Interactive Pointer/Touch Seek Bar */}
                     <div
                       role="slider"
                       tabIndex={0}
@@ -446,10 +630,19 @@ export function VipMeetPage() {
                       aria-valuemin={0}
                       aria-valuemax={Math.round(duration)}
                       aria-valuenow={Math.round(currentTime)}
-                      onClick={handleSeek}
-                      className="mb-2 flex h-3 w-full cursor-pointer items-center"
+                      onPointerDown={(e) => {
+                        e.stopPropagation();
+                        e.currentTarget.setPointerCapture(e.pointerId);
+                        seekToClientX(e.clientX, e.currentTarget.getBoundingClientRect());
+                      }}
+                      onPointerMove={(e) => {
+                        if (e.buttons === 1 || e.pointerType === 'touch') {
+                          seekToClientX(e.clientX, e.currentTarget.getBoundingClientRect());
+                        }
+                      }}
+                      className="mb-2.5 flex h-4 w-full cursor-pointer touch-none items-center"
                     >
-                      <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-[#F6F2E9]/22">
+                      <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-[#F6F2E9]/24">
                         <div
                           style={{ width: `${progressPct}%` }}
                           className="h-full rounded-full bg-gradient-to-r from-[#1BC48E] via-[#DFB963] to-[#F7E5AE]"
@@ -461,22 +654,28 @@ export function VipMeetPage() {
                       <div className="flex items-center gap-2.5">
                         <button
                           type="button"
-                          onClick={togglePlay}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            togglePlay();
+                          }}
                           aria-label={isPlaying ? 'Pause' : 'Play'}
-                          className="flex h-7 w-7 items-center justify-center rounded-full bg-[#DFB963]/18 text-[#F4DC96] transition hover:bg-[#DFB963]/32 cursor-pointer"
+                          className="flex h-8 w-8 items-center justify-center rounded-full bg-[#DFB963]/20 text-[#F4DC96] transition hover:bg-[#DFB963]/35 cursor-pointer"
                         >
                           {isPlaying ? (
-                            <Pause className="h-3.5 w-3.5" />
+                            <Pause className="h-4 w-4" />
                           ) : (
-                            <Play className="h-3.5 w-3.5 translate-x-[1px]" />
+                            <Play className="h-4 w-4 translate-x-[1px]" />
                           )}
                         </button>
 
                         <button
                           type="button"
-                          onClick={toggleMute}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleMute();
+                          }}
                           aria-label={isMuted ? 'Unmute' : 'Mute'}
-                          className="flex h-7 w-7 items-center justify-center rounded-full text-[#DCE7E1] transition hover:text-[#F4DC96] cursor-pointer"
+                          className="flex h-8 w-8 items-center justify-center rounded-full text-[#DCE7E1] transition hover:text-[#F4DC96] cursor-pointer"
                         >
                           {isMuted ? (
                             <VolumeX className="h-4 w-4 text-red-300" />
@@ -491,9 +690,16 @@ export function VipMeetPage() {
                       </div>
 
                       <div className="flex items-center gap-2">
+                        <span className="hidden rounded border border-[#1BC48E]/40 bg-[#041A13]/85 px-1.5 py-0.5 font-ui text-[9.5px] font-bold tracking-wider text-[#28D49E] sm:inline-block">
+                          1080p HD
+                        </span>
+
                         <button
                           type="button"
-                          onClick={cycleSpeed}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            cycleSpeed();
+                          }}
                           aria-label="Playback speed"
                           className="rounded-md border border-[#DFB963]/35 bg-[#041A13]/80 px-2 py-0.5 font-ui text-[10.5px] font-bold text-[#F4DC96] transition hover:border-[#F4DC96] cursor-pointer"
                         >
@@ -502,11 +708,18 @@ export function VipMeetPage() {
 
                         <button
                           type="button"
-                          onClick={handleFullscreen}
-                          aria-label="Fullscreen"
-                          className="flex h-7 w-7 items-center justify-center rounded-full text-[#DCE7E1] transition hover:text-[#F4DC96] cursor-pointer"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void handleFullscreen();
+                          }}
+                          aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+                          className="flex h-8 w-8 items-center justify-center rounded-full bg-[#041A13]/75 text-[#F4DC96] transition hover:bg-[#082B20] cursor-pointer"
                         >
-                          <Maximize className="h-3.5 w-3.5" />
+                          {isFullscreen ? (
+                            <Minimize className="h-4 w-4" />
+                          ) : (
+                            <Maximize className="h-4 w-4" />
+                          )}
                         </button>
                       </div>
                     </div>

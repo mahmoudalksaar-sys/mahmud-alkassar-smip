@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useMotionValueEvent, useTransform } from 'framer-motion';
 import { ArrowDownLeft, ArrowDownRight, ChevronsDown } from 'lucide-react';
+import { BRAND_CONFIG } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
 import { MagneticButton } from './MagneticButton';
 
@@ -37,15 +38,16 @@ export function ScrollytellingStage() {
     offset: ['start start', 'end end'],
   });
 
-  // Opening Hero Choreography inside the iPhone front screen:
-  // 1) 0.00 -> 0.012: Centered crisply inside the front iPhone glass screen
-  // 2) 0.012 -> 0.085: As iPhone flips 180deg, Top Group glides RIGHT & Bottom Group glides LEFT
-  // 3) 0.090 -> 0.135: As camera dives into the golden lens, both fade out cleanly (and reverse on scroll up!)
-  const heroSplitOpacity = useTransform(scrollYProgress, [0, 0.09, 0.135], [1, 0.9, 0]);
-  const heroGroupRightX = useTransform(scrollYProgress, [0, 0.012, 0.085, 0.135], ['0%', '0%', '112%', '148%']);
-  const heroGroupLeftX = useTransform(scrollYProgress, [0, 0.012, 0.085, 0.135], ['0%', '0%', '-112%', '-148%']);
-  const heroGroupRightY = useTransform(scrollYProgress, [0, 0.012, 0.085], [0, 0, 28]);
-  const heroGroupLeftY = useTransform(scrollYProgress, [0, 0.012, 0.085], [0, 0, -28]);
+  // Opening Hero iOS-Notification Choreography inside the iPhone front screen:
+  // 1) 0.00 -> 0.012: Two stacked frosted iOS notifications snug INSIDE the vertical iPhone glass screen
+  // 2) 0.012 -> 0.085: As iPhone flips 180deg, Notification #1 glides RIGHT & Notification #2 glides LEFT out of the screen
+  // 3) 0.090 -> 0.135: As camera dives into the golden lens, both fade out cleanly (and fly back in on scroll up!)
+  const heroSplitOpacity = useTransform(scrollYProgress, [0, 0.09, 0.135], [1, 0.92, 0]);
+  const heroGroupRightX = useTransform(scrollYProgress, [0, 0.012, 0.085, 0.135], ['0%', '0%', '126%', '162%']);
+  const heroGroupLeftX = useTransform(scrollYProgress, [0, 0.012, 0.085, 0.135], ['0%', '0%', '-126%', '-162%']);
+  const heroGroupRightY = useTransform(scrollYProgress, [0, 0.012, 0.085], [0, 0, 34]);
+  const heroGroupLeftY = useTransform(scrollYProgress, [0, 0.012, 0.085], [0, 0, -34]);
+  const heroNotifScale = useTransform(scrollYProgress, [0, 0.015, 0.085], [1, 1, 1.04]);
   const heroStatsOpacity = useTransform(scrollYProgress, [0, 0.065, 0.118], [1, 0.84, 0]);
   const heroStatsY = useTransform(scrollYProgress, [0, 0.118], [0, 24]);
 
@@ -358,63 +360,112 @@ export function ScrollytellingStage() {
             aria-hidden={!isHeroZone || isStageVisible}
             className="hero-overlay-shell safe-px absolute inset-0 z-20 flex flex-col justify-between px-4 pb-[calc(0.9rem+env(safe-area-inset-bottom,0px))] pt-20 sm:px-6 sm:pb-7 sm:pt-24 lg:px-10 lg:pt-28"
           >
-          {/* Centered Inside the Vertical iPhone Screen — Splits RIGHT (Headline) & LEFT (Subcopy + CTA) on Scroll */}
-          <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center gap-5 text-center sm:gap-7">
-            {/* TOP GROUP: Badge + Headline — Glides smoothly RIGHT as iPhone rotates */}
+          {/* Stacked iOS-Style Frosted Notifications Snug INSIDE the iPhone Screen —
+              Pop in like real notifications, then glide out RIGHT & LEFT as the iPhone rotates 180deg */}
+          <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center gap-3 sm:gap-3.5">
+            {/* NOTIFICATION #1 (Top): Headline Notification — Breaks out to the RIGHT */}
             <motion.div
               style={{
                 x: heroGroupRightX,
                 y: heroGroupRightY,
+                scale: heroNotifScale,
                 opacity: heroSplitOpacity,
               }}
-              className="flex w-full max-w-[290px] flex-col items-center text-center will-change-transform sm:max-w-[340px] lg:max-w-[370px]"
+              className="w-[258px] will-change-transform sm:w-[278px] lg:w-[294px]"
             >
-              <div className="hero-top-badge mb-2.5 inline-flex items-center gap-2">
-                <span aria-hidden="true" className="h-[1px] w-5 bg-[#DFB963]/80" />
-                <span className="font-ui text-[10.5px] font-semibold text-[#F4DC96] sm:text-xs">
-                  {t.hero.badge}
-                </span>
-              </div>
-
-              <h1
-                className={`hero-main-h1 font-display text-[28px] font-bold text-[#F6F2E9] sm:text-[38px] lg:text-[46px] ${
-                  isRtl ? 'leading-[1.3] sm:leading-[1.26]' : 'leading-[1.15]'
+              <motion.div
+                initial={{ opacity: 0, y: -18, scale: 0.92 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ type: 'spring', stiffness: 340, damping: 26, delay: 0.12 }}
+                className={`rounded-[22px] border border-[#F6F2E9]/18 bg-[#051B14]/76 p-3.5 shadow-[0_18px_42px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl sm:p-4 ${
+                  isRtl ? 'text-right' : 'text-left'
                 }`}
               >
-                <span className="[text-shadow:0_6px_26px_rgba(3,19,14,0.96),0_2px_8px_rgba(3,19,14,0.9)]">
-                  {t.hero.headlinePrefix}
-                </span>{' '}
-                <span className="text-gold-gradient pb-0.5 [filter:drop-shadow(0_4px_18px_rgba(3,19,14,0.78))]">
-                  {t.hero.headlineHighlight}
-                </span>
-              </h1>
+                {/* iOS Notification App Header */}
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <img
+                      src={BRAND_CONFIG.logoPath}
+                      alt={t.meta.ownerName}
+                      className="h-5 w-5 shrink-0 rounded-md border border-[#DFB963]/55 object-cover"
+                    />
+                    <span className="truncate font-ui text-[10px] font-bold text-[#F4DC96]">
+                      {t.hero.badge}
+                    </span>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#28D49E] shadow-[0_0_8px_#28D49E]" />
+                    <span className="font-ui text-[9.5px] font-medium text-[#A4BCB2]">
+                      {isRtl ? 'الآن' : 'now'}
+                    </span>
+                  </div>
+                </div>
+
+                <h1
+                  className={`hero-main-h1 font-display text-[21px] font-bold text-[#F6F2E9] sm:text-[24px] lg:text-[26px] ${
+                    isRtl ? 'leading-[1.32]' : 'leading-[1.18]'
+                  }`}
+                >
+                  <span>{t.hero.headlinePrefix}</span>{' '}
+                  <span className="text-gold-gradient pb-0.5">{t.hero.headlineHighlight}</span>
+                </h1>
+              </motion.div>
             </motion.div>
 
-            {/* BOTTOM GROUP: Subcopy + Golden CTA Button — Glides smoothly LEFT as iPhone rotates */}
+            {/* NOTIFICATION #2 (Bottom): Invitation + CTA Notification — Breaks out to the LEFT */}
             <motion.div
               style={{
                 x: heroGroupLeftX,
                 y: heroGroupLeftY,
+                scale: heroNotifScale,
                 opacity: heroSplitOpacity,
               }}
-              className="flex w-full max-w-[320px] flex-col items-center text-center will-change-transform sm:max-w-[390px] lg:max-w-[420px]"
+              className="w-[258px] will-change-transform sm:w-[278px] lg:w-[294px]"
             >
-              <p className="hero-subcopy font-body text-[13.5px] leading-[1.78] text-[#F4F8F6] [text-shadow:0_2px_18px_rgba(3,19,14,0.98),0_1px_5px_rgba(3,19,14,0.95)] sm:text-[15.5px] lg:text-[16.5px]">
-                {t.hero.subheadlineBeforeOwner}{' '}
-                <strong className="font-bold text-[#F4DC96]">{t.meta.ownerName}</strong>{' '}
-                {t.hero.subheadlineAfterOwner}
-              </p>
+              <motion.div
+                initial={{ opacity: 0, y: -14, scale: 0.92 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 26, delay: 0.28 }}
+                className={`rounded-[22px] border border-[#DFB963]/28 bg-[#051B14]/78 p-3.5 shadow-[0_20px_46px_rgba(0,0,0,0.58),inset_0_1px_0_rgba(244,220,150,0.18)] backdrop-blur-xl sm:p-4 ${
+                  isRtl ? 'text-right' : 'text-left'
+                }`}
+              >
+                {/* iOS Notification Sender Row */}
+                <div className="mb-1.5 flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white/95 p-0.5">
+                      <img
+                        src="/products/dxn-logo.webp"
+                        alt="DXN"
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                    <span className="truncate font-ui text-[10.5px] font-bold text-[#F6F2E9]">
+                      {t.meta.ownerName}
+                    </span>
+                  </div>
+                  <span className="shrink-0 font-ui text-[9.5px] font-medium text-[#A4BCB2]">
+                    {isRtl ? 'دعوة مباشرة' : 'Direct Invite'}
+                  </span>
+                </div>
 
-              {/* Focused Single Royal Golden CTA Inside the Phone Screen */}
-              <div className="hero-cta-row mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:mt-5">
-                <MagneticButton
-                  href="#apply-gateway"
-                  className="hero-cta-btn btn-royal-gold gold-shimmer-sweep inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 font-display text-[14px] font-bold sm:px-7 sm:py-3 sm:text-[15.5px]"
-                >
-                  <span className="relative z-10">{t.hero.ctaPrimary}</span>
-                  <CtaArrow className="relative z-10 h-4 w-4" />
-                </MagneticButton>
-              </div>
+                <p className="hero-subcopy font-body text-[12px] leading-[1.7] text-[#E3ECE8] sm:text-[13px]">
+                  {t.hero.subheadlineBeforeOwner}{' '}
+                  <strong className="font-bold text-[#F4DC96]">{t.meta.ownerName}</strong>{' '}
+                  {t.hero.subheadlineAfterOwner}
+                </p>
+
+                {/* Embedded Royal Gold Action Button inside Notification #2 */}
+                <div className="hero-cta-row mt-3 flex justify-center">
+                  <MagneticButton
+                    href="#apply-gateway"
+                    className="hero-cta-btn btn-royal-gold gold-shimmer-sweep inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2 font-display text-[13px] font-bold sm:py-2.5 sm:text-[14px]"
+                  >
+                    <span className="relative z-10">{t.hero.ctaPrimary}</span>
+                    <CtaArrow className="relative z-10 h-3.5 w-3.5" />
+                  </MagneticButton>
+                </div>
+              </motion.div>
             </motion.div>
           </div>
 

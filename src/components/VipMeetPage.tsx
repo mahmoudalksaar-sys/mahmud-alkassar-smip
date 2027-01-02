@@ -25,7 +25,8 @@ import { triggerHaptic } from '../utils/haptics';
  * ضع رابط الفيديو الشخصي هنا بمجرد تصويره (MP4 مباشر داخل /public أو رابط YouTube / Vimeo):
  * مثال: '/videos/vip-intro.mp4' أو 'https://www.youtube.com/embed/VIDEO_ID'
  */
-const VIP_VIDEO_URL = '';
+const VIP_VIDEO_URL =
+  'https://www.youtube.com/embed/2GlSv8pokVw?rel=0&modestbranding=1&playsinline=1';
 
 const TIME_SLOTS_AR = ['صباحاً (10ص - 1م)', 'عصراً (2م - 6م)', 'مساءً (7م - 10م)'];
 const TIME_SLOTS_EN = ['Morning (10AM - 1PM)', 'Afternoon (2PM - 6PM)', 'Evening (7PM - 10PM)'];
@@ -335,8 +336,9 @@ export function VipMeetPage() {
                   ) : (
                     <iframe
                       src={VIP_VIDEO_URL}
-                      title="DXN SMIP VIP Video"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      title="DXN SMIP VIP Video — المدرب محمود الكسار"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerPolicy="strict-origin-when-cross-origin"
                       allowFullScreen
                       className="h-full w-full border-0"
                     />

@@ -437,8 +437,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           subtitle: 'ثقة جمهورك أصلٌ حقيقي',
           description:
             'بدلاً من استهلاك مصداقيتك في إعلانات عابرة تنتهي خلال ساعات، حوّل علاقتك بجمهورك إلى قيمة تجارية طويلة الأمد باسمك.',
-          start: 0.12,
-          end: 0.29,
+          start: 0.085,
+          end: 0.24,
         },
         {
           id: 'routine',
@@ -446,29 +446,29 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           word: 'الروتين',
           subtitle: 'منتجات استهلاكية يومية طبيعية',
           description:
-            'قهوة صحية، مشروبات يومية، عناية شخصية، ومكملات طبيعية تندمج بعفوية تامة في محتواك اليومي دون تصنّع أو تكلّف إعلاني.',
-          start: 0.29,
-          end: 0.46,
+            'قهوة صحية، عناية يومية، وفطر ريشي ومكملات طبيعية تندمج بعفوية تامة في محتواك اليومي دون تصنّع أو تكلّف إعلاني.',
+          start: 0.24,
+          end: 0.56,
+        },
+        {
+          id: 'sustainability',
+          indexLabel: '03 / 04',
+          word: 'استدامة',
+          subtitle: 'دخل متراكم ينمو معك',
+          description:
+            'نموذج عمولات متكرر ينمو مع إعادة الطلب اليومي وتوسّع شبكتك، ليمنحك استقراراً مهنياً يتجاوز أجر الإعلان الواحد.',
+          start: 0.56,
+          end: 0.72,
         },
         {
           id: 'global',
-          indexLabel: '03 / 04',
+          indexLabel: '04 / 04',
           word: 'العالمية',
           subtitle: 'منظومة ممتدة في +180 دولة',
           description:
             'بنية لوجستية وشحن دولي ومتجر إلكتروني جاهز باسمك يربط محتواك بشركة عالمية راسخة منذ عام 1993 دون أي أعباء تشغيلية.',
-          start: 0.46,
-          end: 0.63,
-        },
-        {
-          id: 'sustainability',
-          indexLabel: '04 / 04',
-          word: 'استدامة',
-          subtitle: 'دخل متراكم ينمو معك',
-          description:
-            'نموذج عمولات متكرر ينمو مع إعادة الطلب وتوسّع شبكتك، ليمنحك استقراراً مهنياً يتجاوز أجر الإعلان الواحد.',
-          start: 0.63,
-          end: 0.80,
+          start: 0.72,
+          end: 0.88,
         },
       ],
     },
@@ -554,22 +554,22 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       closeModalAria: 'إغلاق النافذة',
       products: [
         {
-          id: 'lingzhi-3in1',
-          name: 'قهوة لينجزي 3 في 1',
-          subtitle: 'DXN Lingzhi Coffee 3 in 1',
-          category: 'مشروبات يومية',
-          image: '/products/lingzhi-3in1.webp',
+          id: 'ganozhi-toothpaste',
+          name: 'معجون أسنان جانوزي',
+          subtitle: 'DXN Ganozhi Toothpaste',
+          category: 'العناية اليومية بالفم',
+          image: '/products/ganozhi-toothpaste.webp',
           summary:
-            'مزيج قهوة غني بمستخلص الفطر الريشي (الجانوديرما) يمنحك كوبك الصباحي المعتاد بطابع صحي متوازن وسريع التحضير.',
+            'معجون أسنان لطيف غني بمستخلص الفطر الريشي (الجانوديرما) والمنثول الطبيعي، خالٍ من الفلورايد والسكرين والملوّنات الصناعية للعناية اليومية بجميع أفراد العائلة.',
           highlights: [
-            'منتج يومي يسهل دمجه في روتين الصباح والعمل',
-            'نكهة متوازنة تناسب شريحة واسعة من المتابعين',
-            'إعادة طلب طبيعية ومستمرة من الجمهور',
+            'خالٍ من الفلورايد والسكرين والملوّنات — يناسب الكبار والأطفال',
+            'مستخلص الجانوديرما مع انتعاش النعناع الطبيعي لنظافة لطيفة ومنعشة',
+            'منتج استهلاكي أساسي في كل منزل يضمن إعادة طلب شهرية متكررة',
           ],
           reelIdea:
-            'ريل «روتين أول 5 دقائق في صباحي» مع لقطة تحضير سريعة للكوب والحديث بعفوية عن استبدال القهوة التقليدية بخيار أخف وأكثر توازناً.',
+            'ريل «3 تفاصيل صغيرة غيّرت روتيني الصباحي» يبدأ بلقطة سريعة لفرشاة الأسنان ومعجون جانوزي مع توضيح لماذا فضّلت خياراً طبيعياً خالياً من الفلورايد والسكرين لروتينك اليومي.',
           storyIdea:
-            'سلسلة 3 ستوريات: استطلاع رأي (قهوة سادة أم كريمية؟) + لقطة تحضير مباشرة + رابط المتجر الشخصي في الستوري الأخير.',
+            'سلسلة 3 ستوريات: استطلاع رأي (هل تقرأ مكوّنات معجون أسنانك؟) + لقطة قريبة لعبوة جانوزي وأبرز 3 مزايا + رابط متجرك الشخصي في الستوري الأخير.',
         },
         {
           id: 'lingzhi-black',
@@ -1201,8 +1201,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           subtitle: 'Audience trust is a real asset',
           description:
             'Instead of spending your credibility on one-off sponsored posts that fade in hours, convert your relationship with your audience into lasting equity under your own name.',
-          start: 0.12,
-          end: 0.29,
+          start: 0.085,
+          end: 0.24,
         },
         {
           id: 'routine',
@@ -1210,29 +1210,29 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
           word: 'Routine',
           subtitle: 'Natural daily-use consumables',
           description:
-            'Healthy coffee, daily beverages, gentle personal care, and natural supplements that blend effortlessly into your lifestyle content without forced sales pitches.',
-          start: 0.29,
-          end: 0.46,
+            'Healthy coffee, daily personal care, and Red Reishi natural supplements that blend effortlessly into your lifestyle content without forced sales pitches.',
+          start: 0.24,
+          end: 0.56,
+        },
+        {
+          id: 'sustainability',
+          indexLabel: '03 / 04',
+          word: 'Longevity',
+          subtitle: 'Compounding income that grows with you',
+          description:
+            'A recurring commission model fueled by natural daily reorders and network expansion, giving you professional stability far beyond one-time ad payouts.',
+          start: 0.56,
+          end: 0.72,
         },
         {
           id: 'global',
-          indexLabel: '03 / 04',
+          indexLabel: '04 / 04',
           word: 'Global',
           subtitle: 'Infrastructure across 180+ countries',
           description:
             'International logistics, fulfillment, and a turnkey storefront connecting your content to a global company established in 1993 — with zero operational overhead.',
-          start: 0.46,
-          end: 0.63,
-        },
-        {
-          id: 'sustainability',
-          indexLabel: '04 / 04',
-          word: 'Longevity',
-          subtitle: 'Compounding income that grows with you',
-          description:
-            'A recurring commission model fueled by natural reorders and network expansion, giving you professional stability far beyond one-time ad payouts.',
-          start: 0.63,
-          end: 0.80,
+          start: 0.72,
+          end: 0.88,
         },
       ],
     },
@@ -1318,22 +1318,22 @@ export const TRANSLATIONS: Record<Lang, SiteTranslations> = {
       closeModalAria: 'Close modal',
       products: [
         {
-          id: 'lingzhi-3in1',
-          name: 'Lingzhi Coffee 3 in 1',
-          subtitle: 'DXN Lingzhi Coffee 3 in 1',
-          category: 'Daily Beverages',
-          image: '/products/lingzhi-3in1.webp',
+          id: 'ganozhi-toothpaste',
+          name: 'Ganozhi Toothpaste',
+          subtitle: 'DXN Ganozhi Toothpaste',
+          category: 'Daily Oral Care',
+          image: '/products/ganozhi-toothpaste.webp',
           summary:
-            'Smooth instant coffee enriched with Ganoderma extract — turning an everyday morning cup into a balanced wellness ritual.',
+            'Gentle daily toothpaste infused with high-quality Ganoderma extract and natural menthol — completely free from fluoride, saccharin, and artificial coloring.',
           highlights: [
-            'Seamless fit for morning routine and desk-setup content',
-            'Balanced flavor loved by a broad audience',
-            'Drives natural, recurring monthly reorders',
+            'Fluoride-free, saccharin-free, and gentle enough for the whole family',
+            'Combines Ganoderma extract with crisp natural mint freshness',
+            'An everyday household essential that drives steady monthly reorders',
           ],
           reelIdea:
-            'Film a "First 5 Minutes of My Morning" Reel with a crisp pour shot, sharing candidly why you switched to a lighter, smoother daily coffee.',
+            'Film a "3 Small Swaps That Upgraded My Morning Routine" Reel starting with a clean aesthetic shot of Ganozhi Toothpaste, sharing why you switched to a fluoride-free daily formula.',
           storyIdea:
-            '3-slide Story: Quick poll ("Creamy or black coffee?") → live prep clip → direct personal storefront link on slide 3.',
+            '3-slide Story: Poll ("Do you check your toothpaste ingredients?") → close-up highlighting 3 clean benefits → direct personal storefront link on slide 3.',
         },
         {
           id: 'lingzhi-black',

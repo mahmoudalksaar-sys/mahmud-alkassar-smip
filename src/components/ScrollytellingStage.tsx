@@ -37,24 +37,21 @@ export function ScrollytellingStage() {
     offset: ['start start', 'end end'],
   });
 
-  // Hero fades out cleanly before Stage 1 begins at 0.12
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.07, 0.112], [1, 0.86, 0]);
-  const heroY = useTransform(scrollYProgress, [0, 0.112], [0, -32]);
-  const heroScale = useTransform(scrollYProgress, [0, 0.112], [1, 0.97]);
+  // Hero fades out cleanly as camera dives into the iPhone lens before Stage 1 begins at 0.085
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.048, 0.082], [1, 0.85, 0]);
+  const heroY = useTransform(scrollYProgress, [0, 0.082], [0, -28]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.082], [1, 0.97]);
 
-  // Silky reversible cinema curtain-recede exit (0.80 -> 0.98)
-  // As the lower content sheet glides smoothly up over the stage, the video softly
-  // scales back into velvet depth, rounds its frame, and dissolves — and reverses
-  // seamlessly back to full screen when scrolling UP!
-  const cinemaScale = useTransform(scrollYProgress, [0.8, 0.98], [1, 0.88]);
-  const cinemaY = useTransform(scrollYProgress, [0.8, 0.98], [0, -36]);
-  const cinemaOpacity = useTransform(scrollYProgress, [0.82, 0.98], [1, 0]);
-  const cinemaRadius = useTransform(scrollYProgress, [0.8, 0.94], [0, 32]);
-  const exitVeilOpacity = useTransform(scrollYProgress, [0.8, 0.96], [0, 0.85]);
+  // Silky reversible cinema curtain-recede exit (0.85 -> 0.98) after the Earth globe climax
+  const cinemaScale = useTransform(scrollYProgress, [0.85, 0.98], [1, 0.88]);
+  const cinemaY = useTransform(scrollYProgress, [0.85, 0.98], [0, -36]);
+  const cinemaOpacity = useTransform(scrollYProgress, [0.86, 0.98], [1, 0]);
+  const cinemaRadius = useTransform(scrollYProgress, [0.85, 0.95], [0, 32]);
+  const exitVeilOpacity = useTransform(scrollYProgress, [0.85, 0.97], [0, 0.85]);
 
-  // Smooth fade-out of the 4th narrative stage right before the sheet glides up
-  const stageExitOpacity = useTransform(scrollYProgress, [0.77, 0.82], [1, 0]);
-  const stageExitY = useTransform(scrollYProgress, [0.77, 0.82], [0, -26]);
+  // Smooth fade-out of the 4th narrative stage (Global / Earth) right before the sheet glides up
+  const stageExitOpacity = useTransform(scrollYProgress, [0.84, 0.885], [1, 0]);
+  const stageExitY = useTransform(scrollYProgress, [0.84, 0.885], [0, -24]);
 
   const drawFrameAt = (frameIndex: number, force = false) => {
     const canvas = canvasRef.current;
@@ -166,7 +163,7 @@ export function ScrollytellingStage() {
       if ('fetchPriority' in img) {
         (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority = priority;
       }
-      img.src = `${basePath}/frame_${padFrame(idx + 1)}.webp?v=2`;
+      img.src = `${basePath}/frame_${padFrame(idx + 1)}.webp?v=3`;
       img.onload = () => {
         if (cancelled) return;
         const commit = () => {
@@ -238,13 +235,13 @@ export function ScrollytellingStage() {
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     const clamped = Math.min(1, Math.max(0, latest));
-    // Complete all 120 video frames smoothly across 0.00 -> 0.84 so the video completes
-    // its full arc before receding, and reverses immediately when scrolling back up!
-    const videoProgress = Math.min(1, clamped / 0.84);
+    // Complete all 120 video frames smoothly across 0.00 -> 0.85 so the glowing Earth globe
+    // holds crisply during Stage 4 ("العالمية") before receding!
+    const videoProgress = Math.min(1, clamped / 0.85);
     targetFrameRef.current = videoProgress * (TOTAL_FRAMES - 1);
     ensureSmoothLoop();
 
-    if (clamped < 0.12) {
+    if (clamped < 0.085) {
       if (scrollZoneRef.current !== 'hero') {
         scrollZoneRef.current = 'hero';
         setScrollZone('hero');
@@ -256,7 +253,7 @@ export function ScrollytellingStage() {
       return;
     }
 
-    if (clamped >= 0.83) {
+    if (clamped >= 0.885) {
       if (scrollZoneRef.current !== 'exiting') {
         scrollZoneRef.current = 'exiting';
         setScrollZone('exiting');
@@ -275,7 +272,7 @@ export function ScrollytellingStage() {
 
     const idx = stages.findIndex((s, i) =>
       i === stages.length - 1
-        ? clamped >= s.start && clamped < 0.83
+        ? clamped >= s.start && clamped < 0.885
         : clamped >= s.start && clamped < s.end,
     );
 

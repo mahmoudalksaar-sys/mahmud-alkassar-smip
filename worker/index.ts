@@ -472,7 +472,7 @@ function buildVipMeetInviteHtml(data: {
                     ${isAr ? '• شرح تفصيلي لمنظومة برنامج دعم المؤثرين (SMIP) ومتجرك الشخصي الجاهز.' : '• Complete walkthrough of the DXN SMIP framework & your turnkey storefront.'}
                   </p>
                   <p dir="${dir}" style="margin:0 0 8px 0;font-size:14px;line-height:1.85;color:#e3ece8;">
-                    ${isAr ? '• توضيح مسارات الأرباح بالتجزئة وعمولات الشبكة حتى 37% بكل شفافية.' : '• Transparent breakdown of retail margins & network commissions up to 37%.'}
+                    ${isAr ? '• توضيح مسارات الأرباح بالتجزئة ونسبة أرباح تصل إلى 71% عند السفير الملكي (Crown Ambassador) بكل شفافية.' : '• Transparent breakdown of retail margins & total profits up to 71% at Crown Ambassador.'}
                   </p>
                   <p dir="${dir}" style="margin:0;font-size:14px;line-height:1.85;color:#e3ece8;">
                     ${isAr ? '• آلية رفع حسابك للإدارة العليا لمراجعته والقبول الرسمي في البرنامج.' : '• Next step to submit your profile to senior management for official acceptance.'}
@@ -786,10 +786,52 @@ export default {
 
     const assetRes = await env.ASSETS.fetch(request);
     // Prevent browsers from serving stale cached index.html after fresh deployments
+    // and inject tailored VIP social preview metadata when crawlers inspect /vip
     const contentType = assetRes.headers.get('content-type') || '';
     if (contentType.includes('text/html')) {
       const headers = new Headers(assetRes.headers);
       headers.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+
+      const cleanPath = url.pathname.replace(/\/+$/, '') || '/';
+      if (cleanPath === '/vip') {
+        const vipTitle = 'دعوة خاصة للمؤثرين | شاهد الشرح واحجز لقاء Google Meet — المدرب محمود الكسار';
+        const vipDesc =
+          'حوّل تأثيرك لمشروع عالمي مع DXN (SMIP) — أرباح حتى 71% وفق الخطة المالية، متجر مجاني بدون شحن أو مخزون. شاهد الشرح الكامل واحجز لقاءك الخاص الآن.';
+        let html = await assetRes.text();
+        html = html
+          .replace(/<title>[\s\S]*?<\/title>/i, `<title>${vipTitle}</title>`)
+          .replace(
+            /<link rel="canonical" href="[^"]*"\s*\/>/i,
+            '<link rel="canonical" href="https://smip.mkdxn1.com/vip" />',
+          )
+          .replace(
+            /<meta property="og:url" content="[^"]*"\s*\/>/i,
+            '<meta property="og:url" content="https://smip.mkdxn1.com/vip" />',
+          )
+          .replace(
+            /<meta property="og:title" content="[^"]*"\s*\/>/i,
+            `<meta property="og:title" content="${vipTitle}" />`,
+          )
+          .replace(
+            /<meta[\s\S]*?property="og:description"[\s\S]*?\/>/i,
+            `<meta property="og:description" content="${vipDesc}" />`,
+          )
+          .replace(
+            /<meta name="twitter:title" content="[^"]*"\s*\/>/i,
+            `<meta name="twitter:title" content="${vipTitle}" />`,
+          )
+          .replace(
+            /<meta[\s\S]*?name="twitter:description"[\s\S]*?\/>/i,
+            `<meta name="twitter:description" content="${vipDesc}" />`,
+          );
+        headers.delete('content-length');
+        return new Response(html, {
+          status: assetRes.status,
+          statusText: assetRes.statusText,
+          headers,
+        });
+      }
+
       return new Response(assetRes.body, {
         status: assetRes.status,
         statusText: assetRes.statusText,

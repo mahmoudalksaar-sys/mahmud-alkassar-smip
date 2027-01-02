@@ -112,13 +112,13 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
     offset: ['start start', 'end end'],
   });
 
-  // Desktop Opening Hero (Rear Golden iPhone Lenses -> Direct Lens Dive across 0.00 -> 0.085):
+  // Desktop Opening Hero (Rear Golden iPhone Lenses -> Direct Lens Dive across 0.00 -> 0.075):
   // Headline on Start (Right in RTL) | 100% Open Golden Lenses (Center) | Subcopy + CTA on End (Left in RTL)
-  const desktopHeroOpacity = useTransform(scrollYProgress, [0, 0.052, 0.085], [1, 0.9, 0]);
-  const desktopHeroY = useTransform(scrollYProgress, [0, 0.085], [0, -24]);
-  const desktopHeroScale = useTransform(scrollYProgress, [0, 0.085], [1, 0.975]);
-  const heroStatsOpacity = useTransform(scrollYProgress, [0, 0.05, 0.085], [1, 0.85, 0]);
-  const heroStatsY = useTransform(scrollYProgress, [0, 0.085], [0, 20]);
+  const desktopHeroOpacity = useTransform(scrollYProgress, [0, 0.046, 0.075], [1, 0.9, 0]);
+  const desktopHeroY = useTransform(scrollYProgress, [0, 0.075], [0, -24]);
+  const desktopHeroScale = useTransform(scrollYProgress, [0, 0.075], [1, 0.975]);
+  const heroStatsOpacity = useTransform(scrollYProgress, [0, 0.044, 0.075], [1, 0.85, 0]);
+  const heroStatsY = useTransform(scrollYProgress, [0, 0.075], [0, 20]);
 
   // Portrait Mobile (Native 9:16 Rear-Lens Dive Video) faster notification split & fade:
   // Rear golden lenses dive fast (f001 -> f013 = 0.00 -> 0.095), so notifications split cleanly right/left & vanish into lens
@@ -243,10 +243,10 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
 
   // Preload & pre-decode all 120 crisp WebP frames:
   // Portrait phones load native 720x1280 9:16 vertical Full HD WebP (?v=7)
-  // Landscape phones, tablets, laptops & 4K load crisp 1600x900 rear golden iPhone HD WebP (?v=8)
+  // Landscape phones, tablets, laptops & 4K load crisp 1600x900 rear golden iPhone HD WebP (?v=9)
   useEffect(() => {
     const basePath = isPortraitMobile ? '/frames-mobile' : '/frames';
-    const frameVersion = isPortraitMobile ? 'v=7' : 'v=8';
+    const frameVersion = isPortraitMobile ? 'v=7' : 'v=9';
     framesRef.current = Array(TOTAL_FRAMES).fill(null);
     lastDrawnIdxRef.current = -1;
     let cancelled = false;
@@ -336,7 +336,7 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
     ensureSmoothLoop();
 
     const portrait = isPortraitMobileRef.current;
-    const heroCutoff = portrait ? MOBILE_HERO_END : 0.085;
+    const heroCutoff = portrait ? MOBILE_HERO_END : 0.075;
 
     if (clamped < heroCutoff) {
       if (scrollZoneRef.current !== 'hero') {

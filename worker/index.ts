@@ -799,29 +799,29 @@ export default {
           'حوّل تأثيرك لمشروع عالمي مع DXN (SMIP) — أرباح حتى 71% وفق الخطة المالية، متجر مجاني بدون شحن أو مخزون. شاهد الشرح الكامل واحجز لقاءك الخاص الآن.';
         let html = await assetRes.text();
         html = html
-          .replace(/<title>[\s\S]*?<\/title>/i, `<title>${vipTitle}</title>`)
+          .replace(/<title>[^<]*<\/title>/i, `<title>${vipTitle}</title>`)
           .replace(
-            /<link rel="canonical" href="[^"]*"\s*\/>/i,
+            /<link rel="canonical" href="[^"]*"\s*\/?>/i,
             '<link rel="canonical" href="https://smip.mkdxn1.com/vip" />',
           )
           .replace(
-            /<meta property="og:url" content="[^"]*"\s*\/>/i,
+            /<meta[^>]*property="og:url"[^>]*>/i,
             '<meta property="og:url" content="https://smip.mkdxn1.com/vip" />',
           )
           .replace(
-            /<meta property="og:title" content="[^"]*"\s*\/>/i,
+            /<meta[^>]*property="og:title"[^>]*>/i,
             `<meta property="og:title" content="${vipTitle}" />`,
           )
           .replace(
-            /<meta[\s\S]*?property="og:description"[\s\S]*?\/>/i,
+            /<meta[^>]*property="og:description"[^>]*>/i,
             `<meta property="og:description" content="${vipDesc}" />`,
           )
           .replace(
-            /<meta name="twitter:title" content="[^"]*"\s*\/>/i,
+            /<meta[^>]*name="twitter:title"[^>]*>/i,
             `<meta name="twitter:title" content="${vipTitle}" />`,
           )
           .replace(
-            /<meta[\s\S]*?name="twitter:description"[\s\S]*?\/>/i,
+            /<meta[^>]*name="twitter:description"[^>]*>/i,
             `<meta name="twitter:description" content="${vipDesc}" />`,
           );
         headers.delete('content-length');

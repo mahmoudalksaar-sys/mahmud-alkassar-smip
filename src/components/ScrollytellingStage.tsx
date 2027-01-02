@@ -9,6 +9,24 @@ import { triggerHaptic } from '../utils/haptics';
 
 const TOTAL_FRAMES = 120;
 
+// Exact mobile 9:16 vertical video scene windows (120 frames across 0.00 -> 0.85):
+// Hero (Rear Golden iPhone -> Lens Dive): 0.00 -> 0.095
+// 01 تأثيرك (Lingzhi Coffee): 0.095 -> 0.22
+// 02 الروتين (Ganozhi Toothpaste + Reishi Powder): 0.22 -> 0.50
+// 03 استدامة (All 3 DXN Products Orbiting): 0.50 -> 0.65
+// 04 العالمية (Glowing Earth Globe): 0.65 -> 0.885
+const MOBILE_HERO_END = 0.095;
+const MOBILE_STAGE_WINDOWS: readonly [number, number][] = [
+  [0.095, 0.22],
+  [0.22, 0.5],
+  [0.5, 0.65],
+  [0.65, 0.885],
+];
+
+function checkIsPortraitMobile() {
+  return typeof window !== 'undefined' && window.innerHeight > window.innerWidth && window.innerWidth < 900;
+}
+
 function padFrame(n: number) {
   return String(n).padStart(3, '0');
 }
@@ -46,6 +64,8 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
   const [lastStageIdx, setLastStageIdx] = useState<number>(0);
   const [scrollZone, setScrollZone] = useState<'hero' | 'stages' | 'exiting'>('hero');
   const scrollZoneRef = useRef<'hero' | 'stages' | 'exiting'>('hero');
+  const [isPortraitMobile, setIsPortraitMobile] = useState<boolean>(checkIsPortraitMobile);
+  const isPortraitMobileRef = useRef<boolean>(isPortraitMobile);
 
   // iOS Lock-Screen Wake + Incoming Notification Choreography & Double Chime Sound
   const [clock, setClock] = useState(() => getLiveClockStrings(isRtl));
@@ -152,6 +172,15 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
   const heroStatsOpacity = useTransform(scrollYProgress, [0, 0.06, 0.115], [1, 0.84, 0]);
   const heroStatsY = useTransform(scrollYProgress, [0, 0.115], [0, 24]);
 
+  // Portrait Mobile (Native 9:16 Rear-Lens Dive Video) faster notification split & fade:
+  // Rear golden lenses dive fast (f001 -> f013 = 0.00 -> 0.095), so notifications split cleanly right/left & vanish into lens
+  const mobileSplitOpacity = useTransform(scrollYProgress, [0, 0.055, 0.092], [1, 0.9, 0]);
+  const mobileRightX = useTransform(scrollYProgress, [0, 0.006, 0.058, 0.092], ['0%', '0%', '115%', '150%']);
+  const mobileLeftX = useTransform(scrollYProgress, [0, 0.006, 0.058, 0.092], ['0%', '0%', '-115%', '-150%']);
+  const mobileStatsOpacity = useTransform(scrollYProgress, [0, 0.045, 0.088], [1, 0.85, 0]);
+  const mobileStatsY = useTransform(scrollYProgress, [0, 0.088], [0, 20]);
+  const mobileChromeOpacity = useTransform(scrollYProgress, [0, 0.01, 0.04], [1, 0.85, 0]);
+
   // Silky reversible cinema curtain-recede exit (0.85 -> 0.98) after the Earth globe climax
   const cinemaScale = useTransform(scrollYProgress, [0.85, 0.98], [1, 0.88]);
   const cinemaY = useTransform(scrollYProgress, [0.85, 0.98], [0, -36]);
@@ -241,6 +270,12 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
   // Size canvas cleanly on mount + resize (never thrash layout during scroll)
   useEffect(() => {
     const syncCanvasSize = () => {
+      const nextPortrait = checkIsPortraitMobile();
+      if (nextPortrait !== isPortraitMobileRef.current) {
+        isPortraitMobileRef.current = nextPortrait;
+        setIsPortraitMobile(nextPortrait);
+      }
+
       const canvas = canvasRef.current;
       if (!canvas) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -260,11 +295,13 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
   }, []);
 
   // Preload & pre-decode all 120 crisp WebP frames:
-  // Portrait phones load native 720x1080 vertical Full HD WebP (3x sharper, zero vertical upscale!)
-  // Landscape phones, tablets, laptops & 4K load crisp 1600x900 widescreen HD WebP.
+  // Portrait phones load native 720x1280 9:16 vertical Full HD WebP (?v=7)
+  // Landscape phones, tablets, laptops & 4K load crisp 1600x900 widescreen HD WebP (?v=6)
   useEffect(() => {
-    const isPortraitMobile = window.innerHeight > window.innerWidth && window.innerWidth < 900;
     const basePath = isPortraitMobile ? '/frames-mobile' : '/frames';
+    const frameVersion = isPortraitMobile ? 'v=7' : 'v=6';
+    framesRef.current = Array(TOTAL_FRAMES).fill(null);
+    lastDrawnIdxRef.current = -1;
     let cancelled = false;
 
     const loadSingle = (idx: number, priority: 'high' | 'low' | 'auto' = 'auto') => {
@@ -273,7 +310,7 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
       if ('fetchPriority' in img) {
         (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority = priority;
       }
-      img.src = `${basePath}/frame_${padFrame(idx + 1)}.webp?v=6`;
+      img.src = `${basePath}/frame_${padFrame(idx + 1)}.webp?${frameVersion}`;
       img.onload = () => {
         if (cancelled) return;
         const commit = () => {
@@ -341,7 +378,7 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
       }
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
-  }, []);
+  }, [isPortraitMobile]);
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     const clamped = Math.min(1, Math.max(0, latest));
@@ -351,7 +388,10 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
     targetFrameRef.current = videoProgress * (TOTAL_FRAMES - 1);
     ensureSmoothLoop();
 
-    if (clamped < 0.14) {
+    const portrait = isPortraitMobileRef.current;
+    const heroCutoff = portrait ? MOBILE_HERO_END : 0.14;
+
+    if (clamped < heroCutoff) {
       if (scrollZoneRef.current !== 'hero') {
         scrollZoneRef.current = 'hero';
         setScrollZone('hero');
@@ -380,15 +420,21 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
       setScrollZone('stages');
     }
 
-    const idx = stages.findIndex((s, i) =>
-      i === stages.length - 1
-        ? clamped >= s.start && clamped < 0.885
-        : clamped >= s.start && clamped < s.end,
-    );
+    const getWindow = (i: number): [number, number] =>
+      portrait && MOBILE_STAGE_WINDOWS[i]
+        ? [MOBILE_STAGE_WINDOWS[i][0], MOBILE_STAGE_WINDOWS[i][1]]
+        : [stages[i].start, stages[i].end];
+
+    const idx = stages.findIndex((_, i) => {
+      const [start, end] = getWindow(i);
+      return i === stages.length - 1
+        ? clamped >= start && clamped < 0.885
+        : clamped >= start && clamped < end;
+    });
 
     if (idx !== -1) {
-      const s = stages[idx];
-      const local = Math.min(1, Math.max(0.04, (clamped - s.start) / (s.end - s.start)));
+      const [start, end] = getWindow(idx);
+      const local = Math.min(1, Math.max(0.04, (clamped - start) / (end - start)));
       if (progressFillRef.current) {
         progressFillRef.current.style.transform = `scaleX(${local})`;
       }
@@ -462,16 +508,22 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
           >
           {/* Discreet Sound Toggle Pill for Notification Chime */}
           <motion.div
-            style={{ opacity: lockChromeOpacity }}
-            className={`pointer-events-auto absolute top-20 z-30 sm:top-24 ${
-              isRtl ? 'left-4 sm:left-8' : 'right-4 sm:right-8'
+            style={{ opacity: isPortraitMobile ? mobileChromeOpacity : lockChromeOpacity }}
+            className={`pointer-events-auto absolute z-30 ${
+              isPortraitMobile
+                ? isRtl
+                  ? 'left-3 top-[66px]'
+                  : 'right-3 top-[66px]'
+                : isRtl
+                  ? 'left-4 top-20 sm:left-8 sm:top-24'
+                  : 'right-4 top-20 sm:right-8 sm:top-24'
             }`}
           >
             <button
               type="button"
               onClick={handleToggleSound}
               aria-label={soundEnabled ? (isRtl ? 'كتم صوت الإشعار' : 'Mute chime') : (isRtl ? 'تشغيل صوت الإشعار' : 'Play chime')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/35 bg-[#041A13]/78 px-3 py-1.5 font-ui text-[10.5px] font-semibold text-[#F4DC96] backdrop-blur-md transition-all hover:border-[#F4DC96] hover:bg-[#082B20] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#DFB963]/35 bg-[#041A13]/78 px-2.5 py-1.5 font-ui text-[10.5px] font-semibold text-[#F4DC96] backdrop-blur-md transition-all hover:border-[#F4DC96] hover:bg-[#082B20] cursor-pointer sm:px-3"
             >
               {soundEnabled ? (
                 <Volume2 className="h-3.5 w-3.5 text-[#28D49E]" />
@@ -490,12 +542,117 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
             </button>
           </motion.div>
 
-          {/* 3D Perspective-Locked iPhone Glass Screen Container —
-              Pixel-matched to exact frame_001.webp glass bounds: centerX = 50% + 1.24dvh, size = 31.2dvh x 77dvh */}
-          <div
-            style={{ perspective: '1000px' }}
-            className="pointer-events-none absolute inset-0 overflow-visible"
-          >
+          {isPortraitMobile ? (
+            /* PORTRAIT MOBILE HERO — Native 9:16 Rear Golden iPhone Lenses Frame:
+               Top emerald zone holds Notification #1, center (25%–54%) stays 100% OPEN for the 3 golden lenses,
+               and Notification #2 sits cleanly over the lower matte back — splitting RIGHT & LEFT into the lens dive! */
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-between px-4 pb-[calc(154px+env(safe-area-inset-bottom,0px))] pt-[104px]">
+              {/* NOTIFICATION #1 (Top Emerald Zone — above the golden lenses) -> Detaches RIGHT */}
+              <motion.div
+                style={{
+                  x: mobileRightX,
+                  opacity: mobileSplitOpacity,
+                }}
+                className="pointer-events-auto w-full max-w-[330px] will-change-transform"
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: -22, scale: 0.9 }}
+                  animate={
+                    notif1Visible
+                      ? { opacity: 1, y: 0, scale: 1 }
+                      : { opacity: 0, y: -22, scale: 0.9 }
+                  }
+                  transition={{ type: 'spring', stiffness: 360, damping: 25 }}
+                  className="rounded-[20px] border border-[#F7E5AE]/30 bg-[#051B14]/76 px-3.5 py-3 text-center shadow-[0_14px_34px_rgba(0,0,0,0.52),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-xl"
+                >
+                  <div className="mb-1.5 flex items-center justify-between gap-1.5">
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <img
+                        src={BRAND_CONFIG.logoPath}
+                        alt={t.meta.ownerName}
+                        className="h-4 w-4 shrink-0 rounded-[5px] border border-[#DFB963]/55 object-cover"
+                      />
+                      <span className="truncate font-ui text-[9.5px] font-bold text-[#F4DC96]">
+                        {t.hero.badge}
+                      </span>
+                    </div>
+                    <span className="shrink-0 font-ui text-[8.5px] font-medium text-[#C8DBD2]">
+                      {isRtl ? 'الآن' : 'now'}
+                    </span>
+                  </div>
+
+                  <h1
+                    className={`hero-main-h1 font-display text-[19px] font-bold text-[#F6F2E9] ${
+                      isRtl ? 'leading-[1.32]' : 'leading-[1.18]'
+                    }`}
+                  >
+                    <span>{t.hero.headlinePrefix}</span>{' '}
+                    <span className="text-gold-gradient pb-0.5">{t.hero.headlineHighlight}</span>
+                  </h1>
+                </motion.div>
+              </motion.div>
+
+              {/* NOTIFICATION #2 (Lower Matte Panel — below the golden lenses) -> Detaches LEFT */}
+              <motion.div
+                style={{
+                  x: mobileLeftX,
+                  opacity: mobileSplitOpacity,
+                }}
+                className="pointer-events-auto w-full max-w-[330px] will-change-transform"
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: 18, scale: 0.9 }}
+                  animate={
+                    notif2Visible
+                      ? { opacity: 1, y: 0, scale: 1 }
+                      : { opacity: 0, y: 18, scale: 0.9 }
+                  }
+                  transition={{ type: 'spring', stiffness: 330, damping: 25 }}
+                  className="rounded-[20px] border border-[#DFB963]/36 bg-[#051B14]/82 px-3.5 py-3 text-center shadow-[0_16px_38px_rgba(0,0,0,0.58),inset_0_1px_0_rgba(244,220,150,0.24)] backdrop-blur-xl"
+                >
+                  <div className="mb-1 flex items-center justify-between gap-1.5">
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <div className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] bg-white/95 p-0.5">
+                        <img
+                          src="/products/dxn-logo.webp"
+                          alt="DXN"
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                      <span className="truncate font-ui text-[10px] font-bold text-[#F6F2E9]">
+                        {t.meta.ownerName}
+                      </span>
+                    </div>
+                    <span className="shrink-0 font-ui text-[8.5px] font-medium text-[#28D49E]">
+                      {isRtl ? 'دعوة مباشرة' : 'Direct Invite'}
+                    </span>
+                  </div>
+
+                  <p className="hero-subcopy font-body text-[11.5px] leading-[1.64] text-[#E3ECE8]">
+                    {t.hero.subheadlineBeforeOwner}{' '}
+                    <strong className="font-bold text-[#F4DC96]">{t.meta.ownerName}</strong>{' '}
+                    {t.hero.subheadlineAfterOwner}
+                  </p>
+
+                  <div className="hero-cta-row mt-2.5 flex justify-center">
+                    <MagneticButton
+                      href="#apply-gateway"
+                      className="hero-cta-btn btn-royal-gold gold-shimmer-sweep inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-2 font-display text-[12.5px] font-bold"
+                    >
+                      <span className="relative z-10">{t.hero.ctaPrimary}</span>
+                      <CtaArrow className="relative z-10 h-3.5 w-3.5" />
+                    </MagneticButton>
+                  </div>
+                </motion.div>
+              </motion.div>
+            </div>
+          ) : (
+            /* DESKTOP / LANDSCAPE HERO — 3D Perspective-Locked Full-Lit iPhone Front Glass Lock Screen
+               Pixel-matched to exact frame_001.webp glass bounds: centerX = 50% + 1.24dvh, size = 31.2dvh x 77dvh */
+            <div
+              style={{ perspective: '1000px' }}
+              className="pointer-events-none absolute inset-0 overflow-visible"
+            >
             <motion.div
               style={{
                 left: 'calc(50% + 1.24dvh)',
@@ -706,10 +863,14 @@ export function ScrollytellingStage({ ready = true }: { ready?: boolean }) {
               </motion.div>
             </motion.div>
           </div>
+          )}
 
           {/* 3 Real Numbers Bar + Scroll Guide docked cleanly at bottom without pushing centered phone */}
           <motion.div
-            style={{ opacity: heroStatsOpacity, y: heroStatsY }}
+            style={{
+              opacity: isPortraitMobile ? mobileStatsOpacity : heroStatsOpacity,
+              y: isPortraitMobile ? mobileStatsY : heroStatsY,
+            }}
             className="absolute inset-x-0 bottom-[calc(0.6rem+env(safe-area-inset-bottom,0px))] z-20 mx-auto w-full max-w-4xl px-4 will-change-transform sm:bottom-4 sm:px-6"
           >
             <div className="hero-stats-bar glass-emerald-strong grid grid-cols-3 divide-x divide-[#DFB963]/18 rounded-2xl px-2 py-2 rtl:divide-x-reverse sm:px-6 sm:py-3">

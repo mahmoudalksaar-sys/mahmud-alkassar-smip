@@ -37,10 +37,17 @@ export function ScrollytellingStage() {
     offset: ['start start', 'end end'],
   });
 
-  // Hero stays crisp around the iPhone front screen, then fades smoothly as the phone rotates 180deg and dives into the gold lens (0.00 -> 0.125)
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.055, 0.12], [1, 0.88, 0]);
-  const heroY = useTransform(scrollYProgress, [0, 0.12], [0, -28]);
-  const heroScale = useTransform(scrollYProgress, [0, 0.12], [1, 0.97]);
+  // Opening Hero Choreography inside the iPhone front screen:
+  // 1) 0.00 -> 0.012: Centered crisply inside the front iPhone glass screen
+  // 2) 0.012 -> 0.085: As iPhone flips 180deg, Top Group glides RIGHT & Bottom Group glides LEFT
+  // 3) 0.090 -> 0.135: As camera dives into the golden lens, both fade out cleanly (and reverse on scroll up!)
+  const heroSplitOpacity = useTransform(scrollYProgress, [0, 0.09, 0.135], [1, 0.9, 0]);
+  const heroGroupRightX = useTransform(scrollYProgress, [0, 0.012, 0.085, 0.135], ['0%', '0%', '112%', '148%']);
+  const heroGroupLeftX = useTransform(scrollYProgress, [0, 0.012, 0.085, 0.135], ['0%', '0%', '-112%', '-148%']);
+  const heroGroupRightY = useTransform(scrollYProgress, [0, 0.012, 0.085], [0, 0, 28]);
+  const heroGroupLeftY = useTransform(scrollYProgress, [0, 0.012, 0.085], [0, 0, -28]);
+  const heroStatsOpacity = useTransform(scrollYProgress, [0, 0.065, 0.118], [1, 0.84, 0]);
+  const heroStatsY = useTransform(scrollYProgress, [0, 0.118], [0, 24]);
 
   // Silky reversible cinema curtain-recede exit (0.85 -> 0.98) after the Earth globe climax
   const cinemaScale = useTransform(scrollYProgress, [0.85, 0.98], [1, 0.88]);
@@ -163,7 +170,7 @@ export function ScrollytellingStage() {
       if ('fetchPriority' in img) {
         (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority = priority;
       }
-      img.src = `${basePath}/frame_${padFrame(idx + 1)}.webp?v=5`;
+      img.src = `${basePath}/frame_${padFrame(idx + 1)}.webp?v=6`;
       img.onload = () => {
         if (cancelled) return;
         const commit = () => {
@@ -241,7 +248,7 @@ export function ScrollytellingStage() {
     targetFrameRef.current = videoProgress * (TOTAL_FRAMES - 1);
     ensureSmoothLoop();
 
-    if (clamped < 0.13) {
+    if (clamped < 0.14) {
       if (scrollZoneRef.current !== 'hero') {
         scrollZoneRef.current = 'hero';
         setScrollZone('hero');
@@ -341,38 +348,37 @@ export function ScrollytellingStage() {
             className="pointer-events-none absolute inset-0 bg-[#03130E]"
           />
 
-          {/* OPENING HERO OVERLAY (0% - 12%) — Framed AROUND the iPhone Camera Lenses (0% center obstruction) */}
-          <motion.div
+          {/* OPENING HERO OVERLAY (0% - 14%) — Centered INSIDE iPhone Front Screen,
+              Parts Symmetrically RIGHT & LEFT on 180deg Flip, and Vanishes Into the Camera Lens */}
+          <div
             style={{
-              opacity: heroOpacity,
-              y: heroY,
-              scale: heroScale,
               pointerEvents: isHeroZone && !isStageVisible ? 'auto' : 'none',
               visibility: isHeroZone && !isStageVisible ? 'visible' : 'hidden',
             }}
             aria-hidden={!isHeroZone || isStageVisible}
-            className="hero-overlay-shell safe-px absolute inset-0 z-20 flex flex-col justify-between px-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-20 sm:px-6 sm:pb-8 sm:pt-24 lg:px-10 lg:pt-28"
+            className="hero-overlay-shell safe-px absolute inset-0 z-20 flex flex-col justify-between px-4 pb-[calc(0.9rem+env(safe-area-inset-bottom,0px))] pt-20 sm:px-6 sm:pb-7 sm:pt-24 lg:px-10 lg:pt-28"
           >
-          {/* Editorial Frame Around the Lens:
-              - Mobile (< lg): Headline ABOVE lenses, empty middle spacer over lenses, subcopy + CTAs BELOW lenses
-              - Desktop (lg+): 3-column split — Headline (Start) | OPEN LENS WINDOW (Center) | Subcopy + CTAs (End) */}
-          <div className="relative mx-auto flex w-full max-w-7xl 2xl:max-w-[1460px] flex-1 flex-col justify-between lg:grid lg:grid-cols-12 lg:items-center lg:gap-4">
-            {/* START GROUP: Badge + Headline (top on mobile, start margin on desktop) */}
-            <div
-              className={`flex flex-col items-center text-center lg:col-span-4 ${
-                isRtl ? 'lg:items-start lg:text-right' : 'lg:items-start lg:text-left'
-              }`}
+          {/* Centered Inside the Vertical iPhone Screen — Splits RIGHT (Headline) & LEFT (Subcopy + CTA) on Scroll */}
+          <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center gap-5 text-center sm:gap-7">
+            {/* TOP GROUP: Badge + Headline — Glides smoothly RIGHT as iPhone rotates */}
+            <motion.div
+              style={{
+                x: heroGroupRightX,
+                y: heroGroupRightY,
+                opacity: heroSplitOpacity,
+              }}
+              className="flex w-full max-w-[290px] flex-col items-center text-center will-change-transform sm:max-w-[340px] lg:max-w-[370px]"
             >
               <div className="hero-top-badge mb-2.5 inline-flex items-center gap-2">
                 <span aria-hidden="true" className="h-[1px] w-5 bg-[#DFB963]/80" />
-                <span className="font-ui text-[11px] font-semibold text-[#F4DC96] sm:text-xs">
+                <span className="font-ui text-[10.5px] font-semibold text-[#F4DC96] sm:text-xs">
                   {t.hero.badge}
                 </span>
               </div>
 
               <h1
-                className={`hero-main-h1 max-w-md font-display text-[25px] font-bold text-[#F6F2E9] sm:text-4xl lg:text-[42px] xl:text-[48px] ${
-                  isRtl ? 'leading-[1.36] lg:leading-[1.3]' : 'leading-[1.18]'
+                className={`hero-main-h1 font-display text-[28px] font-bold text-[#F6F2E9] sm:text-[38px] lg:text-[46px] ${
+                  isRtl ? 'leading-[1.3] sm:leading-[1.26]' : 'leading-[1.15]'
                 }`}
               >
                 <span className="[text-shadow:0_6px_26px_rgba(3,19,14,0.96),0_2px_8px_rgba(3,19,14,0.9)]">
@@ -382,50 +388,42 @@ export function ScrollytellingStage() {
                   {t.hero.headlineHighlight}
                 </span>
               </h1>
-            </div>
+            </motion.div>
 
-            {/* OPEN CENTER WINDOW — Strictly empty so the 3 iPhone camera lenses shine 100% unobstructed */}
-            <div aria-hidden="true" className="min-h-[140px] flex-1 sm:min-h-[190px] lg:col-span-4 lg:min-h-0" />
-
-            {/* END GROUP: Subcopy + CTAs (below lenses on mobile, end margin on desktop) */}
-            <div
-              className={`mb-3 flex flex-col items-center text-center lg:col-span-4 lg:mb-0 ${
-                isRtl ? 'lg:items-end lg:text-left' : 'lg:items-end lg:text-right'
-              }`}
+            {/* BOTTOM GROUP: Subcopy + Golden CTA Button — Glides smoothly LEFT as iPhone rotates */}
+            <motion.div
+              style={{
+                x: heroGroupLeftX,
+                y: heroGroupLeftY,
+                opacity: heroSplitOpacity,
+              }}
+              className="flex w-full max-w-[320px] flex-col items-center text-center will-change-transform sm:max-w-[390px] lg:max-w-[420px]"
             >
-              <p className="hero-subcopy max-w-md font-body text-[13.5px] leading-[1.72] text-[#F4F8F6] [text-shadow:0_2px_18px_rgba(3,19,14,0.98),0_1px_5px_rgba(3,19,14,0.95)] sm:text-[15.5px] lg:text-[16.5px] lg:leading-[1.82]">
+              <p className="hero-subcopy font-body text-[13.5px] leading-[1.78] text-[#F4F8F6] [text-shadow:0_2px_18px_rgba(3,19,14,0.98),0_1px_5px_rgba(3,19,14,0.95)] sm:text-[15.5px] lg:text-[16.5px]">
                 {t.hero.subheadlineBeforeOwner}{' '}
                 <strong className="font-bold text-[#F4DC96]">{t.meta.ownerName}</strong>{' '}
                 {t.hero.subheadlineAfterOwner}
               </p>
 
-              {/* Primary & Secondary CTAs */}
-              <div
-                className={`hero-cta-row mt-3.5 flex flex-wrap items-center justify-center gap-2 sm:mt-5 sm:gap-2.5 ${
-                  isRtl ? 'lg:justify-end' : 'lg:justify-end'
-                }`}
-              >
+              {/* Focused Single Royal Golden CTA Inside the Phone Screen */}
+              <div className="hero-cta-row mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:mt-5">
                 <MagneticButton
                   href="#apply-gateway"
-                  className="hero-cta-btn btn-royal-gold gold-shimmer-sweep inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-display text-[13.5px] font-bold sm:px-6 sm:py-3 sm:text-[15px]"
+                  className="hero-cta-btn btn-royal-gold gold-shimmer-sweep inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 font-display text-[14px] font-bold sm:px-7 sm:py-3 sm:text-[15.5px]"
                 >
                   <span className="relative z-10">{t.hero.ctaPrimary}</span>
                   <CtaArrow className="relative z-10 h-4 w-4" />
                 </MagneticButton>
-
-                <MagneticButton
-                  href="#earnings"
-                  className="hero-cta-btn btn-royal-glass-emerald inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 font-display text-[13.5px] font-bold backdrop-blur-md sm:px-5 sm:py-3 sm:text-[15px]"
-                >
-                  <span>{t.hero.ctaSecondary}</span>
-                </MagneticButton>
               </div>
-            </div>
+            </motion.div>
           </div>
 
-          {/* 3 Real Numbers Bar */}
-          <div className="mx-auto w-full max-w-4xl">
-            <div className="hero-stats-bar glass-emerald-strong grid grid-cols-3 divide-x divide-[#DFB963]/18 rounded-2xl px-2 py-3.5 rtl:divide-x-reverse sm:px-6 sm:py-5">
+          {/* 3 Real Numbers Bar + Scroll Guide */}
+          <motion.div
+            style={{ opacity: heroStatsOpacity, y: heroStatsY }}
+            className="mx-auto w-full max-w-4xl will-change-transform"
+          >
+            <div className="hero-stats-bar glass-emerald-strong grid grid-cols-3 divide-x divide-[#DFB963]/18 rounded-2xl px-2 py-3 rtl:divide-x-reverse sm:px-6 sm:py-4">
               <div className="px-2 text-center">
                 <p className="hero-stats-num font-ui text-xl font-extrabold text-gold-gradient sm:text-3xl" dir="ltr">
                   0$
@@ -453,7 +451,7 @@ export function ScrollytellingStage() {
             </div>
 
             {/* Prominent Animated Scroll-Down Guide Pill (Crystal-Clear on Mobile & Desktop) */}
-            <div className="hero-scroll-hint mt-3.5 flex justify-center">
+            <div className="hero-scroll-hint mt-3 flex justify-center">
               <button
                 type="button"
                 onClick={() => {
@@ -484,8 +482,8 @@ export function ScrollytellingStage() {
                 </motion.span>
               </button>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         {/* 4 EQUAL-DURATION NARRATIVE STAGES — Bottom-Third Cinema Layout
             Leaves the center 100% OPEN so the luxury product video shines completely unobstructed! */}

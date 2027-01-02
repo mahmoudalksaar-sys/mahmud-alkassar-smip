@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent, type MouseEvent as ReactMouseEvent } from 'react';
 import {
   AlertCircle,
   CalendarClock,
@@ -8,12 +8,16 @@ import {
   Globe,
   Loader2,
   Mail,
+  Maximize,
   MessageCircle,
   Moon,
+  Pause,
   Play,
   ShieldCheck,
   Sun,
   Video,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { BRAND_CONFIG, buildWhatsAppUrl } from '../config';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -21,12 +25,15 @@ import { useTheme } from '../theme/ThemeContext';
 import { DxnOfficialLogo } from './DxnOfficialLogo';
 import { triggerHaptic } from '../utils/haptics';
 
-/**
- * ضع رابط الفيديو الشخصي هنا بمجرد تصويره (MP4 مباشر داخل /public أو رابط YouTube / Vimeo):
- * مثال: '/videos/vip-intro.mp4' أو 'https://www.youtube.com/embed/VIDEO_ID'
- */
-const VIP_VIDEO_URL =
-  'https://www.youtube.com/embed/2GlSv8pokVw?rel=0&modestbranding=1&playsinline=1';
+const VIP_VIDEO_URL = '/videos/vip-intro.mp4';
+const VIP_VIDEO_POSTER = '/videos/vip-poster.webp';
+
+function formatVideoTime(sec: number): string {
+  if (!Number.isFinite(sec) || sec < 0) return '00:00';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
 
 const TIME_SLOTS_AR = ['صباحاً (10ص - 1م)', 'عصراً (2م - 6م)', 'مساءً (7م - 10م)'];
 const TIME_SLOTS_EN = ['Morning (10AM - 1PM)', 'Afternoon (2PM - 6PM)', 'Evening (7PM - 10PM)'];
@@ -90,6 +97,64 @@ export function VipMeetPage() {
   const [submitted, setSubmitted] = useState<'whatsapp' | 'email' | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [copiedUrl, setCopiedUrl] = useState(false);
+
+  // Bespoke Native HTML5 Luxury Video Player State (100% on-site, zero YouTube links)
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const playerBoxRef = useRef<HTMLDivElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(315);
+  const [playbackRate, setPlaybackRate] = useState<1 | 1.25 | 1.5>(1);
+
+  const togglePlay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    triggerHaptic(8);
+    if (v.paused) {
+      setHasStarted(true);
+      v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
+  };
+
+  const toggleMute = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    setIsMuted(v.muted);
+  };
+
+  const cycleSpeed = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    const next: 1 | 1.25 | 1.5 = playbackRate === 1 ? 1.25 : playbackRate === 1.25 ? 1.5 : 1;
+    v.playbackRate = next;
+    setPlaybackRate(next);
+  };
+
+  const handleSeek = (e: ReactMouseEvent<HTMLDivElement>) => {
+    const v = videoRef.current;
+    if (!v || !duration) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    v.currentTime = ratio * duration;
+    setCurrentTime(v.currentTime);
+  };
+
+  const handleFullscreen = () => {
+    const box = playerBoxRef.current;
+    const v = videoRef.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    } else if (box?.requestFullscreen) {
+      box.requestFullscreen().catch(() => {});
+    } else if (v?.webkitEnterFullscreen) {
+      v.webkitEnterFullscreen();
+    }
+  };
 
   const localTimezone =
     typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : '';
@@ -212,10 +277,7 @@ export function VipMeetPage() {
         { k: '50K+', v: 'Followers • 24h verification' },
       ];
 
-  const isDirectVideoFile =
-    VIP_VIDEO_URL.endsWith('.mp4') ||
-    VIP_VIDEO_URL.endsWith('.webm') ||
-    VIP_VIDEO_URL.endsWith('.mov');
+  const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
     <div dir={isRtl ? 'rtl' : 'ltr'} className={`min-h-screen transition-colors ${surfaceBg}`}>
@@ -301,14 +363,14 @@ export function VipMeetPage() {
           <h1 className="font-display text-2xl font-bold leading-[1.3] sm:text-4xl">
             {isRtl ? (
               <>
-                شاهد الفكرة في دقيقتين واحجز لقاءك عبر{' '}
+                شاهد الشرح الكامل في 5 دقائق واحجز لقاءك عبر{' '}
                 <span className={isLight ? 'text-[#8C6112]' : 'text-gold-gradient'}>
                   Google Meet
                 </span>
               </>
             ) : (
               <>
-                Watch the 2-Minute Brief &amp; Book Your{' '}
+                Watch the 5-Minute Brief &amp; Book Your{' '}
                 <span className={isLight ? 'text-[#8C6112]' : 'text-gold-gradient'}>
                   Google Meet
                 </span>
@@ -322,42 +384,132 @@ export function VipMeetPage() {
           {/* START: Video Player + 4 Key Facts */}
           <div className="space-y-5 lg:col-span-6">
             <div className={`overflow-hidden rounded-2xl p-2 ${cardCls}`}>
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#041711]">
-                {VIP_VIDEO_URL ? (
-                  isDirectVideoFile ? (
-                    <video
-                      src={VIP_VIDEO_URL}
-                      controls
-                      playsInline
-                      preload="metadata"
-                      poster="/products/store-preview-me.webp"
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <iframe
-                      src={VIP_VIDEO_URL}
-                      title="DXN SMIP VIP Video — المدرب محمود الكسار"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      allowFullScreen
-                      className="h-full w-full border-0"
-                    />
-                  )
-                ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(27,196,142,0.16),rgba(3,19,14,0.96)_72%)] px-6 text-center">
-                    <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full border border-[#DFB963]/55 bg-[#DFB963]/14 text-[#F4DC96]">
-                      <Play className="h-6 w-6 translate-x-[-1px]" />
+              <div
+                ref={playerBoxRef}
+                onContextMenu={(e) => e.preventDefault()}
+                className="group relative aspect-video w-full overflow-hidden rounded-xl bg-[#03130E] select-none"
+              >
+                <video
+                  ref={videoRef}
+                  src={VIP_VIDEO_URL}
+                  poster={VIP_VIDEO_POSTER}
+                  playsInline
+                  preload="metadata"
+                  controlsList="nodownload noplaybackrate"
+                  disablePictureInPicture
+                  onClick={togglePlay}
+                  onPlay={() => {
+                    setIsPlaying(true);
+                    setHasStarted(true);
+                  }}
+                  onPause={() => setIsPlaying(false)}
+                  onEnded={() => setIsPlaying(false)}
+                  onTimeUpdate={() => setCurrentTime(videoRef.current?.currentTime ?? 0)}
+                  onLoadedMetadata={() => {
+                    if (videoRef.current?.duration) setDuration(videoRef.current.duration);
+                  }}
+                  className="h-full w-full cursor-pointer object-cover"
+                />
+
+                {/* Center Luxury Golden Play Overlay (before starting or while paused) */}
+                {!isPlaying && (
+                  <button
+                    type="button"
+                    onClick={togglePlay}
+                    aria-label={isRtl ? 'تشغيل الفيديو' : 'Play video'}
+                    className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#03130E]/32 transition-colors hover:bg-[#03130E]/22 cursor-pointer"
+                  >
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#F4DC96]/85 bg-[#041A13]/85 text-[#F4DC96] shadow-[0_0_40px_rgba(223,185,99,0.45)] backdrop-blur-md transition-transform duration-300 group-hover:scale-110 sm:h-18 sm:w-18">
+                      <Play className="h-7 w-7 translate-x-[1px] fill-[#F4DC96]" />
+                    </span>
+                    {!hasStarted && (
+                      <span className="mt-3 rounded-full border border-[#DFB963]/45 bg-[#03130E]/85 px-3.5 py-1 font-ui text-xs font-bold text-[#F4DC96] backdrop-blur-md">
+                        {isRtl ? 'اضغط للمشاهدة المباشرة • 05:15' : 'Watch Direct • 05:15'}
+                      </span>
+                    )}
+                  </button>
+                )}
+
+                {/* Custom On-Site Luxury Bottom Control Bar (Zero YouTube Branding, Zero External Links) */}
+                {hasStarted && (
+                  <div
+                    dir="ltr"
+                    className={`absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#020B08]/95 via-[#020B08]/70 to-transparent px-3 pb-2.5 pt-7 transition-opacity duration-300 ${
+                      isPlaying ? 'opacity-0 group-hover:opacity-100' : 'opacity-100'
+                    }`}
+                  >
+                    {/* Interactive Seek Bar */}
+                    <div
+                      role="slider"
+                      tabIndex={0}
+                      aria-label="Video progress"
+                      aria-valuemin={0}
+                      aria-valuemax={Math.round(duration)}
+                      aria-valuenow={Math.round(currentTime)}
+                      onClick={handleSeek}
+                      className="mb-2 flex h-3 w-full cursor-pointer items-center"
+                    >
+                      <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-[#F6F2E9]/22">
+                        <div
+                          style={{ width: `${progressPct}%` }}
+                          className="h-full rounded-full bg-gradient-to-r from-[#1BC48E] via-[#DFB963] to-[#F7E5AE]"
+                        />
+                      </div>
                     </div>
-                    <p className="font-display text-base font-bold text-[#F6F2E9] sm:text-lg">
-                      {isRtl
-                        ? 'مساحة الفيديو التعريفي جاهزة'
-                        : 'Intro Video Slot Ready'}
-                    </p>
-                    <p className="mt-1 max-w-xs font-body text-xs leading-relaxed text-[#C8DBD2]">
-                      {isRtl
-                        ? 'أرسل لي الفيديو بعد تصويره لأُضيفه هنا فوراً بدقة عالية وسرعة تشغيل فورية.'
-                        : 'Upload your recorded video and it will appear right here in HD.'}
-                    </p>
+
+                    <div className="flex items-center justify-between gap-2 text-[#F6F2E9]">
+                      <div className="flex items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={togglePlay}
+                          aria-label={isPlaying ? 'Pause' : 'Play'}
+                          className="flex h-7 w-7 items-center justify-center rounded-full bg-[#DFB963]/18 text-[#F4DC96] transition hover:bg-[#DFB963]/32 cursor-pointer"
+                        >
+                          {isPlaying ? (
+                            <Pause className="h-3.5 w-3.5" />
+                          ) : (
+                            <Play className="h-3.5 w-3.5 translate-x-[1px]" />
+                          )}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={toggleMute}
+                          aria-label={isMuted ? 'Unmute' : 'Mute'}
+                          className="flex h-7 w-7 items-center justify-center rounded-full text-[#DCE7E1] transition hover:text-[#F4DC96] cursor-pointer"
+                        >
+                          {isMuted ? (
+                            <VolumeX className="h-4 w-4 text-red-300" />
+                          ) : (
+                            <Volume2 className="h-4 w-4" />
+                          )}
+                        </button>
+
+                        <span className="font-ui text-[11px] font-semibold text-[#DCE7E1] tabular-nums">
+                          {formatVideoTime(currentTime)} / {formatVideoTime(duration)}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={cycleSpeed}
+                          aria-label="Playback speed"
+                          className="rounded-md border border-[#DFB963]/35 bg-[#041A13]/80 px-2 py-0.5 font-ui text-[10.5px] font-bold text-[#F4DC96] transition hover:border-[#F4DC96] cursor-pointer"
+                        >
+                          {playbackRate}x
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleFullscreen}
+                          aria-label="Fullscreen"
+                          className="flex h-7 w-7 items-center justify-center rounded-full text-[#DCE7E1] transition hover:text-[#F4DC96] cursor-pointer"
+                        >
+                          <Maximize className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
